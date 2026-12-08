@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,6 +20,7 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: DNDDemo.c /main/8 1996/10/10 16:32:41 drk $"
@@ -1098,7 +1099,7 @@ CancelDrop(Widget w, XtPointer call, XtPointer ignore)
 
 void
 ChangeOperation(Widget widget,
-		caddr_t client_data,
+		XtPointer client_data,
 		XmAnyCallbackStruct *call_data)
 {
 
