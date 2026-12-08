@@ -197,8 +197,6 @@ static void XiMoveTabPanel _ARGS((Widget, Widget));
 #define IsTabBox(t,k) (XmTabStack_tab_box((t)) == (k))
 #define IsValidChild(t, k) (XtIsManaged(k) && !(k)->core.being_destroyed && \
 			    !IsTabBox(t,k))
-
-//#define BBPart(w) (*(XmBulletinBoardPart*)((char*)(w) + XmTabStack_offsets[XmBulletinBoardIndex]))
 #define BBPart(w) (((XmBulletinBoardWidget)(w))->bulletin_board)
 
 
