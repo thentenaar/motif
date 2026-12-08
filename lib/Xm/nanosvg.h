@@ -35,25 +35,27 @@ extern "C" {
 #endif
 #endif
 
-// NanoSVG is a simple stupid single-header-file SVG parse. The output of the parser is a list of cubic bezier shapes.
-//
-// The library suits well for anything from rendering scalable icons in your editor application to prototyping a game.
-//
-// NanoSVG supports a wide range of SVG features, but something may be missing, feel free to create a pull request!
-//
-// The shapes in the SVG images are transformed by the viewBox and converted to specified units.
-// That is, you should get the same looking data as your designed in your favorite app.
-//
-// NanoSVG can return the paths in few different units. For example if you want to render an image, you may choose
-// to get the paths in pixels, or if you are feeding the data into a CNC-cutter, you may want to use millimeters.
-//
-// The units passed to NanoSVG should be one of: 'px', 'pt', 'pc' 'mm', 'cm', or 'in'.
-// DPI (dots-per-inch) controls how the unit conversion is done.
-//
-// If you don't know or care about the units stuff, "px" and 96 should get you going.
+#include <math.h>
 
-
-/* Example Usage:
+/* NanoSVG is a simple stupid single-header-file SVG parse. The output of the parser is a list of cubic bezier shapes.
+ *
+ * The library suits well for anything from rendering scalable icons in your editor application to prototyping a game.
+ *
+ * NanoSVG supports a wide range of SVG features, but something may be missing, feel free to create a pull request!
+ *
+ * The shapes in the SVG images are transformed by the viewBox and converted to specified units.
+ * That is, you should get the same looking data as your designed in your favorite app.
+ *
+ * NanoSVG can return the paths in few different units. For example if you want to render an image, you may choose
+ * to get the paths in pixels, or if you are feeding the data into a CNC-cutter, you may want to use millimeters.
+ *
+ * The units passed to NanoSVG should be one of: 'px', 'pt', 'pc' 'mm', 'cm', or 'in'.
+ * DPI (dots-per-inch) controls how the unit conversion is done.
+ *
+ * If you don't know or care about the units stuff, "px" and 96 should get you going.
+ *
+ *
+ * Example Usage:
 	// Load SVG
 	NSVGimage* image;
 	image = nsvgParseFromFile("test.svg", "px", 96);
@@ -69,7 +71,7 @@ extern "C" {
 	}
 	// Delete
 	nsvgDelete(image);
-*/
+ */
 
 enum NSVGpaintType {
 	NSVG_PAINT_UNDEF = -1,
@@ -124,59 +126,61 @@ typedef struct NSVGpaint {
 	union {
 		unsigned int color;
 		NSVGgradient* gradient;
-	};
+	} u;
 } NSVGpaint;
 
 typedef struct NSVGpath
 {
-	float* pts;					// Cubic bezier points: x0,y0, [cpx1,cpx1,cpx2,cpy2,x1,y1], ...
-	int npts;					// Total number of bezier points.
-	char closed;				// Flag indicating if shapes should be treated as closed.
-	float bounds[4];			// Tight bounding box of the shape [minx,miny,maxx,maxy].
-	struct NSVGpath* next;		// Pointer to next path, or NULL if last element.
+	float* pts;					/* Cubic bezier points: x0,y0, [cpx1,cpx1,cpx2,cpy2,x1,y1], ... */
+	int npts;					/* Total number of bezier points. */
+	char closed;				/* Flag indicating if shapes should be treated as closed. */
+	float bounds[4];			/* Tight bounding box of the shape [minx,miny,maxx,maxy]. */
+	struct NSVGpath* next;		/* Pointer to next path, or NULL if last element. */
 } NSVGpath;
 
 typedef struct NSVGshape
 {
-	char id[64];				// Optional 'id' attr of the shape or its group
-	NSVGpaint fill;				// Fill paint
-	NSVGpaint stroke;			// Stroke paint
-	float opacity;				// Opacity of the shape.
-	float strokeWidth;			// Stroke width (scaled).
-	float strokeDashOffset;		// Stroke dash offset (scaled).
-	float strokeDashArray[8];	// Stroke dash array (scaled).
-	char strokeDashCount;		// Number of dash values in dash array.
-	char strokeLineJoin;		// Stroke join type.
-	char strokeLineCap;			// Stroke cap type.
-	float miterLimit;			// Miter limit
-	char fillRule;				// Fill rule, see NSVGfillRule.
-	unsigned char flags;		// Logical or of NSVG_FLAGS_* flags
-	float bounds[4];			// Tight bounding box of the shape [minx,miny,maxx,maxy].
-	char fillGradient[64];		// Optional 'id' of fill gradient
-	char strokeGradient[64];	// Optional 'id' of stroke gradient
-	float xform[6];				// Root transformation for fill/stroke gradient
-	NSVGpath* paths;			// Linked list of paths in the image.
-	struct NSVGshape* next;		// Pointer to next shape, or NULL if last element.
+	char id[64];				/* Optional 'id' attr of the shape or its group */
+	NSVGpaint fill;				/* Fill paint */
+	NSVGpaint stroke;			/* Stroke paint */
+	float opacity;				/* Opacity of the shape. */
+	float strokeWidth;			/* Stroke width (scaled). */
+	float strokeDashOffset;		/* Stroke dash offset (scaled). */
+	float strokeDashArray[8];	/* Stroke dash array (scaled). */
+	char strokeDashCount;		/* Number of dash values in dash array. */
+	char strokeLineJoin;		/* Stroke join type. */
+	char strokeLineCap;			/* Stroke cap type. */
+	float miterLimit;			/* Miter limit */
+	char fillRule;				/* Fill rule, see NSVGfillRule. */
+	unsigned char flags;		/* Logical or of NSVG_FLAGS_* flags */
+	float bounds[4];			/* Tight bounding box of the shape [minx,miny,maxx,maxy]. */
+	char fillGradient[64];		/* Optional 'id' of fill gradient */
+	char strokeGradient[64];	/* Optional 'id' of stroke gradient */
+	float xform[6];				/* Root transformation for fill/stroke gradient */
+	NSVGpath* paths;			/* Linked list of paths in the image. */
+	struct NSVGshape* next;		/* Pointer to next shape, or NULL if last element. */
 } NSVGshape;
 
 typedef struct NSVGimage
 {
-	float width;				// Width of the image.
-	float height;				// Height of the image.
-	NSVGshape* shapes;			// Linked list of shapes in the image.
+	float width;				/* Width of the image. */
+	float height;				/* Height of the image. */
+	NSVGshape* shapes;			/* Linked list of shapes in the image. */
 } NSVGimage;
 
-// Parses SVG file from a file, returns SVG image as paths.
+/* Parses SVG file from a file, returns SVG image as paths. */
 NSVGimage* nsvgParseFromFile(const char* filename, const char* units, float dpi);
 
-// Parses SVG file from a null terminated string, returns SVG image as paths.
-// Important note: changes the string.
+/**
+ * Parses SVG file from a null terminated string, returns SVG image as paths.
+ * Important note: changes the string.
+ */
 NSVGimage* nsvgParse(char* input, const char* units, float dpi);
 
-// Duplicates a path.
+/* Duplicates a path. */
 NSVGpath* nsvgDuplicatePath(NSVGpath* p);
 
-// Deletes an image.
+/* Deletes an image. */
 void nsvgDelete(NSVGimage* image);
 
 #ifndef NANOSVG_CPLUSPLUS
@@ -187,13 +191,14 @@ void nsvgDelete(NSVGimage* image);
 
 #ifdef NANOSVG_IMPLEMENTATION
 
+#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <stdio.h>
+#include <unistd.h>
 #include <math.h>
 
 #define NSVG_PI (3.14159265358979323846264338327f)
-#define NSVG_KAPPA90 (0.5522847493f)	// Length proportional to radius of a cubic bezier handle for 90deg arcs.
+#define NSVG_KAPPA90 (0.5522847493f)	/* Length proportional to radius of a cubic bezier handle for 90deg arcs. */
 
 #define NSVG_ALIGN_MIN 0
 #define NSVG_ALIGN_MID 1
@@ -206,17 +211,33 @@ void nsvgDelete(NSVGimage* image);
 #define NSVG_RGB(r, g, b) (((unsigned int)r) | ((unsigned int)g << 8) | ((unsigned int)b << 16))
 
 #ifdef _MSC_VER
-	#pragma warning (disable: 4996) // Switch off security warnings
-	#pragma warning (disable: 4100) // Switch off unreferenced formal parameter warnings
+	#pragma warning (disable: 4996) /* Switch off security warnings */
+	#pragma warning (disable: 4100) /* Switch off unreferenced formal parameter warnings */
 	#ifdef __cplusplus
 	#define NSVG_INLINE inline
 	#else
 	#define NSVG_INLINE
 	#endif
-#else
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
 	#define NSVG_INLINE inline
+#else
+	#define NSVG_INLINE
 #endif
 
+#if (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 199901L) &&\
+    (!defined(_POSIX_VERSION)   || _POSIX_VERSION   < 200112L)
+#define sinf(a)      ((float)sin((a)))
+#define cosf(a)      ((float)cos((a)))
+#define tanf(a)      ((float)tan((a)))
+#define sqrtf(a)     ((float)sqrt((a)))
+#define fabsf(a)     ((float)fabs((a)))
+#define acosf(a)     ((float)acos((a)))
+#define atan2f(a, b) ((float)atan2((a), (b)))
+#define floorf(a)    ((float)floor((a)))
+#define ceilf(a)     ((float)ceil((a)))
+#define roundf(a)    ((float)((a >= 0.0) ? floor(a + 0.5) : ceil(a - 0.5)))
+#define fmodf(a, b)  ((float)fmod((a), (b)))
+#endif /* !C99 && !SUSV3 */
 
 static int nsvg__isspace(char c)
 {
@@ -232,7 +253,7 @@ static NSVG_INLINE float nsvg__minf(float a, float b) { return a < b ? a : b; }
 static NSVG_INLINE float nsvg__maxf(float a, float b) { return a > b ? a : b; }
 
 
-// Simple XML parser
+/* Simple XML parser */
 
 #define NSVG_XML_TAG 1
 #define NSVG_XML_CONTENT 2
@@ -242,7 +263,7 @@ static void nsvg__parseContent(char* s,
 							   void (*contentCb)(void* ud, const char* s),
 							   void* ud)
 {
-	// Trim start white spaces
+	/* Trim start white spaces */
 	while (*s && nsvg__isspace(*s)) s++;
 	if (!*s) return;
 
@@ -262,10 +283,10 @@ static void nsvg__parseElement(char* s,
 	int end = 0;
 	char quote;
 
-	// Skip white space after the '<'
+	/* Skip white space after the '<' */
 	while (*s && nsvg__isspace(*s)) s++;
 
-	// Check if the tag is end tag
+	/* Check if the tag is end tag */
 	if (*s == '/') {
 		s++;
 		end = 1;
@@ -273,21 +294,21 @@ static void nsvg__parseElement(char* s,
 		start = 1;
 	}
 
-	// Skip comments, data and preprocessor stuff.
+	/* Skip comments, data and preprocessor stuff. */
 	if (!*s || *s == '?' || *s == '!')
 		return;
 
-	// Get tag name
+	/* Get tag name */
 	cbname = s;
 	while (*s && !nsvg__isspace(*s)) s++;
 	if (*s) { *s++ = '\0'; }
 
-	// Get attribs
+	/* Get attribs */
 	while (!end && *s && nattr < NSVG_XML_MAX_ATTRIBS-3) {
 		char* name  = NULL;
 		char* value = NULL;
 
-		// Skip white space before the attrib name
+		/* Skip white space before the attrib name */
 		while (*s && nsvg__isspace(*s)) s++;
 		if (!*s) break;
 		if (*s == '/') {
@@ -295,31 +316,31 @@ static void nsvg__parseElement(char* s,
 			break;
 		}
 		name = s;
-		// Find end of the attrib name.
+		/* Find end of the attrib name. */
 		while (*s && !nsvg__isspace(*s) && *s != '=') s++;
 		if (*s) { *s++ = '\0'; }
-		// Skip until the beginning of the value.
+		/* Skip until the beginning of the value. */
 		while (*s && *s != '\"' && *s != '\'') s++;
 		if (!*s) break;
 		quote = *s;
 		s++;
-		// Store value and find the end of it.
+		/* Store value and find the end of it. */
 		value = s;
 		while (*s && *s != quote) s++;
 		if (*s) { *s++ = '\0'; }
 
-		// Store only well formed attributes
+		/* Store only well formed attributes */
 		if (name && value) {
 			attr[nattr++] = name;
 			attr[nattr++] = value;
 		}
 	}
 
-	// List terminator
+	/* List terminator */
 	attr[nattr++] = 0;
 	attr[nattr++] = 0;
 
-	// Call callbacks.
+	/* Call callbacks. */
 	if (start && startelCb)
 		(*startelCb)(ud, cbname, attr);
 	if (end && endelCb)
@@ -337,13 +358,13 @@ int nsvg__parseXML(char* input,
 	int state = NSVG_XML_CONTENT;
 	while (*s) {
 		if (*s == '<' && state == NSVG_XML_CONTENT) {
-			// Start of a tag
+			/* Start of a tag */
 			*s++ = '\0';
 			nsvg__parseContent(mark, contentCb, ud);
 			mark = s;
 			state = NSVG_XML_TAG;
 		} else if (*s == '>' && state == NSVG_XML_TAG) {
-			// Start of a content or new tag.
+			/* Start of a content or new tag. */
 			*s++ = '\0';
 			nsvg__parseElement(mark, startelCb, endelCb, ud);
 			mark = s;
@@ -572,18 +593,20 @@ static void nsvg__curveBounds(float* bounds, float* curve)
 	float* v2 = &curve[4];
 	float* v3 = &curve[6];
 
-	// Start the bounding box by end points
+	/* Start the bounding box by end points */
 	bounds[0] = nsvg__minf(v0[0], v3[0]);
 	bounds[1] = nsvg__minf(v0[1], v3[1]);
 	bounds[2] = nsvg__maxf(v0[0], v3[0]);
 	bounds[3] = nsvg__maxf(v0[1], v3[1]);
 
-	// Bezier curve fits inside the convex hull of it's control points.
-	// If control points are inside the bounds, we're done.
+	/**
+	 * Bezier curve fits inside the convex hull of it's control points.
+	 * If control points are inside the bounds, we're done.
+	 */
 	if (nsvg__ptInBounds(v1, bounds) && nsvg__ptInBounds(v2, bounds))
 		return;
 
-	// Add bezier curve inflection points in X and Y.
+	/* Add bezier curve inflection points in X and Y. */
 	for (i = 0; i < 2; i++) {
 		a = -3.0 * v0[i] + 9.0 * v1[i] - 9.0 * v2[i] + 3.0 * v3[i];
 		b = 6.0 * v0[i] - 12.0 * v1[i] + 6.0 * v2[i];
@@ -625,7 +648,7 @@ static NSVGparser* nsvg__createParser(void)
 	if (p->image == NULL) goto error;
 	memset(p->image, 0, sizeof(NSVGimage));
 
-	// Init style
+	/* Init style */
 	nsvg__xformIdentity(p->attr[0].xform);
 	memset(p->attr[0].id, 0, sizeof p->attr[0].id);
 	p->attr[0].fillColor = NSVG_RGB(0,0,0);
@@ -666,7 +689,7 @@ static void nsvg__deletePaths(NSVGpath* path)
 static void nsvg__deletePaint(NSVGpaint* paint)
 {
 	if (paint->type == NSVG_PAINT_LINEAR_GRADIENT || paint->type == NSVG_PAINT_RADIAL_GRADIENT)
-		free(paint->gradient);
+		free(paint->u.gradient);
 }
 
 static void nsvg__deleteGradientData(NSVGgradientData* grad)
@@ -798,7 +821,7 @@ static float nsvg__convertToPixels(NSVGparser* p, NSVGcoordinate c, float orig, 
 		case NSVG_UNITS_CM:			return c.value / 2.54f * p->dpi;
 		case NSVG_UNITS_IN:			return c.value * p->dpi;
 		case NSVG_UNITS_EM:			return c.value * attr->fontSize;
-		case NSVG_UNITS_EX:			return c.value * attr->fontSize * 0.52f; // x-height of Helvetica.
+		case NSVG_UNITS_EX:			return c.value * attr->fontSize * 0.52f; /* x-height of Helvetica. */
 		case NSVG_UNITS_PERCENT:	return orig + c.value / 100.0f * length;
 		default:					return c.value;
 	}
@@ -831,7 +854,7 @@ static NSVGgradient* nsvg__createGradient(NSVGparser* p, const char* id, const f
 	data = nsvg__findGradientData(p, id);
 	if (data == NULL) return NULL;
 
-	// TODO: use ref to fill in all unset values too.
+	/* TODO: use ref to fill in all unset values too. */
 	ref = data;
 	refIter = 0;
 	while (ref != NULL) {
@@ -842,17 +865,17 @@ static NSVGgradient* nsvg__createGradient(NSVGparser* p, const char* id, const f
 			break;
 		}
 		nextRef = nsvg__findGradientData(p, ref->ref);
-		if (nextRef == ref) break; // prevent infite loops on malformed data
+		if (nextRef == ref) break; /* prevent infite loops on malformed data */
 		ref = nextRef;
 		refIter++;
-		if (refIter > 32) break; // prevent infite loops on malformed data
+		if (refIter > 32) break; /* prevent infite loops on malformed data */
 	}
 	if (stops == NULL) return NULL;
 
 	grad = (NSVGgradient*)malloc(sizeof(NSVGgradient) + sizeof(NSVGgradientStop)*(nstops-1));
 	if (grad == NULL) return NULL;
 
-	// The shape width and height.
+	/* The shape width and height. */
 	if (data->units == NSVG_OBJECT_SPACE) {
 		ox = localBounds[0];
 		oy = localBounds[1];
@@ -872,7 +895,7 @@ static NSVGgradient* nsvg__createGradient(NSVGparser* p, const char* id, const f
 		y1 = nsvg__convertToPixels(p, data->linear.y1, oy, sh);
 		x2 = nsvg__convertToPixels(p, data->linear.x2, ox, sw);
 		y2 = nsvg__convertToPixels(p, data->linear.y2, oy, sh);
-		// Calculate transform aligned to the line
+		/* Calculate transform aligned to the line */
 		dx = x2 - x1;
 		dy = y2 - y1;
 		grad->xform[0] = dy; grad->xform[1] = -dx;
@@ -885,7 +908,7 @@ static NSVGgradient* nsvg__createGradient(NSVGparser* p, const char* id, const f
 		fx = nsvg__convertToPixels(p, data->radial.fx, ox, sw);
 		fy = nsvg__convertToPixels(p, data->radial.fy, oy, sh);
 		r = nsvg__convertToPixels(p, data->radial.r, 0, sl);
-		// Calculate transform aligned to the circle
+		/* Calculate transform aligned to the circle */
 		grad->xform[0] = r; grad->xform[1] = 0;
 		grad->xform[2] = 0; grad->xform[3] = r;
 		grad->xform[4] = cx; grad->xform[5] = cy;
@@ -976,7 +999,7 @@ static void nsvg__addShape(NSVGparser* p)
 	shape->paths = p->plist;
 	p->plist = NULL;
 
-	// Calculate shape bounds
+	/* Calculate shape bounds */
 	shape->bounds[0] = shape->paths->bounds[0];
 	shape->bounds[1] = shape->paths->bounds[1];
 	shape->bounds[2] = shape->paths->bounds[2];
@@ -988,32 +1011,32 @@ static void nsvg__addShape(NSVGparser* p)
 		shape->bounds[3] = nsvg__maxf(shape->bounds[3], path->bounds[3]);
 	}
 
-	// Set fill
+	/* Set fill */
 	if (attr->hasFill == 0) {
 		shape->fill.type = NSVG_PAINT_NONE;
 	} else if (attr->hasFill == 1) {
 		shape->fill.type = NSVG_PAINT_COLOR;
-		shape->fill.color = attr->fillColor;
-		shape->fill.color |= (unsigned int)(attr->fillOpacity*255) << 24;
+		shape->fill.u.color = attr->fillColor;
+		shape->fill.u.color |= (unsigned int)(attr->fillOpacity*255) << 24;
 	} else if (attr->hasFill == 2) {
 		shape->fill.type = NSVG_PAINT_UNDEF;
 	}
 
-	// Set stroke
+	/* Set stroke */
 	if (attr->hasStroke == 0) {
 		shape->stroke.type = NSVG_PAINT_NONE;
 	} else if (attr->hasStroke == 1) {
 		shape->stroke.type = NSVG_PAINT_COLOR;
-		shape->stroke.color = attr->strokeColor;
-		shape->stroke.color |= (unsigned int)(attr->strokeOpacity*255) << 24;
+		shape->stroke.u.color = attr->strokeColor;
+		shape->stroke.u.color |= (unsigned int)(attr->strokeOpacity*255) << 24;
 	} else if (attr->hasStroke == 2) {
 		shape->stroke.type = NSVG_PAINT_UNDEF;
 	}
 
-	// Set flags
+	/* Set flags */
 	shape->flags = (attr->visible ? NSVG_FLAGS_VISIBLE : 0x00);
 
-	// Add to tail
+	/* Add to tail */
 	if (p->image->shapes == NULL)
 		p->image->shapes = shape;
 	else
@@ -1040,7 +1063,7 @@ static void nsvg__addPath(NSVGparser* p, char closed)
 	if (closed)
 		nsvg__lineTo(p, p->pts[0], p->pts[1]);
 
-	// Expect 1 + N*3 points (N = number of cubic bezier segments).
+	/* Expect 1 + N*3 points (N = number of cubic bezier segments). */
 	if ((p->npts % 3) != 1)
 		return;
 
@@ -1053,11 +1076,11 @@ static void nsvg__addPath(NSVGparser* p, char closed)
 	path->closed = closed;
 	path->npts = p->npts;
 
-	// Transform path.
+	/* Transform path. */
 	for (i = 0; i < p->npts; ++i)
 		nsvg__xformPoint(&path->pts[i*2], &path->pts[i*2+1], p->pts[i*2], p->pts[i*2+1], attr->xform);
 
-	// Find bounds
+	/* Find bounds */
 	for (i = 0; i < path->npts-1; i += 3) {
 		curve = &path->pts[i*2];
 		nsvg__curveBounds(bounds, curve);
@@ -1086,16 +1109,16 @@ error:
 	}
 }
 
-// We roll our own string to float because the std library one uses locale and messes things up.
+/* We roll our own string to float because the std library one uses locale and messes things up. */
 static double nsvg__atof(const char* s)
 {
 	char* cur = (char*)s;
 	char* end = NULL;
 	double res = 0.0, sign = 1.0;
-	long long intPart = 0, fracPart = 0;
+	long intPart = 0, fracPart = 0, expPart;
 	char hasIntPart = 0, hasFracPart = 0;
 
-	// Parse optional sign
+	/* Parse optional sign */
 	if (*cur == '+') {
 		cur++;
 	} else if (*cur == '-') {
@@ -1103,10 +1126,10 @@ static double nsvg__atof(const char* s)
 		cur++;
 	}
 
-	// Parse integer part
+	/* Parse integer part */
 	if (nsvg__isdigit(*cur)) {
-		// Parse digit sequence
-		intPart = strtoll(cur, &end, 10);
+		/* Parse digit sequence */
+		intPart = strtol(cur, &end, 10);
 		if (cur != end) {
 			res = (double)intPart;
 			hasIntPart = 1;
@@ -1114,12 +1137,12 @@ static double nsvg__atof(const char* s)
 		}
 	}
 
-	// Parse fractional part.
+	/* Parse fractional part. */
 	if (*cur == '.') {
-		cur++; // Skip '.'
+		cur++; /* Skip '.' */
 		if (nsvg__isdigit(*cur)) {
-			// Parse digit sequence
-			fracPart = strtoll(cur, &end, 10);
+			/* Parse digit sequence */
+			fracPart = strtol(cur, &end, 10);
 			if (cur != end) {
 				res += (double)fracPart / pow(10.0, (double)(end - cur));
 				hasFracPart = 1;
@@ -1128,15 +1151,15 @@ static double nsvg__atof(const char* s)
 		}
 	}
 
-	// A valid number should have integer or fractional part.
+	/* A valid number should have integer or fractional part. */
 	if (!hasIntPart && !hasFracPart)
 		return 0.0;
 
-	// Parse optional exponent
+	/* Parse optional exponent */
 	if (*cur == 'e' || *cur == 'E') {
-		long expPart = 0;
-		cur++; // skip 'E'
-		expPart = strtol(cur, &end, 10); // Parse digit sequence with sign
+		expPart = 0;
+		cur++; /* skip 'E' */
+		expPart = strtol(cur, &end, 10); /* Parse digit sequence with sign */
 		if (cur != end) {
 			res *= pow(10.0, (double)expPart);
 		}
@@ -1151,27 +1174,27 @@ static const char* nsvg__parseNumber(const char* s, char* it, const int size)
 	const int last = size-1;
 	int i = 0;
 
-	// sign
+	/* sign */
 	if (*s == '-' || *s == '+') {
 		if (i < last) it[i++] = *s;
 		s++;
 	}
-	// integer part
+	/* integer part */
 	while (*s && nsvg__isdigit(*s)) {
 		if (i < last) it[i++] = *s;
 		s++;
 	}
 	if (*s == '.') {
-		// decimal point
+		/* decimal point */
 		if (i < last) it[i++] = *s;
 		s++;
-		// fraction part
+		/* fraction part */
 		while (*s && nsvg__isdigit(*s)) {
 			if (i < last) it[i++] = *s;
 			s++;
 		}
 	}
-	// exponent
+	/* exponent */
 	if ((*s == 'e' || *s == 'E') && (s[1] != 'm' && s[1] != 'x')) {
 		if (i < last) it[i++] = *s;
 		s++;
@@ -1205,13 +1228,13 @@ static const char* nsvg__getNextPathItemWhenArcFlag(const char* s, char* it)
 static const char* nsvg__getNextPathItem(const char* s, char* it)
 {
 	it[0] = '\0';
-	// Skip white spaces and commas
+	/* Skip white spaces and commas */
 	while (*s && (nsvg__isspace(*s) || *s == ',')) s++;
 	if (!*s) return s;
 	if (*s == '-' || *s == '+' || *s == '.' || nsvg__isdigit(*s)) {
 		s = nsvg__parseNumber(s, it, 64);
 	} else {
-		// Parse command
+		/* Parse command */
 		it[0] = *s++;
 		it[1] = '\0';
 		return s;
@@ -1223,46 +1246,48 @@ static const char* nsvg__getNextPathItem(const char* s, char* it)
 static unsigned int nsvg__parseColorHex(const char* str)
 {
 	unsigned int r=0, g=0, b=0;
-	if (sscanf(str, "#%2x%2x%2x", &r, &g, &b) == 3 )		// 2 digit hex
+	if (sscanf(str, "#%2x%2x%2x", &r, &g, &b) == 3 )		/* 2 digit hex */
 		return NSVG_RGB(r, g, b);
-	if (sscanf(str, "#%1x%1x%1x", &r, &g, &b) == 3 )		// 1 digit hex, e.g. #abc -> 0xccbbaa
-		return NSVG_RGB(r*17, g*17, b*17);			// same effect as (r<<4|r), (g<<4|g), ..
+	if (sscanf(str, "#%1x%1x%1x", &r, &g, &b) == 3 )		/* 1 digit hex, e.g. #abc -> 0xccbbaa */
+		return NSVG_RGB(r*17, g*17, b*17);			/* same effect as (r<<4|r), (g<<4|g), .. */
 	return NSVG_RGB(128, 128, 128);
 }
 
-// Parse rgb color. The pointer 'str' must point at "rgb(" (4+ characters).
-// This function returns gray (rgb(128, 128, 128) == '#808080') on parse errors
-// for backwards compatibility. Note: other image viewers return black instead.
-
+/**
+ * Parse rgb color. The pointer 'str' must point at "rgb(" (4+ characters).
+ * This function returns gray (rgb(128, 128, 128) == '#808080') on parse errors
+ * for backwards compatibility. Note: other image viewers return black instead.
+ */
 static unsigned int nsvg__parseColorRGB(const char* str)
 {
 	int i;
 	unsigned int rgbi[3];
 	float rgbf[3];
-	// try decimal integers first
+	/* try decimal integers first */
 	if (sscanf(str, "rgb(%u, %u, %u)", &rgbi[0], &rgbi[1], &rgbi[2]) != 3) {
-		// integers failed, try percent values (float, locale independent)
+		/* integers failed, try percent values (float, locale independent) */
 		const char delimiter[3] = {',', ',', ')'};
-		str += 4; // skip "rgb("
+		str += 4; /* skip "rgb(" */
 		for (i = 0; i < 3; i++) {
-			while (*str && (nsvg__isspace(*str))) str++; 	// skip leading spaces
-			if (*str == '+') str++;				// skip '+' (don't allow '-')
+			while (*str && (nsvg__isspace(*str))) str++; 	/* skip leading spaces */
+			if (*str == '+') str++;				/* skip '+' (don't allow '-') */
 			if (!*str) break;
 			rgbf[i] = nsvg__atof(str);
 
-			// Note 1: it would be great if nsvg__atof() returned how many
-			// bytes it consumed but it doesn't. We need to skip the number,
-			// the '%' character, spaces, and the delimiter ',' or ')'.
-
-			// Note 2: The following code does not allow values like "33.%",
-			// i.e. a decimal point w/o fractional part, but this is consistent
-			// with other image viewers, e.g. firefox, chrome, eog, gimp.
-
-			while (*str && nsvg__isdigit(*str)) str++;		// skip integer part
+			/**
+			 * Note 1: it would be great if nsvg__atof() returned how many
+			 * bytes it consumed but it doesn't. We need to skip the number,
+			 * the '%' character, spaces, and the delimiter ',' or ')'.
+			 *
+			 * Note 2: The following code does not allow values like "33.%",
+			 * i.e. a decimal point w/o fractional part, but this is consistent
+			 * with other image viewers, e.g. firefox, chrome, eog, gimp.
+			 */
+			while (*str && nsvg__isdigit(*str)) str++;		/* skip integer part */
 			if (*str == '.') {
 				str++;
-				if (!nsvg__isdigit(*str)) break;		// error: no digit after '.'
-				while (*str && nsvg__isdigit(*str)) str++;	// skip fractional part
+				if (!nsvg__isdigit(*str)) break;		/* error: no digit after '.' */
+				while (*str && nsvg__isdigit(*str)) str++;	/* skip fractional part */
 			}
 			if (*str == '%') str++; else break;
 			while (*str && nsvg__isspace(*str)) str++;
@@ -1277,7 +1302,7 @@ static unsigned int nsvg__parseColorRGB(const char* str)
 			rgbi[0] = rgbi[1] = rgbi[2] = 128;
 		}
 	}
-	// clip values as the CSS spec requires
+	/* clip values as the CSS spec requires */
 	for (i = 0; i < 3; i++) {
 		if (rgbi[i] > 255) rgbi[i] = 255;
 	}
@@ -1508,10 +1533,10 @@ static int nsvg__parseUnits(const char* units)
 
 static int nsvg__isCoordinate(const char* s)
 {
-	// optional sign
+	/* optional sign */
 	if (*s == '-' || *s == '+')
 		s++;
-	// must have at least one digit, or start by a dot
+	/* must have at least one digit, or start by a dot */
 	return (nsvg__isdigit(*s) || *s == '.');
 }
 
@@ -1688,7 +1713,7 @@ static void nsvg__parseTransform(float* xform, const char* str)
 static void nsvg__parseUrl(char* id, const char* str)
 {
 	int i = 0;
-	str += 4; // "url(";
+	str += 4; /* "url("; */
 	if (*str && *str == '#')
 		str++;
 	while (i < 63 && *str && *str != ')') {
@@ -1706,7 +1731,7 @@ static char nsvg__parseLineCap(const char* str)
 		return NSVG_CAP_ROUND;
 	else if (strcmp(str, "square") == 0)
 		return NSVG_CAP_SQUARE;
-	// TODO: handle inherit.
+	/* TODO: handle inherit. */
 	return NSVG_CAP_BUTT;
 }
 
@@ -1718,7 +1743,7 @@ static char nsvg__parseLineJoin(const char* str)
 		return NSVG_JOIN_ROUND;
 	else if (strcmp(str, "bevel") == 0)
 		return NSVG_JOIN_BEVEL;
-	// TODO: handle inherit.
+	/* TODO: handle inherit. */
 	return NSVG_JOIN_MITER;
 }
 
@@ -1728,7 +1753,7 @@ static char nsvg__parseFillRule(const char* str)
 		return NSVG_FILLRULE_NONZERO;
 	else if (strcmp(str, "evenodd") == 0)
 		return NSVG_FILLRULE_EVENODD;
-	// TODO: handle inherit.
+	/* TODO: handle inherit. */
 	return NSVG_FILLRULE_NONZERO;
 }
 
@@ -1736,9 +1761,9 @@ static const char* nsvg__getNextDashItem(const char* s, char* it)
 {
 	int n = 0;
 	it[0] = '\0';
-	// Skip white spaces and commas
+	/* Skip white spaces and commas */
 	while (*s && (nsvg__isspace(*s) || *s == ',')) s++;
-	// Advance until whitespace, comma or end.
+	/* Advance until whitespace, comma or end. */
 	while (*s && (!nsvg__isspace(*s) && *s != ',')) {
 		if (n < 63)
 			it[n++] = *s;
@@ -1754,11 +1779,11 @@ static int nsvg__parseStrokeDashArray(NSVGparser* p, const char* str, float* str
 	int count = 0, i;
 	float sum = 0.0f;
 
-	// Handle "none"
+	/* Handle "none" */
 	if (str[0] == 'n')
 		return 0;
 
-	// Parse dashes
+	/* Parse dashes */
 	while (*str) {
 		str = nsvg__getNextDashItem(str, item);
 		if (!*item) break;
@@ -1787,7 +1812,7 @@ static int nsvg__parseAttr(NSVGparser* p, const char* name, const char* value)
 	} else if (strcmp(name, "display") == 0) {
 		if (strcmp(value, "none") == 0)
 			attr->visible = 0;
-		// Don't reset ->visible on display:inline, one display:none hides the whole subtree
+		/* Don't reset ->visible on display:inline, one display:none hides the whole subtree */
 
 	} else if (strcmp(name, "fill") == 0) {
 		if (strcmp(value, "none") == 0) {
@@ -1865,7 +1890,7 @@ static int nsvg__parseNameValue(NSVGparser* p, const char* start, const char* en
 
 	val = str;
 
-	// Right Trim
+	/* Right Trim */
 	while (str > start &&  (*str == ':' || nsvg__isspace(*str))) --str;
 	++str;
 
@@ -1890,13 +1915,13 @@ static void nsvg__parseStyle(NSVGparser* p, const char* str)
 	const char* end;
 
 	while (*str) {
-		// Left Trim
+		/* Left Trim */
 		while(*str && nsvg__isspace(*str)) ++str;
 		start = str;
 		while(*str && *str != ';') ++str;
 		end = str;
 
-		// Right Trim
+		/* Right Trim */
 		while (end > start &&  (*end == ';' || nsvg__isspace(*end))) --end;
 		++end;
 
@@ -2071,7 +2096,7 @@ static void nsvg__pathQuadBezTo(NSVGparser* p, float* cpx, float* cpy,
 		y2 = args[3];
 	}
 
-	// Convert to cubic bezier
+	/* Convert to cubic bezier */
 	cx1 = x1 + 2.0f/3.0f*(cx - x1);
 	cy1 = y1 + 2.0f/3.0f*(cy - y1);
 	cx2 = x2 + 2.0f/3.0f*(cx - x2);
@@ -2104,7 +2129,7 @@ static void nsvg__pathQuadBezShortTo(NSVGparser* p, float* cpx, float* cpy,
 	cx = 2*x1 - *cpx2;
 	cy = 2*y1 - *cpy2;
 
-	// Convert to cubix bezier
+	/* Convert to cubix bezier */
 	cx1 = x1 + 2.0f/3.0f*(cx - x1);
 	cy1 = y1 + 2.0f/3.0f*(cy - y1);
 	cx2 = x2 + 2.0f/3.0f*(cx - x2);
@@ -2136,7 +2161,7 @@ static float nsvg__vecang(float ux, float uy, float vx, float vy)
 
 static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, int rel)
 {
-	// Ported from canvg (https://code.google.com/p/canvg/)
+	/* Ported from canvg (https://code.google.com/p/canvg/) */
 	float rx, ry, rotx;
 	float x1, y1, x2, y2, cx, cy, dx, dy, d;
 	float x1p, y1p, cxp, cyp, s, sa, sb;
@@ -2147,14 +2172,14 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 	int i, ndivs;
 	float hda, kappa;
 
-	rx = fabsf(args[0]);				// y radius
-	ry = fabsf(args[1]);				// x radius
-	rotx = args[2] / 180.0f * NSVG_PI;		// x rotation angle
-	fa = fabsf(args[3]) > 1e-6 ? 1 : 0;	// Large arc
-	fs = fabsf(args[4]) > 1e-6 ? 1 : 0;	// Sweep direction
-	x1 = *cpx;							// start point
+	rx = fabsf(args[0]);				/* y radius */
+	ry = fabsf(args[1]);				/* x radius */
+	rotx = args[2] / 180.0f * NSVG_PI;	/* x rotation angle */
+	fa = fabsf(args[3]) > 1e-6 ? 1 : 0;	/* Large arc */
+	fs = fabsf(args[4]) > 1e-6 ? 1 : 0;	/* Sweep direction */
+	x1 = *cpx;							/* start point */
 	y1 = *cpy;
-	if (rel) {							// end point
+	if (rel) {							/* end point */
 		x2 = *cpx + args[5];
 		y2 = *cpy + args[6];
 	} else {
@@ -2166,7 +2191,7 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 	dy = y1 - y2;
 	d = sqrtf(dx*dx + dy*dy);
 	if (d < 1e-6f || rx < 1e-6f || ry < 1e-6f) {
-		// The arc degenerates to a line
+		/* The arc degenerates to a line */
 		nsvg__lineTo(p, x2, y2);
 		*cpx = x2;
 		*cpy = y2;
@@ -2176,9 +2201,12 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 	sinrx = sinf(rotx);
 	cosrx = cosf(rotx);
 
-	// Convert to center point parameterization.
-	// http://www.w3.org/TR/SVG11/implnote.html#ArcImplementationNotes
-	// 1) Compute x1', y1'
+	/**
+	 * Convert to center point parameterization.
+	 * http://www.w3.org/TR/SVG11/implnote.html#ArcImplementationNotes
+	 *
+	 * 1) Compute x1', y1'
+	 */
 	x1p = cosrx * dx / 2.0f + sinrx * dy / 2.0f;
 	y1p = -sinrx * dx / 2.0f + cosrx * dy / 2.0f;
 	d = nsvg__sqr(x1p)/nsvg__sqr(rx) + nsvg__sqr(y1p)/nsvg__sqr(ry);
@@ -2187,7 +2215,8 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 		rx *= d;
 		ry *= d;
 	}
-	// 2) Compute cx', cy'
+
+	/* 2) Compute cx', cy' */
 	s = 0.0f;
 	sa = nsvg__sqr(rx)*nsvg__sqr(ry) - nsvg__sqr(rx)*nsvg__sqr(y1p) - nsvg__sqr(ry)*nsvg__sqr(x1p);
 	sb = nsvg__sqr(rx)*nsvg__sqr(y1p) + nsvg__sqr(ry)*nsvg__sqr(x1p);
@@ -2199,36 +2228,39 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 	cxp = s * rx * y1p / ry;
 	cyp = s * -ry * x1p / rx;
 
-	// 3) Compute cx,cy from cx',cy'
+	/* 3) Compute cx,cy from cx',cy' */
 	cx = (x1 + x2)/2.0f + cosrx*cxp - sinrx*cyp;
 	cy = (y1 + y2)/2.0f + sinrx*cxp + cosrx*cyp;
 
-	// 4) Calculate theta1, and delta theta.
+	/* 4) Calculate theta1, and delta theta. */
 	ux = (x1p - cxp) / rx;
 	uy = (y1p - cyp) / ry;
 	vx = (-x1p - cxp) / rx;
 	vy = (-y1p - cyp) / ry;
-	a1 = nsvg__vecang(1.0f,0.0f, ux,uy);	// Initial angle
-	da = nsvg__vecang(ux,uy, vx,vy);		// Delta angle
+	a1 = nsvg__vecang(1.0f,0.0f, ux,uy);	/* Initial angle */
+	da = nsvg__vecang(ux,uy, vx,vy);		/* Delta angle */
 
-//	if (vecrat(ux,uy,vx,vy) <= -1.0f) da = NSVG_PI;
-//	if (vecrat(ux,uy,vx,vy) >= 1.0f) da = 0;
-
+#if 0
+	if (vecrat(ux,uy,vx,vy) <= -1.0f) da = NSVG_PI;
+	if (vecrat(ux,uy,vx,vy) >= 1.0f) da = 0;
+#endif
 	if (fs == 0 && da > 0)
 		da -= 2 * NSVG_PI;
 	else if (fs == 1 && da < 0)
 		da += 2 * NSVG_PI;
 
-	// Approximate the arc using cubic spline segments.
+	/* Approximate the arc using cubic spline segments. */
 	t[0] = cosrx; t[1] = sinrx;
 	t[2] = -sinrx; t[3] = cosrx;
 	t[4] = cx; t[5] = cy;
 
-	// Split arc into max 90 degree segments.
-	// The loop assumes an iteration per end point (including start and end), this +1.
+	/**
+	 * Split arc into max 90 degree segments.
+	 * The loop assumes an iteration per end point (including start and end), this +1.
+	 */
 	ndivs = (int)(fabsf(da) / (NSVG_PI*0.5f) + 1.0f);
 	hda = (da / (float)ndivs) / 2.0f;
-	// Fix for ticket #179: division by 0: avoid cotangens around 0 (infinite)
+	/* Fix for ticket #179: division by 0: avoid cotangens around 0 (infinite) */
 	if ((hda < 1e-3f) && (hda > -1e-3f))
 		hda *= 0.5f;
 	else
@@ -2241,8 +2273,8 @@ static void nsvg__pathArcTo(NSVGparser* p, float* cpx, float* cpy, float* args, 
 		a = a1 + da * ((float)i/(float)ndivs);
 		dx = cosf(a);
 		dy = sinf(a);
-		nsvg__xformPoint(&x, &y, dx*rx, dy*ry, t); // position
-		nsvg__xformVec(&tanx, &tany, -dy*rx * kappa, dx*ry * kappa, t); // tangent
+		nsvg__xformPoint(&x, &y, dx*rx, dy*ry, t); /* position */
+		nsvg__xformVec(&tanx, &tany, -dy*rx * kappa, dx*ry * kappa, t); /* tangent */
 		if (i > 0)
 			nsvg__cubicBezTo(p, px+ptanx,py+ptany, x-tanx, y-tany, x, y);
 		px = x;
@@ -2304,8 +2336,10 @@ static void nsvg__parsePath(NSVGparser* p, const char** attr)
 						case 'm':
 						case 'M':
 							nsvg__pathMoveTo(p, &cpx, &cpy, args, cmd == 'm' ? 1 : 0);
-							// Moveto can be followed by multiple coordinate pairs,
-							// which should be treated as linetos.
+							/**
+							 * Moveto can be followed by multiple coordinate pairs,
+							 * which should be treated as linetos.
+							 */
 							cmd = (cmd == 'm') ? 'l' : 'L';
 							rargs = nsvg__getArgsPerElement(cmd);
 							cpx2 = cpx; cpy2 = cpy;
@@ -2360,28 +2394,29 @@ static void nsvg__parsePath(NSVGparser* p, const char** attr)
 			} else {
 				cmd = item[0];
 				if (cmd == 'M' || cmd == 'm') {
-					// Commit path.
+					/* Commit path. */
 					if (p->npts > 0)
 						nsvg__addPath(p, closedFlag);
-					// Start new subpath.
+					/* Start new subpath. */
 					nsvg__resetPath(p);
 					closedFlag = 0;
 					nargs = 0;
 				} else if (initPoint == 0) {
-					// Do not allow other commands until initial point has been set (moveTo called once).
+					/* Do not allow other commands until initial point has been set (moveTo called once). */
 					cmd = '\0';
 				}
 				if (cmd == 'Z' || cmd == 'z') {
 					closedFlag = 1;
-					// Commit path.
+					/* Commit path. */
 					if (p->npts > 0) {
-						// Move current point to first point
+						/* Move current point to first point */
 						cpx = p->pts[0];
 						cpy = p->pts[1];
 						cpx2 = cpx; cpy2 = cpy;
 						nsvg__addPath(p, closedFlag);
 					}
-					// Start new subpath.
+
+					/* Start new subpath. */
 					nsvg__resetPath(p);
 					nsvg__moveTo(p, cpx, cpy);
 					closedFlag = 0;
@@ -2389,13 +2424,14 @@ static void nsvg__parsePath(NSVGparser* p, const char** attr)
 				}
 				rargs = nsvg__getArgsPerElement(cmd);
 				if (rargs == -1) {
-					// Command not recognized
+					/* Command not recognized */
 					cmd = '\0';
 					rargs = 0;
 				}
 			}
 		}
-		// Commit path.
+
+		/* Commit path. */
 		if (p->npts)
 			nsvg__addPath(p, closedFlag);
 	}
@@ -2409,7 +2445,7 @@ static void nsvg__parseRect(NSVGparser* p, const char** attr)
 	float y = 0.0f;
 	float w = 0.0f;
 	float h = 0.0f;
-	float rx = -1.0f; // marks not set
+	float rx = -1.0f; /* marks not set */
 	float ry = -1.0f;
 	int i;
 
@@ -2440,7 +2476,7 @@ static void nsvg__parseRect(NSVGparser* p, const char** attr)
 			nsvg__lineTo(p, x+w, y+h);
 			nsvg__lineTo(p, x, y+h);
 		} else {
-			// Rounded rectangle
+			/* Rounded rectangle */
 			nsvg__moveTo(p, x+rx, y);
 			nsvg__lineTo(p, x+w-rx, y);
 			nsvg__cubicBezTo(p, x+w-rx*(1-NSVG_KAPPA90), y, x+w, y+ry*(1-NSVG_KAPPA90), x+w, y+ry);
@@ -2453,7 +2489,6 @@ static void nsvg__parseRect(NSVGparser* p, const char** attr)
 		}
 
 		nsvg__addPath(p, 1);
-
 		nsvg__addShape(p);
 	}
 }
@@ -2612,24 +2647,24 @@ static void nsvg__parseSVG(NSVGparser* p, const char** attr)
 				p->viewHeight = nsvg__atof(buf);
 			} else if (strcmp(attr[i], "preserveAspectRatio") == 0) {
 				if (strstr(attr[i + 1], "none") != 0) {
-					// No uniform scaling
+					/* No uniform scaling */
 					p->alignType = NSVG_ALIGN_NONE;
 				} else {
-					// Parse X align
+					/* Parse X align */
 					if (strstr(attr[i + 1], "xMin") != 0)
 						p->alignX = NSVG_ALIGN_MIN;
 					else if (strstr(attr[i + 1], "xMid") != 0)
 						p->alignX = NSVG_ALIGN_MID;
 					else if (strstr(attr[i + 1], "xMax") != 0)
 						p->alignX = NSVG_ALIGN_MAX;
-					// Parse X align
+					/* Parse X align */
 					if (strstr(attr[i + 1], "yMin") != 0)
 						p->alignY = NSVG_ALIGN_MIN;
 					else if (strstr(attr[i + 1], "yMid") != 0)
 						p->alignY = NSVG_ALIGN_MID;
 					else if (strstr(attr[i + 1], "yMax") != 0)
 						p->alignY = NSVG_ALIGN_MAX;
-					// Parse meet/slice
+					/* Parse meet/slice */
 					p->alignType = NSVG_ALIGN_MEET;
 					if (strstr(attr[i + 1], "slice") != 0)
 						p->alignType = NSVG_ALIGN_SLICE;
@@ -2724,7 +2759,7 @@ static void nsvg__parseGradientStop(NSVGparser* p, const char** attr)
 		nsvg__parseAttr(p, attr[i], attr[i + 1]);
 	}
 
-	// Add stop to the last gradient.
+	/* Add stop to the last gradient. */
 	grad = p->gradients;
 	if (grad == NULL) return;
 
@@ -2732,7 +2767,7 @@ static void nsvg__parseGradientStop(NSVGparser* p, const char** attr)
 	grad->stops = (NSVGgradientStop*)realloc(grad->stops, sizeof(NSVGgradientStop)*grad->nstops);
 	if (grad->stops == NULL) return;
 
-	// Insert
+	/* Insert */
 	idx = grad->nstops-1;
 	for (i = 0; i < grad->nstops-1; i++) {
 		if (curAttr->stopOffset < grad->stops[i].offset) {
@@ -2756,7 +2791,7 @@ static void nsvg__startElement(void* ud, const char* el, const char** attr)
 	NSVGparser* p = (NSVGparser*)ud;
 
 	if (p->defsFlag) {
-		// Skip everything but gradients in defs
+		/* Skip everything but gradients in defs */
 		if (strcmp(el, "linearGradient") == 0) {
 			nsvg__parseGradient(p, attr, NSVG_PAINT_LINEAR_GRADIENT);
 		} else if (strcmp(el, "radialGradient") == 0) {
@@ -2771,7 +2806,7 @@ static void nsvg__startElement(void* ud, const char* el, const char** attr)
 		nsvg__pushAttr(p);
 		nsvg__parseAttribs(p, attr);
 	} else if (strcmp(el, "path") == 0) {
-		if (p->pathFlag)	// Do not allow nested paths.
+		if (p->pathFlag)	/* Do not allow nested paths. */
 			return;
 		nsvg__pushAttr(p);
 		nsvg__parsePath(p, attr);
@@ -2830,7 +2865,7 @@ static void nsvg__content(void* ud, const char* s)
 {
 	NSVG_NOTUSED(ud);
 	NSVG_NOTUSED(s);
-	// empty
+	/* empty */
 }
 
 static void nsvg__imageBounds(NSVGparser* p, float* bounds)
@@ -2859,7 +2894,7 @@ static float nsvg__viewAlign(float content, float container, int type)
 		return 0;
 	else if (type == NSVG_ALIGN_MAX)
 		return container - content;
-	// mid
+	/* mid */
 	return (container - content) * 0.5f;
 }
 
@@ -2881,7 +2916,7 @@ static void nsvg__scaleToViewbox(NSVGparser* p, const char* units)
 	int i;
 	float* pt;
 
-	// Guess image size if not set completely.
+	/* Guess image size if not set completely. */
 	nsvg__imageBounds(p, bounds);
 
 	if (p->viewWidth == 0) {
@@ -2909,23 +2944,23 @@ static void nsvg__scaleToViewbox(NSVGparser* p, const char* units)
 	ty = -p->viewMiny;
 	sx = p->viewWidth > 0 ? p->image->width / p->viewWidth : 0;
 	sy = p->viewHeight > 0 ? p->image->height / p->viewHeight : 0;
-	// Unit scaling
+	/* Unit scaling */
 	us = 1.0f / nsvg__convertToPixels(p, nsvg__coord(1.0f, nsvg__parseUnits(units)), 0.0f, 1.0f);
 
-	// Fix aspect ratio
+	/* Fix aspect ratio */
 	if (p->alignType == NSVG_ALIGN_MEET) {
-		// fit whole image into viewbox
+		/* fit whole image into viewbox */
 		sx = sy = nsvg__minf(sx, sy);
 		tx += nsvg__viewAlign(p->viewWidth*sx, p->image->width, p->alignX) / sx;
 		ty += nsvg__viewAlign(p->viewHeight*sy, p->image->height, p->alignY) / sy;
 	} else if (p->alignType == NSVG_ALIGN_SLICE) {
-		// fill whole viewbox with image
+		/* fill whole viewbox with image */
 		sx = sy = nsvg__maxf(sx, sy);
 		tx += nsvg__viewAlign(p->viewWidth*sx, p->image->width, p->alignX) / sx;
 		ty += nsvg__viewAlign(p->viewHeight*sy, p->image->height, p->alignY) / sy;
 	}
 
-	// Transform
+	/* Transform */
 	sx *= us;
 	sy *= us;
 	avgs = (sx+sy) / 2.0f;
@@ -2947,14 +2982,14 @@ static void nsvg__scaleToViewbox(NSVGparser* p, const char* units)
 		}
 
 		if (shape->fill.type == NSVG_PAINT_LINEAR_GRADIENT || shape->fill.type == NSVG_PAINT_RADIAL_GRADIENT) {
-			nsvg__scaleGradient(shape->fill.gradient, tx,ty, sx,sy);
-			memcpy(t, shape->fill.gradient->xform, sizeof(float)*6);
-			nsvg__xformInverse(shape->fill.gradient->xform, t);
+			nsvg__scaleGradient(shape->fill.u.gradient, tx,ty, sx,sy);
+			memcpy(t, shape->fill.u.gradient->xform, sizeof(float)*6);
+			nsvg__xformInverse(shape->fill.u.gradient->xform, t);
 		}
 		if (shape->stroke.type == NSVG_PAINT_LINEAR_GRADIENT || shape->stroke.type == NSVG_PAINT_RADIAL_GRADIENT) {
-			nsvg__scaleGradient(shape->stroke.gradient, tx,ty, sx,sy);
-			memcpy(t, shape->stroke.gradient->xform, sizeof(float)*6);
-			nsvg__xformInverse(shape->stroke.gradient->xform, t);
+			nsvg__scaleGradient(shape->stroke.u.gradient, tx,ty, sx,sy);
+			memcpy(t, shape->stroke.u.gradient->xform, sizeof(float)*6);
+			nsvg__xformInverse(shape->stroke.u.gradient->xform, t);
 		}
 
 		shape->strokeWidth *= avgs;
@@ -2974,7 +3009,7 @@ static void nsvg__createGradients(NSVGparser* p)
 				float inv[6], localBounds[4];
 				nsvg__xformInverse(inv, shape->xform);
 				nsvg__getLocalBounds(localBounds, shape, inv);
-				shape->fill.gradient = nsvg__createGradient(p, shape->fillGradient, localBounds, shape->xform, &shape->fill.type);
+				shape->fill.u.gradient = nsvg__createGradient(p, shape->fillGradient, localBounds, shape->xform, &shape->fill.type);
 			}
 			if (shape->fill.type == NSVG_PAINT_UNDEF) {
 				shape->fill.type = NSVG_PAINT_NONE;
@@ -2985,7 +3020,7 @@ static void nsvg__createGradients(NSVGparser* p)
 				float inv[6], localBounds[4];
 				nsvg__xformInverse(inv, shape->xform);
 				nsvg__getLocalBounds(localBounds, shape, inv);
-				shape->stroke.gradient = nsvg__createGradient(p, shape->strokeGradient, localBounds, shape->xform, &shape->stroke.type);
+				shape->stroke.u.gradient = nsvg__createGradient(p, shape->strokeGradient, localBounds, shape->xform, &shape->stroke.type);
 			}
 			if (shape->stroke.type == NSVG_PAINT_UNDEF) {
 				shape->stroke.type = NSVG_PAINT_NONE;
@@ -3007,17 +3042,15 @@ NSVGimage* nsvgParse(char* input, const char* units, float dpi)
 
 	nsvg__parseXML(input, nsvg__startElement, nsvg__endElement, nsvg__content, p);
 
-	// Create gradients after all definitions have been parsed
+	/* Create gradients after all definitions have been parsed */
 	nsvg__createGradients(p);
 
-	// Scale to viewBox
+	/* Scale to viewBox */
 	nsvg__scaleToViewbox(p, units);
 
 	ret = p->image;
 	p->image = NULL;
-
 	nsvg__deleteParser(p);
-
 	return ret;
 }
 
@@ -3036,7 +3069,7 @@ NSVGimage* nsvgParseFromFile(const char* filename, const char* units, float dpi)
 	data = (char*)malloc(size+1);
 	if (data == NULL) goto error;
 	if (fread(data, 1, size, fp) != size) goto error;
-	data[size] = '\0';	// Must be null terminated.
+	data[size] = '\0';	/* Must be null terminated. */
 	fclose(fp);
 	image = nsvgParse(data, units, dpi);
 	free(data);
@@ -3096,6 +3129,6 @@ void nsvgDelete(NSVGimage* image)
 	free(image);
 }
 
-#endif // NANOSVG_IMPLEMENTATION
+#endif /* NANOSVG_IMPLEMENTATION */
+#endif /* NANOSVG_H */
 
-#endif // NANOSVG_H
