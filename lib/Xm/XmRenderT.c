@@ -832,7 +832,7 @@ int XmRenderTableGetTags(XmRenderTable table, XmStringTag **tag_list)
 	for (i = 0; i < rt->count; i++) {
 		if (!(r = XmSharedPtrGet(rt->renditions[i])))
 			continue;
-		*tag_list[count++] = XtNewString(r->tag);
+		(*tag_list)[count++] = XtNewString(r->tag);
 	}
 
 	*tag_list = (XmStringTag *)XtRealloc((XtPointer)*tag_list, count * sizeof **tag_list);
