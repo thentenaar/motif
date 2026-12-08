@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
+
 /*
  * Motif Release 1.2.4
 */
@@ -198,7 +199,7 @@ WmXErrorHandler (Display *display, XErrorEvent *errorEvent)
 
     if ((errorEvent->error_code == BadWindow) &&
 	!XFindContext (DISPLAY, errorEvent->resourceid, wmGD.windowContextType,
-	     (caddr_t *)&pCD))
+	     (XPointer *)&pCD))
     {
 	if (errorEvent->resourceid == pCD->client)
 	{

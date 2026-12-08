@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
+
 /*
  * Motif Release 1.2.3
 */
@@ -898,7 +899,7 @@ void ProcessWmColormapWindows (ClientData *pCD)
 		    colormapCount++;
 		}
 		else if (XFindContext (DISPLAY, property[i],
-		             wmGD.windowContextType, (caddr_t *)&pcd))
+		             wmGD.windowContextType, (XPointer *)&pcd))
 		{
 		    /*
 		     * The window is not a top level window or a window that

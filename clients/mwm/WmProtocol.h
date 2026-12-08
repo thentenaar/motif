@@ -1,4 +1,4 @@
-/* 
+/*
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,10 +19,10 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/ 
-/* 
+*/
+/*
  * Motif Release 1.2
-*/ 
+*/
 
 extern void SetupWmICCC (void);
 extern void SendConfigureNotify (ClientData *pCD);
@@ -30,4 +30,4 @@ extern void SendClientOffsetMessage (ClientData *pCD);
 extern void SendClientMsg (Window window, long type, long data0, Time time, long *pData, int dataLen);
 extern Boolean AddWmTimer (unsigned int timerType, unsigned long timerInterval, ClientData *pCD);
 extern void DeleteClientWmTimers (ClientData *pCD);
-extern void TimeoutProc (caddr_t client_data, XtIntervalId *id);
+extern void TimeoutProc (XtPointer client_data, XtIntervalId *id);
