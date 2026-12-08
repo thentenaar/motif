@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
+
 /*
  * HISTORY
 */
@@ -1062,7 +1063,7 @@ void OccupyActivateCB(Widget w, XtPointer client, XtPointer call)
 	(void)call;
 	XtVaGetValues(wui->background_list, XmNselectedPositionCount, &pos_count,
 	              XmNselectedPositions, &pos_list, NULL);
-	if (pos_count <= 0) // || !(space = GetSpaceFromID(pos_list[0] - 1)))
+	if (pos_count <= 0) /* || !(space = GetSpaceFromID(pos_list[0] - 1))) */
 		goto out;
 
 	for (i = 0; i < pos_count; i++) {
