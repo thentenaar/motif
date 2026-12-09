@@ -31,10 +31,10 @@
 
 struct _XmSharedPtr {
 	void *ptr;
-	_Atomic unsigned long ref;     /**< Ref count on ptr         */
-	_Atomic unsigned long weakref; /**< Ref count on this struct */
-	void (*free)(void *);          /**< Free proc for ptr        */
-	void *(*dup)(void *);          /**< Duplicate proc for ptr   */
+	unsigned long ref;     /**< Ref count on ptr         */
+	unsigned long weakref; /**< Ref count on this struct */
+	void (*free)(void *);  /**< Free proc for ptr        */
+	void *(*dup)(void *);  /**< Duplicate proc for ptr   */
 };
 
 struct dummy {

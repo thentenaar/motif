@@ -91,7 +91,6 @@ static void _init_xt(void)
 	FcResult res;
 	XftFont *f;
 
-	setenv("LANG", "C", 1);
 	display = XtDisplay(init_xt("check_XmRendition"));
 	d = DpiOfXmScreen(XmScreenOfScreen(DefaultScreenOfDisplay(display)));
 

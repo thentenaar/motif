@@ -20,8 +20,7 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-#include <stdio.h>
-#include <stdlib.h>
+
 #include <string.h>
 #include <limits.h>
 #include <X11/Intrinsic.h>
@@ -41,7 +40,6 @@ static Display *display;
 
 static void _init_xt(void)
 {
-	setenv("LANG", "C", 1);
 	shell   = init_xt("check_XmTextF");
 	display = XtDisplay(shell);
 	text    = XmCreateTextField(shell, "text", NULL, 0);

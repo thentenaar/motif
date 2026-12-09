@@ -22,6 +22,7 @@
  */
 
 #include <stdlib.h>
+#include <unistd.h>
 #include <locale.h>
 #include <X11/Intrinsic.h>
 #include <Xm/Xm.h>
@@ -35,7 +36,11 @@ static void _init_xt(void)
 {
 	Widget shell;
 
+#if defined(_POSIX_VERSION) && _POSIX_VERSION >= 200112L
 	setenv("LC_ALL", "C", 1);
+#else /* Assume SUSv2 if not SUSv3+ */
+	putenv("LC_ALL=C");
+#endif
 	setlocale(LC_ALL, "C");
 	shell   = init_xt("check_TxtPropCv");
 	display = XtDisplay(shell);

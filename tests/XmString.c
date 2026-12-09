@@ -23,6 +23,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 #include <wchar.h>
 #include <limits.h>
 #include <locale.h>
@@ -41,8 +42,11 @@ extern void _XmStringSetLocaleTag(const char *lang);
 
 static void _init_xt(void)
 {
-	setenv("LANG", "C", 1);
+#if defined(_POSIX_VERSION) && _POSIX_VERSION >= 200112L
 	setenv("LC_ALL", "C", 1);
+#else /* Assume SUSv2 if not SUSv3+ */
+	putenv("LC_ALL=C");
+#endif
 	setlocale(LC_ALL, "C");
 	init_xt("check_XmString");
 }
@@ -954,7 +958,7 @@ static const struct _unicode_direction_params {
 	XmTextType type;
 	XmStringDirection dir;
 } u_directions[] = {
-#if WCHAR_MAX > 65535
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L && WCHAR_MAX > 65535
 	{ "C",         L"\u200e",          XmWIDECHAR_TEXT,  XmSTRING_DIRECTION_L_TO_R },
 #endif
 	{ "C.UTF-8",   "\xe2\x80\xaa",     XmCHARSET_TEXT,   XmSTRING_DIRECTION_L_TO_R },
@@ -2335,14 +2339,14 @@ static const struct _unicode_pattern_params {
 	{ "C",         L"hello\nworld",              XmWIDECHAR_TEXT,  "hello\nworld", XmUTF8_TEXT },
 	{ "C",         "hello\nworld",               XmMULTIBYTE_TEXT, "hello\nworld", XmUTF8_TEXT },
 	{ "C",         "hello\r\nworld",             XmCHARSET_TEXT,   "hello\nworld", XmUTF8_TEXT },
-#if WCHAR_MAX > 65535
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L && WCHAR_MAX > 65535
 	{ "C",         L"hello\u2028world",          XmWIDECHAR_TEXT,  "hello\nworld", XmUTF8_TEXT },
 #endif
 	{ "C.UTF-8",   "hello\xe2\x80\xa8world",     XmCHARSET_TEXT,   "hello\nworld", XmUTF8_TEXT },
 	{ "C.GB18030", "hello\x81\x36\xa6\x35world", XmCHARSET_TEXT,   "hello\nworld", XmUTF8_TEXT },
 
 	/* Direction patterns */
-#if WCHAR_MAX > 65535
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L && WCHAR_MAX > 65535
 	{ "C",         L"hello\u200eworld",          XmWIDECHAR_TEXT,  "hello\xe2\x80\x8eworld", XmUTF8_TEXT },
 #endif
 	{ "C.UTF-8",   "hello\xe2\x80\xaaworld",     XmCHARSET_TEXT,   "hello\xe2\x80\x8eworld", XmUTF8_TEXT },

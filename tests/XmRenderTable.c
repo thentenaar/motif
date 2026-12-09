@@ -43,7 +43,6 @@ static Display *display;
 
 static void _init_xt(void)
 {
-	setenv("LANG", "C", 1);
 	display = XtDisplay(init_xt("check_XmRenderTable"));
 }
 
