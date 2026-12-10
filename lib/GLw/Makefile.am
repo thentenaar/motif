@@ -7,7 +7,4 @@ lib_LTLIBRARIES      = libGLw.la
 pkgconfig_DATA       = glw.pc
 glwdir               = $(includedir)/GLw
 glw_HEADERS          = GLwDrawA.h GLwMDrawA.h GLwDrawAP.h GLwMDrawAP.h
-DEFAULT_INCLUDES     = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                       -I$(top_builddir)/include -I$(top_builddir)/lib
 AM_CPPFLAGS          = $(GL_CFLAGS) $(X_CFLAGS)
-

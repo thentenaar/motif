@@ -2,9 +2,7 @@
 MAINTAINERCLEANFILES = Makefile.in
 CLEANFILES = $(BUILT_SOURCES)
 EXTRA_DIST = xmstring.list Xm.msg XmStrDefs.ct
-DEFAULT_INCLUDES = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                   -I$(top_builddir)/include -I$(top_builddir)/lib
-AM_CPPFLAGS      = -DXMBINDDIR_FALLBACK=\"@XMBINDDIR_FALLBACK@\" \
+AM_CPPFLAGS      = -I.. -DXMBINDDIR_FALLBACK=\"@XMBINDDIR_FALLBACK@\" \
                    -DINCDIR=\"@INCDIR@\" -DLIBDIR=\"@LIBDIR@\"   \
                    -DDATADIR=\"@DATADIR@\" \
                    $(XCURSOR_CFLAGS) $(X_CFLAGS)

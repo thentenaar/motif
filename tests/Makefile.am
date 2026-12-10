@@ -1,12 +1,9 @@
 
 MAINTAINERCLEANFILES = Makefile.in
-DEFAULT_INCLUDES     = -I$(top_srcdir)/include -I$(top_srcdir)/lib      \
-                       -I$(top_srcdir)/lib/Xm -I$(top_builddir)/include \
-                       -I$(top_builddir)/lib
 AM_TESTS_ENVIRONMENT = env AM_TAP_AWK='$(AWK)'
 LOG_DRIVER           = $(SHELL) $(top_srcdir)/tap-driver.sh
 TESTS                = tests
-AM_CPPFLAGS          = -I. -DRESDIR="$(abs_top_srcdir)/tests/" \
+AM_CPPFLAGS          = -DRESDIR="$(abs_top_srcdir)/tests/" \
                        $(X_CFLAGS) $(CHECK_CFLAGS)
 check_PROGRAMS       = tests
 noinst_HEADERS       = suites.h
