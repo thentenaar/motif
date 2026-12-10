@@ -1909,9 +1909,10 @@ out:
 	if (!rend_io)
 		return True;
 
-	if (!*rend_io && XmWeakPtrLives(render_cache->rendition_head->rendition))
-		*rend_io = XmWeakPtrLock(render_cache->rendition_head->rendition);
-	return True;
+	rend = XmWeakPtrLock(render_cache->rendition_head->rendition);
+	XmRenditionFree(*rend_io);
+	*rend_io = rend;
+	return rend != NULL;
 }
 
 /**
