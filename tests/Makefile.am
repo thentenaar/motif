@@ -4,7 +4,7 @@ AM_TESTS_ENVIRONMENT = env AM_TAP_AWK='$(AWK)'
 LOG_DRIVER           = $(SHELL) $(top_srcdir)/tap-driver.sh
 TESTS                = tests
 AM_CPPFLAGS          = -DRESDIR="$(abs_top_srcdir)/tests/" \
-                       $(X_CFLAGS) $(CHECK_CFLAGS)
+                       $(X_CFLAGS) $(CHECK_CFLAGS) -I$(top_srcdir)/lib
 check_PROGRAMS       = tests
 noinst_HEADERS       = suites.h
 tests_LDADD          = $(top_builddir)/lib/Xm/libXm.la $(X_LIBS) \
