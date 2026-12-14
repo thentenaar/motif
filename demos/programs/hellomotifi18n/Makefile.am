@@ -16,9 +16,7 @@ helloint_DEPENDENCIES = helloint.uid C/uid/l_strings.uid \
                         he/uid/l_strings.uid \
                         ja/uid/l_strings.uid \
                         sv/uid/l_strings.uid
-AM_CPPFLAGS           = $(X_CFLAGS)
-DEFAULT_INCLUDES      = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                        -I$(top_builddir)/include -I$(top_builddir)/lib
+AM_CPPFLAGS           = $(X_CFLAGS) -I$(top_srcdir)/lib
 helloint_LDADD        = $(top_builddir)/lib/Mrm/libMrm.la \
                         $(top_builddir)/lib/Xm/libXm.la $(X_LIBS)
 

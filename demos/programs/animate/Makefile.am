@@ -13,9 +13,7 @@ data_DATA              = $(xmanimate_SOURCES) $(EXTRA_DIST)
 man_MANS               = xmanimate.man
 bin_PROGRAMS           = xmanimate
 xmanimate_DEPENDENCIES = dog.uid plane.uid superman.uid xmanimate.uid
-AM_CPPFLAGS            = -I$(top_srcdir)/demos/lib $(X_CFLAGS)
-DEFAULT_INCLUDES       = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                         -I$(top_builddir)/include -I$(top_builddir)/lib
+AM_CPPFLAGS            = -I$(top_srcdir)/demos/lib $(X_CFLAGS) -I$(top_srcdir)/lib
 xmanimate_LDADD        = $(top_builddir)/demos/lib/Xmd/libXmd.la \
                          $(top_builddir)/lib/Mrm/libMrm.la \
                          $(top_builddir)/lib/Xm/libXm.la $(X_LIBS)

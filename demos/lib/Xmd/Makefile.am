@@ -9,8 +9,6 @@ data_DATA          = $(EXTRA_DIST)
 bin_PROGRAMS       = onHelp
 noinst_LTLIBRARIES = libXmd.la
 libXmd_la_SOURCES  = Help.c Menus.c Print.c AdjView.c
-AM_CPPFLAGS        = $(X_CFLAGS)
-DEFAULT_INCLUDES   = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                     -I$(top_builddir)/include -I$(top_builddir)/lib
+AM_CPPFLAGS        = $(X_CFLAGS) -I$(top_srcdir)/lib
 onHelp_LDADD       = libXmd.la $(top_builddir)/lib/Xm/libXm.la $(X_LIBS)
 
