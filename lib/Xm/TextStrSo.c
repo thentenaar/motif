@@ -230,7 +230,7 @@ _XmTextCharactersToBytes(char * bytes,
       bytes += nbytes;
     }
     if (count >= 0)
-      bytes[count] = '\0';
+      *bytes = '\0';
     break;
   } /* end default */
   } /* end switch */
