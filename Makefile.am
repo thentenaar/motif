@@ -27,3 +27,5 @@ endif
 if WITH_TESTS
 SUBDIRS += tests
 endif
+
+DIST_SUBDIRS = $(SUBDIRS)
