@@ -1658,8 +1658,9 @@ static void cache_rendition(_XmStringEntry ent, const XmRenderTable rt,
 	sr->end       = end;
 	sr->rendition = XmWeakPtrCreate(rend);
 
-	if (!rcache->style)
-		rcache->style = style;
+	/* The cache owns its style; the caller may keep using the original. */
+	if (!rcache->style && style)
+		rcache->style = XmRenditionStyleDup(style);
 
 	if (rcache->rendition_tail) {
 		sr->prev = rcache->rendition_tail;
