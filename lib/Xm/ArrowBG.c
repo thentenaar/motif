@@ -1099,7 +1099,7 @@ Activate(
 {
   XmArrowButtonGadget aw = (XmArrowButtonGadget)wid;
   XButtonPressedEvent *buttonEvent = (XButtonPressedEvent *)event;
-  XmPushButtonCallbackStruct call_value;
+  XmArrowButtonCallbackStruct call_value;
 
   (void)params;
   (void)num_params;
@@ -1137,7 +1137,7 @@ ArmAndActivate(
         Cardinal *num_params)
 {
   XmArrowButtonGadget ab = (XmArrowButtonGadget) w;
-  XmPushButtonCallbackStruct call_value;
+  XmArrowButtonCallbackStruct call_value;
   XtExposeProc expose;
 
   (void)params;
