@@ -3,15 +3,17 @@
 set -eu
 
 set -- \
-"DerivedCoreProperties.txt"        \
-"DerivedNormalizationProps.txt"    \
-"CompositionExclusions.txt"        \
-"UnicodeData.txt"                  \
-"extracted/DerivedNumericType.txt" \
-"extracted/DerivedLineBreak.txt"   \
-"auxiliary/WordBreakProperty.txt"  \
-"emoji/emoji-data.txt"
+"uca/allkeys.txt"                      \
+"ucd/DerivedCoreProperties.txt"        \
+"ucd/DerivedNormalizationProps.txt"    \
+"ucd/CompositionExclusions.txt"        \
+"ucd/UnicodeData.txt"                  \
+"ucd/extracted/DerivedNumericType.txt" \
+"ucd/extracted/DerivedLineBreak.txt"   \
+"ucd/auxiliary/WordBreakProperty.txt"  \
+"ucd/emoji/emoji-data.txt"
 
+VERSION=18.0.0
 REDIRECT=0
 DLOPTS=
 
@@ -50,9 +52,9 @@ do
 	echo "Downloading ${f}"
 	if [ $REDIRECT -eq 0 ]
 	then
-		${DL} ${DLOPTS} https://www.unicode.org/Public/UCD/latest/ucd/${f}
+		${DL} ${DLOPTS} https://www.unicode.org/Public/${VERSION}/${f}
 	else
-		${DL} ${DLOPTS} https://www.unicode.org/Public/UCD/latest/ucd/${f} > ${f}
+		${DL} ${DLOPTS} https://www.unicode.org/Public/${VERSION}/${f} > $(basename ${f})
 	fi
 done
 
