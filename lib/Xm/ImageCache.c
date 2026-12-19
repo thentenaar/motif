@@ -2005,6 +2005,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 		                          dw, dh, psz, 0);
 	}
 
+	/* Drawable offsets are applied only when uploading the image. */
 	for (y = 0; y < dh; y++) {
 		for (x = 0; x < dw; x++) {
 			r = g = b = 0;
@@ -2013,7 +2014,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 
 			/* Anything out of bounds is background */
 			if (ox < sx || oy < sy || ox > sx + sw || oy > sy + sh) {
-				XPutPixel(dest_image, dx + x, dy + y, gcv.background);
+				XPutPixel(dest_image, x, y, gcv.background);
 				continue;
 			}
 
@@ -2066,12 +2067,12 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 			}
 
 			if (src->depth == 1 || vis->class == TrueColor || vis->class == DirectColor) {
-				XPutPixel(dest_image, dx + x, dy + y, pixel);
+				XPutPixel(dest_image, x, y, pixel);
 				continue;
 			}
 
 			if (depth == 1 || vis->map_entries <= 2) {
-				XPutPixel(dest_image, dx + x, dy + y,
+				XPutPixel(dest_image, x, y,
 				          (r | g | b) ? gcv.foreground : gcv.background);
 				continue;
 			}
@@ -2086,7 +2087,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 			/* Slowly interrogate the cache / colormap for Pixel values */
 			if (GetCacheColor(display, screen->cmap, NULL, &xc, NULL))
 				pixel = xc.pixel;
-			XPutPixel(dest_image, dx + x, dy + y, pixel);
+			XPutPixel(dest_image, x, y, pixel);
 		}
 	}
 
@@ -2095,6 +2096,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 		XShmPutImage(display, d, gc, dest_image, 0, 0, dx, dy, dw, dh, False);
 		XShmDetach(display, &shminfo);
 		shmdt(shminfo.shmaddr);
+		dest_image->data = NULL; /* XDestroyImage must not free shared memory. */
 	} else
 #endif /* HAVE_SYS_SHM_H */
 	XPutImage(display, d, gc, dest_image, 0, 0, dx, dy, dw, dh);
