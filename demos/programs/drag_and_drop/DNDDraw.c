@@ -38,7 +38,6 @@ static char rcsid[] = "$TOG: DNDDraw.c /main/7 1997/03/31 13:33:37 dbl $"
 #include "DNDDemo.h"
 static void	RectDraw(Display *, Window , RectPtr );
 
-
 /* The following character arrays hold the bits for
  * the source and state icons for both 32x32 and 16x16 drag icons.
  * The source is a color palette icon and the state is a paint brush icon.
@@ -137,58 +136,42 @@ unsigned char SMALL_INVALID_ICON_BITS[] = {
 /* Globals variables */
 AppInfo appInfo;
 
-
 /* This is a string to pixel conversion function. */
-Pixel
-GetColor(char *colorstr)
+Pixel GetColor(char *colorstr)
 {
+	XrmValue from, to;
 
-    XrmValue    from, to;
-
-    from.size = strlen(colorstr) +1;
-    if (from.size < sizeof(String))
-        from.size = sizeof(String);
-    from.addr = colorstr;
-    to.addr = NULL;
-    XtConvert(topLevel, XmRString, &from, XmRPixel, &to);
-
-    if (to.addr != NULL)
-        return ((Pixel) *((Pixel *) to.addr));
-    else
-        return ( (XtArgVal) NULL);
-
+	from.size = strlen(colorstr) + 1;
+	from.addr = colorstr;
+	to.addr   = NULL;
+	XtConvert(topLevel, XmRString, &from, XmRPixel, &to);
+	return to.addr ? *((Pixel *)to.addr) : 0;
 }
-
 
 /* This procedure is used to initalize the application information structure */
-void
-InitializeAppInfo(void)
+void InitializeAppInfo(void)
 {
+	if (appInfo)
+		return;
 
-    if (!appInfo) {
-
-        appInfo = (AppInfo) XtMalloc(sizeof(AppInfoRec));
-        appInfo->rectGC = NULL;
-        appInfo->currentColor = 0;
-        appInfo->rectDpyTable = NULL;
-        appInfo->rectsAllocd = 0;
-        appInfo->numRects = 0;
-        appInfo->highlightRect = NULL;
-        appInfo->clearRect = NULL;
-        appInfo->doMove = True;
-        appInfo->creatingRect = True;
-        appInfo->operation = XmDROP_MOVE;
-        appInfo->maxCursorWidth = 64;
-        appInfo->maxCursorHeight = 64;
-        appInfo->rectX = 0;
-        appInfo->rectY = 0;
-        appInfo->rectX2 = 0;
-        appInfo->rectY2 = 0;
-
-    }
-
+	appInfo = (AppInfo) XtMalloc(sizeof(AppInfoRec));
+	appInfo->rectGC = NULL;
+	appInfo->currentColor = 0;
+	appInfo->rectDpyTable = NULL;
+	appInfo->rectsAllocd = 0;
+	appInfo->numRects = 0;
+	appInfo->highlightRect = NULL;
+	appInfo->clearRect = NULL;
+	appInfo->doMove = True;
+	appInfo->creatingRect = True;
+	appInfo->operation = XmDROP_MOVE;
+	appInfo->maxCursorWidth = 64;
+	appInfo->maxCursorHeight = 64;
+	appInfo->rectX = 0;
+	appInfo->rectY = 0;
+	appInfo->rectX2 = 0;
+	appInfo->rectY2 = 0;
 }
-
 
 /* This procedure sets the color in the GC for drawing the rectangles
  * in a new color.
