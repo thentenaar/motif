@@ -666,7 +666,6 @@ man_MANS = ApplicationShell.3 \
     XmVaCreateManagedCombinationBox2.3 \
     XmVaCreateManagedCommand.3 \
     XmVaCreateManagedContainer.3 \
-    XmVaCreateManagedDataField.3 \
     XmVaCreateManagedDrawingArea.3 \
     XmVaCreateManagedDrawnButton.3 \
     XmVaCreateManagedDropDown.3 \
