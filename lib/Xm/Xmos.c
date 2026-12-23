@@ -1499,7 +1499,7 @@ XtAppContext _XmLock(Display *d)
 	XtAppContext ctx;
 
 	if (!d) d = _XmGetDefaultDisplay();
-	if ((ctx = XtDisplayToApplicationContext(d)))
+	if ((ctx = d ? XtDisplayToApplicationContext(d) : NULL))
 		_XmAppLock(ctx);
 	else _XmProcessLock();
 
@@ -1512,7 +1512,7 @@ XtAppContext _XmLockWidget(Widget w)
 	XtAppContext ctx;
 
 	d = w ? XtDisplayOfObject(w) : _XmGetDefaultDisplay();
-	if ((ctx = XtDisplayToApplicationContext(d)))
+	if ((ctx = d ? XtDisplayToApplicationContext(d) : NULL))
 		_XmAppLock(ctx);
 	else _XmProcessLock();
 
