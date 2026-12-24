@@ -35,7 +35,6 @@
 #include "CutPasteI.h"
 #include "HashI.h"
 #include "MessagesI.h"
-#include "ResEncodI.h"
 #include "TransferI.h"
 #include "XmI.h"
 
@@ -2001,11 +2000,11 @@ XmeStandardTargets(Widget w, int count, int *tcount)
 {
   enum { XmATARGETS, XmATIMESTAMP, XmAFOREGROUND, XmABACKGROUND,
 	 XmACLASS, XmANAME, XmACLIENT_WINDOW, XmA_MOTIF_RENDER_TABLE,
-	 XmA_MOTIF_ENCODING_REGISTRY, NUM_ATOMS };
+	 NUM_ATOMS };
   static char *atom_names[] = {
     XmSTARGETS, XmSTIMESTAMP, XmIFOREGROUND, XmIBACKGROUND,
     XmICLASS, XmINAME, XmSCLIENT_WINDOW, XmS_MOTIF_RENDER_TABLE,
-    XmS_MOTIF_ENCODING_REGISTRY };
+    };
 
   int i = 0;
   Atom atoms[XtNumber(atom_names)];
@@ -2027,7 +2026,6 @@ XmeStandardTargets(Widget w, int count, int *tcount)
   targets[i] = atoms[XmANAME]; i++;
   targets[i] = atoms[XmACLIENT_WINDOW]; i++;
   targets[i] = atoms[XmA_MOTIF_RENDER_TABLE]; i++;
-  targets[i] = atoms[XmA_MOTIF_ENCODING_REGISTRY]; i++;
 
   /* Realloc the full size now */
   targets = (Atom *) XtRealloc((char*) targets, sizeof(Atom) * (count + i));
@@ -2049,11 +2047,11 @@ XmeStandardConvert(Widget w,
 {
   enum { XmATARGETS, XmAFOREGROUND, XmAPIXEL, XmABACKGROUND,
 	 XmACLASS, XmANAME, XmACLIENT_WINDOW, XmA_MOTIF_RENDER_TABLE,
-	 XmA_MOTIF_ENCODING_REGISTRY, NUM_ATOMS };
+	 NUM_ATOMS };
   static char *atom_names[] = {
     XmSTARGETS, XmIFOREGROUND, XmIPIXEL, XmIBACKGROUND,
     XmICLASS, XmINAME, XmSCLIENT_WINDOW, XmS_MOTIF_RENDER_TABLE,
-    XmS_MOTIF_ENCODING_REGISTRY };
+    };
 
   Arg arg[1];
   Atom atoms[XtNumber(atom_names)];
@@ -2201,13 +2199,6 @@ XmeStandardConvert(Widget w,
       cs -> length = size;
       cs -> type = atoms[XmA_MOTIF_RENDER_TABLE];
     }
-  } else if (atoms[XmA_MOTIF_ENCODING_REGISTRY] == cs -> target) {
-    int len;
-
-    cs -> format = 8;
-    cs -> type = XA_STRING;
-    cs -> value = _XmGetEncodingRegistryTarget(&len);
-    cs -> length = len;
   }
   _XmAppUnlock(app);
 }

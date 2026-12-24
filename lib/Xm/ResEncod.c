@@ -32,7 +32,6 @@
 
 #include <Xm/XmosP.h>
 #include "MessagesI.h"
-#include "ResEncodI.h"
 #include "XmI.h"
 #include "XmosI.h"
 #include "XmStringI.h"
@@ -478,58 +477,6 @@ XmRegisterSegmentEncoding(
 
   _XmProcessUnlock();
   return(ret_val);
-}
-
-
-
-/************************************************************************
- *
- * _XmGetEncodingRegistryTarget returns the current encoding registry
- * as a list of NULL separated items.  The length is returned through
- * the passed length pointer.
- *
- ************************************************************************/
-XtPointer
-_XmGetEncodingRegistryTarget(int *length)
-{
-  int i, count, total_size;
-  SegmentEncoding *current;
-  char *rval;
-
-  total_size = 0;
-
-  _XmProcessLock();
-  current = _encoding_registry_ptr;
-  while(current != NULL) {
-    total_size += strlen(EncodingRegistryTag(current)) +
-      strlen(EncodingRegistryEncoding(current)) + 2;
-    current = EncodingRegistryNext(current);
-  }
-
-  *length = total_size;
-
-  /* Create output buffer large enough for all the
-     pairs of tags and encodings */
-  rval = XtMalloc(sizeof(char) * total_size);
-
-  i = 0;
-  current = _encoding_registry_ptr;
-  while(current != NULL) {
-    count = strlen(EncodingRegistryTag(current));
-    strcpy(&rval[i], EncodingRegistryTag(current));
-    i += count;
-    rval[i] = 0;
-    i++;
-    count = strlen(EncodingRegistryEncoding(current));
-    strcpy(&rval[i], EncodingRegistryEncoding(current));
-    i += count;
-    rval[i] = 0;
-    i++;
-    current = EncodingRegistryNext(current);
-  }
-
-  _XmProcessUnlock();
-  return((XtPointer) rval);
 }
 
 /************************************************************************

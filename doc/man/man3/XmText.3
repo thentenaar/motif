@@ -45,7 +45,7 @@
 .ds f2\"
 .ds f3\"
 .ds f4\"
-.ta 8n 16n 24n 32n 40n 48n 56n 64n 72n 
+.ta 8n 16n 24n 32n 40n 48n 56n 64n 72n
 .TH "XmText" "library call"
 .SH "NAME"
 \fBXmText\fP \(em The Text widget class
@@ -238,16 +238,6 @@ The widget transfers the timestamp used to acquire the selection as type
 .IP "\fB_MOTIF_RENDER_TABLE\fP" 10
 The widget transfers \fBXmNrenderTable\fP if it exists, or else the
 default text render table, as type \fBSTRING\fP\&.
-.IP "\fB_MOTIF_ENCODING_REGISTRY\fP" 10
-The widget transfers its encoding registry as type \fBSTRING\fP\&.
-The value is a list of NULL separated items in the
-form of tag encoding pairs\&.
-This target symbolizes the transfer target for the
-Motif Segment Encoding Registry\&.
-Widgets and applications can use this Registry to register
-text encoding formats for specified render table tags\&.
-Applications access this Registry by calling
-\fBXmRegisterSegmentEncoding\fP and \fBXmMapSegmentEncoding\fP\&.
 .PP
 As a destination for data, Text chooses a target and requests conversion
 of the selection to that target\&.
@@ -2152,7 +2142,7 @@ If no selection exists or the pointer is outside the selection, this
 action prepares to start a secondary selection at the pointer position\&.
 .PP
 .RS
-\fBNote:  
+\fBNote:
 .IP "" 10
 Note that when dragging a secondary selection to a different widget,
 focus will shift momentarily to the second widget, and then back to

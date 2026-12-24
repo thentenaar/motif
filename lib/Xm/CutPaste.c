@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,13 +20,13 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$TOG: CutPaste.c /main/27 1999/05/26 17:42:48 samborn $"
 #endif
 #endif
 
-#define CUTPASTE
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
@@ -4470,8 +4470,7 @@ GetTypeFromTarget(Display *display, Atom target)
     XmAINSERT_PROPERTY, XmAINSERT_SELECTION, XmALENGTH,
     XmALINK_SELECTION, XmAMULTIPLE, XmATARGETS, XmATEXT, XmATIMESTAMP,
     XmA_MOTIF_CLIPBOARD_TARGETS, XmA_MOTIF_DEFERRED_CLIPBOARD_TARGETS,
-    XmA_MOTIF_ENCODING_REGISTRY, XmA_MOTIF_EXPORT_TARGETS,
-    XmA_MOTIF_RENDER_TABLE, XmAUTF8_STRING, NUM_ATOMS };
+    XmA_MOTIF_EXPORT_TARGETS, XmA_MOTIF_RENDER_TABLE, XmAUTF8_STRING, NUM_ATOMS };
   static char *atom_names[] = {
     XmIATOM_PAIR, XmIBACKGROUND, XmICHARACTER_POSITION, XmICLASS,
     XmICOLUMN_NUMBER, XmIFOREGROUND, XmIHOST_NAME, XmILINE_NUMBER,
@@ -4481,8 +4480,7 @@ GetTypeFromTarget(Display *display, Atom target)
     XmSINSERT_PROPERTY, XmSINSERT_SELECTION, XmSLENGTH,
     XmSLINK_SELECTION, XmSMULTIPLE, XmSTARGETS, XmSTEXT, XmSTIMESTAMP,
     XmS_MOTIF_CLIPBOARD_TARGETS, XmS_MOTIF_DEFERRED_CLIPBOARD_TARGETS,
-    XmS_MOTIF_ENCODING_REGISTRY, XmS_MOTIF_EXPORT_TARGETS,
-    XmS_MOTIF_RENDER_TABLE, XmSUTF8_STRING };
+    XmS_MOTIF_EXPORT_TARGETS, XmS_MOTIF_RENDER_TABLE, XmSUTF8_STRING };
   Atom atoms[XtNumber(atom_names)];
 
   assert(XtNumber(atom_names) == NUM_ATOMS);
@@ -4547,8 +4545,6 @@ GetTypeFromTarget(Display *display, Atom target)
       target == atoms[XmALINK_SELECTION] ||
       target == atoms[XmAINSERT_PROPERTY])
     return(atoms[XmANone]);
-  if (target == atoms[XmA_MOTIF_ENCODING_REGISTRY])
-    return(XA_STRING);
 
   return(target); /* by default */
 }

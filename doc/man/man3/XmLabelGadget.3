@@ -45,7 +45,7 @@
 .ds f2\"
 .ds f3\"
 .ds f4\"
-.ta 8n 16n 24n 32n 40n 48n 56n 64n 72n 
+.ta 8n 16n 24n 32n 40n 48n 56n 64n 72n
 .TH "XmLabelGadget" "library call"
 .SH "NAME"
 \fBXmLabelGadget\fP \(em The LabelGadget widget class
@@ -218,16 +218,6 @@ The widget transfers the timestamp used to acquire the selection as type
 .IP "\fB_MOTIF_RENDER_TABLE\fP" 10
 The widget transfers \fBXmNrenderTable\fP if it exists, or else the
 default text render table, as type \fBSTRING\fP\&.
-.IP "\fB_MOTIF_ENCODING_REGISTRY\fP" 10
-The widget transfers its encoding registry as type \fBSTRING\fP\&.
-The value is a list of NULL separated items in the
-form of tag encoding pairs\&.
-This target symbolizes the transfer target for the
-Motif Segment Encoding Registry\&.
-Widgets and applications can use this Registry to register
-text encoding formats for specified render table tags\&.
-Applications access this Registry by calling
-\fBXmRegisterSegmentEncoding\fP and \fBXmMapSegmentEncoding\fP\&.
 .SS "Classes"
 .PP
 LabelGadget inherits behavior,
@@ -465,9 +455,9 @@ unshifted mnemonic key\&.
 Specifies the character set of the mnemonic for the label\&.
 The default is \fBXmFONTLIST_DEFAULT_TAG\fP\&.
 .IP "\fBXmNpixmapPlacement\fP" 10
-The location of the pixmap with respect to the text label. This resource 
+The location of the pixmap with respect to the text label. This resource
 can take one of the following values: \fBXmPIXMAP_TOP\fP, \fBXmPIXMAP_BOTTOM\fP,
-\fBXmPIXMAP_LEFT\fP, and \fBXmPIXMAP_RIGHT\fP. A type converter has been 
+\fBXmPIXMAP_LEFT\fP, and \fBXmPIXMAP_RIGHT\fP. A type converter has been
 registered that converts the following strings: "top", "bottom", "left", and
 "right".
 .IP "\fBXmNpixmapTextPadding\fP" 10

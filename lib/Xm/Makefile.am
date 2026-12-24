@@ -109,7 +109,6 @@ RCMenuI.h \
 RegionI.h \
 RepTypeI.h \
 ResConverI.h \
-ResEncodI.h \
 ResIndI.h \
 RowColumnI.h \
 ScreenI.h \
