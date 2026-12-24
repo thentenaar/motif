@@ -326,13 +326,11 @@ static XtResource resources[] =
     sizeof(Dimension), XtOffsetOf(XmPrimitiveRec, primitive.highlight_thickness),
     XmRImmediate, (XtPointer) 0
   },
-#ifndef XM_PART_BC
   {
     XmNlayoutDirection, XmCLayoutDirection, XmRDirection,
     sizeof(XmDirection), XtOffsetOf(XmPrimitiveRec, primitive.layout_direction),
     XmRImmediate, (XtPointer) XmDEFAULT_DIRECTION
   },
-#endif
   {
     XmNpixmapPlacement, XmCPixmapPlacement, XmRPixmapPlacement,
     sizeof(XmPixmapPlacement), XtOffsetOf(XmLabelRec, label.pixmap_placement),

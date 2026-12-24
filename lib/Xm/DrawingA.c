@@ -125,7 +125,6 @@ static XtResource resources[] =
 	    XtOffsetOf(XmDrawingAreaRec, drawing_area.input_callback),
 	    XmRImmediate, (XtPointer) NULL
 	},
-#ifndef XM_PART_BC
    {	XmNconvertCallback,
 	    XmCCallback, XmRCallback, sizeof (XtCallbackList),
 	    XtOffsetOf(XmDrawingAreaRec, drawing_area.convert_callback),
@@ -137,8 +136,6 @@ static XtResource resources[] =
 	    XtOffsetOf(XmDrawingAreaRec, drawing_area.destination_callback),
 	    XmRImmediate, (XtPointer) NULL
 	},
-#endif
-
 {	XmNresizePolicy,
 	    XmCResizePolicy, XmRResizePolicy, sizeof (unsigned char),
 	    XtOffsetOf(XmDrawingAreaRec, drawing_area.resize_policy),

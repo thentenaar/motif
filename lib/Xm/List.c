@@ -588,13 +588,11 @@ static XtResource resources[] = {
     sizeof(XmStringDirection), XtOffsetOf(XmListRec, list.StrDir),
     XmRImmediate, (XtPointer) XmDEFAULT_DIRECTION
   },
-#ifndef XM_PART_BC
   {
     XmNlayoutDirection, XmCLayoutDirection, XmRDirection,
     sizeof(XmDirection), XtOffsetOf(XmPrimitiveRec, primitive.layout_direction),
     XmRImmediate, (XtPointer) XmDEFAULT_DIRECTION
   },
-#endif
   {
     XmNitems, XmCItems, XmRXmStringTable,
     sizeof(XmStringTable), XtOffsetOf(XmListRec, list.items),

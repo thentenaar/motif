@@ -320,8 +320,6 @@ static XtResource resources[] =
      XtOffsetOf(XmPrimitiveRec, primitive.user_data),
      XmRImmediate, (XtPointer) NULL
    },
-
-#ifndef XM_PART_BC
    {
      XmNpopupHandlerCallback, XmCCallback, XmRCallback,
      sizeof(XtCallbackList),
@@ -339,14 +337,8 @@ static XtResource resources[] =
      sizeof(XmDirection),
      XtOffsetOf(XmPrimitiveRec, primitive.layout_direction),
      XmRCallProc, (XtPointer) _XmDirectionDefault
-   },
-#endif
+   }
 };
-
-#ifdef XM_PART_BC
-XmDirection XmPrimLayoutDir = XmDEFAULT_DIRECTION ;
-#endif
-
 
 /***************************************/
 /*  Definition for synthetic resources */

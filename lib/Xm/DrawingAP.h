@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/ 
+ */
 #ifndef _XmDrawingAreaP_h
 #define _XmDrawingAreaP_h
 
@@ -74,11 +74,8 @@ typedef struct
   XtCallbackList	input_callback;
 
   unsigned char		resize_policy;
-  
-#ifndef XM_PART_BC
   XtCallbackList	convert_callback;
   XtCallbackList	destination_callback;
-#endif
 } XmDrawingAreaPart;
 
 
@@ -101,6 +98,4 @@ typedef struct _XmDrawingAreaRec
 #ifdef __cplusplus
 }  /* Close scope of 'extern "C"' declaration which encloses file. */
 #endif
-
 #endif /* _XmDrawingAreaP_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

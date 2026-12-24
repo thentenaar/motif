@@ -301,14 +301,12 @@ static XtResource resources[] =
      XmRPointer, (XtPointer) NULL
    },
 
-#ifndef XM_PART_BC
    {
      XmNpopupHandlerCallback, XmCCallback, XmRCallback,
      sizeof(XtCallbackList),
      XtOffsetOf(XmManagerRec, manager.popup_handler_callback),
      XmRPointer, (XtPointer) NULL
    },
-#endif
 
    {
      XmNuserData, XmCUserData, XmRPointer,
