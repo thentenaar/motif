@@ -2031,13 +2031,21 @@ no_args:
 		XmStringFree(ove->title);
 		if (copy_title) nve->title = XmStringCopy(nve->title);
 		update = True;
-	} else nve->title = ove->title;
+	} else {
+		nve->title = NULL;
+		if (XmStringIsValid(ove->title))
+			nve->title = ove->title;
+	}
 
 	if (nve->icon_name != ove->icon_name && XmStringIsValid(nve->icon_name)) {
 		XmStringFree(ove->icon_name);
 		if (copy_icon_name) nve->icon_name = XmStringCopy(nve->icon_name);
 		update = True;
-	} else nve->icon_name = ove->icon_name;
+	} else {
+		nve->icon_name = NULL;
+		if (XmStringIsValid(ove->icon_name))
+			nve->icon_name = ove->icon_name;
+	}
 
 	return update;
 }
