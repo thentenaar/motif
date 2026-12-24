@@ -146,7 +146,7 @@ static XtResource resources[] = {
     },
     {
 	XmNdefaultVirtualBindings, XmCDefaultVirtualBindings,
-	XmRString, sizeof(String),
+	XtRString, sizeof(String),
 	Offset(display.bindingsString),
 	XmRImmediate, (XtPointer)NULL,
     },

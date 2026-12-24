@@ -598,7 +598,7 @@ static XtResource resources[] = {
   {
     XmNitems, XmCItems, XmRXmStringTable,
     sizeof(XmStringTable), XtOffsetOf(XmListRec, list.items),
-    XmRStringTable, NULL
+    XtRStringTable, NULL
   },
   {
     XmNitemCount, XmCItemCount, XmRInt,
@@ -608,7 +608,7 @@ static XtResource resources[] = {
   {
     XmNselectedItems, XmCSelectedItems, XmRXmStringTable,
     sizeof(XmStringTable), XtOffsetOf(XmListRec, list.selectedItems),
-    XmRStringTable, NULL
+    XtRStringTable, NULL
   },
   {
     XmNselectedItemCount, XmCSelectedItemCount, XmRInt,

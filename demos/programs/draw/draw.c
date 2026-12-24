@@ -104,10 +104,10 @@ typedef struct {
 
 /* if this stuff was as easily initializable, I would put it local to main */
 static XtResource app_resources[] = {
-  { XtNlines, XtCLines, XmRString, sizeof(String),
-    XtOffset(ApplicationDataPtr, lines), XmRString, "" },
-  { XtNtowns, XtCTowns, XmRString, sizeof(String),
-    XtOffset(ApplicationDataPtr, towns), XmRString, "" },
+  { XtNlines, XtCLines, XtRString, sizeof(String),
+    XtOffset(ApplicationDataPtr, lines), XtRString, "" },
+  { XtNtowns, XtCTowns, XtRString, sizeof(String),
+    XtOffset(ApplicationDataPtr, towns), XtRString, "" },
 };
 
 /* if this stuff was as easily initializable, I would put it local to main */

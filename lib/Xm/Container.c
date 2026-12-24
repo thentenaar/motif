@@ -725,7 +725,7 @@ static	XtResource	resources[] =
 	XmNexpandedStatePixmap,XmCExpandedStatePixmap,XmRDynamicPixmap,
 	sizeof(Pixmap),
 	XtOffsetOf(XmContainerRec, container.expanded_state_pixmap),
-	XmRString,(XtPointer)"expanded"},
+	XtRString,(XtPointer)"expanded"},
     {
 	XmNlargeCellHeight,XmCCellHeight,XmRVerticalDimension,
 	sizeof(Dimension),

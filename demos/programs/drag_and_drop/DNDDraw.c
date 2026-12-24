@@ -144,7 +144,7 @@ Pixel GetColor(char *colorstr)
 	from.size = strlen(colorstr) + 1;
 	from.addr = colorstr;
 	to.addr   = NULL;
-	XtConvert(topLevel, XmRString, &from, XmRPixel, &to);
+	XtConvert(topLevel, XtRString, &from, XmRPixel, &to);
 	return to.addr ? *((Pixel *)to.addr) : 0;
 }
 

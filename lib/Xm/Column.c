@@ -413,17 +413,17 @@ ClassInitialize(void)
     XmColumnClassRec* wc = &xmColumnClassRec;
 
 #if 0	/* POSITION HANDLING */
-    XtSetTypeConverter(XmRString, XmRLabelPosition,
+    XtSetTypeConverter(XtRString, XmRLabelPosition,
 		       (XtTypeConverter) CvtStringToLabelPosition,
 		       NULL, 0, XtCacheAll, NULL);
 #endif
-    XtSetTypeConverter(XmRString, XmRXmAlignment,
+    XtSetTypeConverter(XtRString, XmRXmAlignment,
 		       (XtTypeConverter) CvtStringToXiAlignment,
 		       NULL, 0, XtCacheAll, NULL);
-    XtSetTypeConverter(XmRString, XmRFillStyle,
+    XtSetTypeConverter(XtRString, XmRFillStyle,
 		       (XtTypeConverter) CvtStringToFillStyle,
 		       NULL, 0, XtCacheAll, NULL);
-    XtSetTypeConverter(XmRString, XmRDistribution,
+    XtSetTypeConverter(XtRString, XmRDistribution,
 		       (XtTypeConverter) CvtStringToDistribution,
 		       NULL, 0, XtCacheAll, NULL);
 }

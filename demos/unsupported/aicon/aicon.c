@@ -53,10 +53,10 @@ static ApplicationData AppData;
 #define CValidExtensions "ValidExtensions"
 
 static XtResource resources[] = {
-  { NiconDir, CIconDir, XmRString, sizeof(String),
-	XtOffset(ApplicationDataPtr, icon_dir), XmRString, "." },
-  { NvalidExtensions, CValidExtensions, XmRString, sizeof(String),
-	XtOffset(ApplicationDataPtr, valid_extensions), XmRString,
+  { NiconDir, CIconDir, XtRString, sizeof(String),
+	XtOffset(ApplicationDataPtr, icon_dir), XtRString, "." },
+  { NvalidExtensions, CValidExtensions, XtRString, sizeof(String),
+	XtOffset(ApplicationDataPtr, valid_extensions), XtRString,
 	"xbm,xpm,bm,pm" },
 };
 
@@ -194,7 +194,7 @@ static void PopulateContainer(Widget cont, String dir)
 				       n_icong * sizeof(Widget*));
 	}
 	icong[i] = XtVaCreateWidget(item->d_name, xmIconGadgetClass, cont,
-			  XtVaTypedArg, XmNlargeIconPixmap, XmRString,
+			  XtVaTypedArg, XmNlargeIconPixmap, XtRString,
 			  icon_fullname, strlen(icon_fullname)+1, NULL);
 	i++;
     }

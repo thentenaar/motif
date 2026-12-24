@@ -1118,18 +1118,6 @@ extern "C" {
 #define XmRShort			XtRShort
 #endif
 
-#ifndef XmRString
-#define XmRString			XtRString
-#endif
-
-#ifndef XmRStringArray
-#define XmRStringArray		        XtRStringArray
-#endif
-
-#ifndef XmRStringTable
-#define XmRStringTable			XtRStringTable
-#endif
-
 #ifndef XmRTextPosition
 #define XmRTextPosition			XtCTextPosition
 #endif

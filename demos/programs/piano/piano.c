@@ -1,5 +1,5 @@
 /* $TOG: piano.c /main/11 1997/05/14 13:42:25 bill $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -187,7 +187,7 @@ XtResource appRes[] =
      (XtPointer)DEFAULT_BASE_DURATION},
 
   {"baseFrequency", "BaseFrequency", XtRFloat, sizeof(float),
-     XtOffsetOf(AppData, baseFrequency), XmRString,
+     XtOffsetOf(AppData, baseFrequency), XtRString,
      DEFAULT_BASE_FREQUENCY},
 
   {"useKeyboard", "UseKeyboard", XtRBoolean, sizeof(Boolean),

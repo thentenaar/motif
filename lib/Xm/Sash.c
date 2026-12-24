@@ -76,7 +76,7 @@ static XtResource resources[] = {
 	{
 		XmNcursor, XmCCursor, XmRCursor,
 		sizeof(Cursor), Offset(sash.cursor),
-		XmRString, "double_arrow",
+		XtRString, "double_arrow",
 	},
 	{
 		XmNcallback, XmCCallback, XmRCallback,

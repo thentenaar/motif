@@ -129,9 +129,9 @@ static XtResource resources[] =
   },
 
   {
-    XmNcolorName, XmCString, XmRString,
+    XmNcolorName, XmCString, XtRString,
     sizeof(String), XtOffsetOf(XmColorSelectorRec, cs.color_name),
-    XmRString, "White"
+    XtRString, "White"
   },
   {
     XmNmarginWidth, XmCMargin, XmRHorizontalDimension,
@@ -148,37 +148,37 @@ static XtResource resources[] =
   {
     XmNredSliderLabel, XmCSliderLabel, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.slider_labels[0]),
-    XmRString, (XtPointer) "Red"
+    XtRString, (XtPointer) "Red"
   },
 
   {
     XmNgreenSliderLabel, XmCSliderLabel, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.slider_labels[1]),
-    XmRString, (XtPointer) "Green"
+    XtRString, (XtPointer) "Green"
   },
 
   {
     XmNblueSliderLabel, XmCSliderLabel, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.slider_labels[2]),
-    XmRString, (XtPointer) "Blue"
+    XtRString, (XtPointer) "Blue"
   },
 
   {
     XmNcolorListTogLabel, XmCTogLabel, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.tog_labels[0]),
-    XmRString, (XtPointer) "Color List"
+    XtRString, (XtPointer) "Color List"
   },
 
   {
     XmNsliderTogLabel, XmCTogLabel, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.tog_labels[1]),
-    XmRString,(XtPointer)"Color Sliders"
+    XtRString,(XtPointer)"Color Sliders"
   },
 
   {
     XmNnoCellError, XmCNoCellError, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmColorSelectorRec, cs.strings.no_cell_error),
-    XmRString, (XtPointer)"\n\nNo Color Cell Available!"
+    XtRString, (XtPointer)"\n\nNo Color Cell Available!"
   }
 };
 
@@ -325,7 +325,7 @@ ClassInitialize(void)
 {
     XmColorSelectorClassRec *wc = &xmColorSelectorClassRec;
 
-    XtSetTypeConverter(XmRString, XmRXmColorMode,
+    XtSetTypeConverter(XtRString, XmRXmColorMode,
 		       (XtTypeConverter) CvtStringToColorMode,
 		       NULL, (Cardinal) 0, XtCacheAll, NULL);
 }

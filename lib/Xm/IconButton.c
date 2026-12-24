@@ -209,7 +209,7 @@ static XtActionsRec actionsList[] =
 static XtResource resources[] =
 {
   {
-    XmNlabel, XmCLabel, XmRString,
+    XmNlabel, XmCLabel, XtRString,
     sizeof(String), XtOffsetOf(XmIconButtonRec, icon.label),
     XmRImmediate, (XtPointer) NULL
   },
@@ -425,7 +425,7 @@ static void ClassInit(void)
 {
     XmIconButtonClassRec *wc = &xmIconButtonClassRec;
 
-    XtSetTypeConverter(XmRString, XmRXmIconPlacement,
+    XtSetTypeConverter(XtRString, XmRXmIconPlacement,
 		       (XtTypeConverter) CvtStringToIconPlacement,
 		       NULL, (Cardinal) 0, XtCacheAll, (XtDestructor) NULL);
 }
@@ -1896,7 +1896,7 @@ CreateXmString(Widget w, String str)
     toVal.size = sizeof(XmString);
     toVal.addr = (XtPointer) &xmstr;
 
-    if (XtConvertAndStore(w, XmRString, &fromVal, XmRXmString, &toVal)) {
+    if (XtConvertAndStore(w, XtRString, &fromVal, XmRXmString, &toVal)) {
 	xmstr = XmStringCopy(xmstr); /* because I free it later. */
 	return(xmstr);
     }

@@ -383,10 +383,10 @@ static XtResource resources[]  =
     },
     {   XmNmenuPost,
         XmCMenuPost,
-        XmRString,
+        XtRString,
         sizeof(String),
         XtOffsetOf( struct _XmRowColumnRec, row_column.menuPost),
-        XmRString,
+        XtRString,
         NULL,
     },
     {   XmNadjustLast,
@@ -583,10 +583,10 @@ static XtResource resources[]  =
     },
     {   XmNmenuAccelerator,         /* popup menu accelerator */
         XmCAccelerators,
-        XmRString,
+        XtRString,
         sizeof (char *),
         XtOffsetOf( struct _XmRowColumnRec, row_column.menu_accelerator),
-        XmRString,
+        XtRString,
         (XtPointer) ""
     },
     {   XmNmnemonic,                /* option menu mnemonic */
@@ -600,7 +600,7 @@ static XtResource resources[]  =
     {
 	XmNmnemonicCharSet,
 	XmCMnemonicCharSet,
-	XmRString,
+	XtRString,
 	sizeof(XmStringTag),
 	XtOffsetOf( struct _XmRowColumnRec,row_column.mnemonicCharSet),
 	XmRImmediate,
@@ -689,7 +689,7 @@ static XtResource resources[]  =
 	XmRXmString,
 	sizeof (XmString),
 	XtOffsetOf(XmRowColumnWidgetRec, row_column.tear_off_title),
-	XmRString,
+	XtRString,
 	(XtPointer) NULL
 	},
 };

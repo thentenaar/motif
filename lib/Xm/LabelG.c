@@ -274,13 +274,13 @@ static XtResource resources[] =
     },
 
     {
-        XmNmnemonicCharSet, XmCMnemonicCharSet, XmRString,
+        XmNmnemonicCharSet, XmCMnemonicCharSet, XtRString,
         sizeof(XmStringTag), XtOffsetOf(XmLabelGadgetRec,label.mnemonicCharset),
         XmRImmediate, (XtPointer)  XmFONTLIST_DEFAULT_TAG
     },
 
     {
-        XmNaccelerator, XmCAccelerator, XmRString,
+        XmNaccelerator, XmCAccelerator, XtRString,
         sizeof(char *), XtOffsetOf(XmLabelGadgetRec, label.accelerator),
         XmRImmediate, (XtPointer) NULL
     },

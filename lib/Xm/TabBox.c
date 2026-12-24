@@ -686,21 +686,21 @@ static void ClassPartInitialize(WidgetClass w_class)
 
 static void ClassInitialize(void)
 {
-    XtSetTypeConverter(XmRString, XmRTabOrientation,
+    XtSetTypeConverter(XtRString, XmRTabOrientation,
 		       CvtStringToTabOrientation, NULL, 0, XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRTabStyle,
+    XtSetTypeConverter(XtRString, XmRTabStyle,
 		       CvtStringToTabStyle, NULL, 0, XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRTabMode,
+    XtSetTypeConverter(XtRString, XmRTabMode,
 		       CvtStringToTabMode, NULL, 0, XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRTabEdge,
+    XtSetTypeConverter(XtRString, XmRTabEdge,
 		       CvtStringToTabEdge, NULL, 0, XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRTabSide,
+    XtSetTypeConverter(XtRString, XmRTabSide,
 		       CvtStringToTabSide, NULL, 0, XtCacheNone, NULL);
 #ifdef SCROLLED_LAYOUT
-    XtSetTypeConverter(XmRString, XmRTabArrowPlacement,
+    XtSetTypeConverter(XtRString, XmRTabArrowPlacement,
 		       CvtStringToArrowPlacement, NULL, 0, XtCacheNone, NULL);
 #endif
-    XtSetTypeConverter(XmRString, XmRTabList,
+    XtSetTypeConverter(XtRString, XmRTabList,
 		       CvtStringToTabList, NULL, 0, XtCacheNone,
 		       CvtDestroyTabList);
 }

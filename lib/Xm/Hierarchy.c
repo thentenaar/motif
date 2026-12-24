@@ -335,7 +335,7 @@ static void ClassInit(void)
 {
     XmHierarchyClassRec* wc = &xmHierarchyClassRec;
 
-    XtSetTypeConverter(XmRString, XmRXmHierarchyNodeState,CvtStringToNodeState,
+    XtSetTypeConverter(XtRString, XmRXmHierarchyNodeState,CvtStringToNodeState,
 		       NULL, (Cardinal) 0, XtCacheAll, (XtDestructor) NULL);
 }
 

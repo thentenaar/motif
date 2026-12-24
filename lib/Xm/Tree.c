@@ -343,13 +343,13 @@ WidgetClass xmTreeWidgetClass = (WidgetClass) &xmTreeClassRec;
  */
 static void ClassInit(void)
 {
-    XtSetTypeConverter(XmRString, XmRXmConnectStyle,
+    XtSetTypeConverter(XtRString, XmRXmConnectStyle,
 		       (XtTypeConverter) CvtStringToConnectStyle,
 		       NULL, (Cardinal) 0, XtCacheAll, (XtDestructor) NULL);
-    XtSetTypeConverter(XmRString, XmRXmCompressStyle,
+    XtSetTypeConverter(XtRString, XmRXmCompressStyle,
 		       (XtTypeConverter) CvtStringToCompressStyle,
 		       NULL, (Cardinal) 0, XtCacheAll, (XtDestructor) NULL);
-    XtSetTypeConverter(XmRString, XmRXmLineStyle,
+    XtSetTypeConverter(XtRString, XmRXmLineStyle,
 		       (XtTypeConverter) CvtStringToLineStyle,
 		       NULL, (Cardinal) 0, XtCacheNone, (XtDestructor) NULL);
 }

@@ -1081,10 +1081,10 @@ XtResource wmGlobalScreenResources[] =
 #ifdef WSM
     {   WmNbackdropDirectories,
 	WmCBackdropDirectories,
-	XmRString,
+	XtRString,
 	sizeof(char *),
 	XtOffsetOf(WmGlobalData, backdropDirs),
-	XmRString,
+	XtRString,
 	DEFAULT_BACKDROP_DIR
     },
 #endif /* WSM */

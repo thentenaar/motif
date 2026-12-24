@@ -1271,11 +1271,11 @@ void RegisterBxConverters
     ARGLIST((appContext))
         GRA(XtAppContext, appContext)
 {
-    XtAppSetTypeConverter(appContext, XmRString, XmRXmString,
+    XtAppSetTypeConverter(appContext, XtRString, XmRXmString,
 			  (XtTypeConverter)CvtStringToXmString,
 			  NULL, 0, XtCacheNone, XmStringCvtDestroy);
 
-    XtAppSetTypeConverter(appContext, XmRString, XmRXmStringTable,
+    XtAppSetTypeConverter(appContext, XtRString, XmRXmStringTable,
 			  (XtTypeConverter)CvtStringToXmStringTable,
 			  NULL, 0, XtCacheNone, XmStringTableCvtDestroy);
 }
@@ -1336,7 +1336,7 @@ XtPointer CONVERT
      * Now lets try to convert this data by calling this handy-dandy Xt
      * routine.
      */
-    convResult = XtConvertAndStore(w, XmRString, &fromVal, to_type, &toVal);
+    convResult = XtConvertAndStore(w, XtRString, &fromVal, to_type, &toVal);
 
 
     /*

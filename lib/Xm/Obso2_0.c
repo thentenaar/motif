@@ -425,7 +425,7 @@ _XmGetDefaultBackgroundColorSpec( Screen *screen )
   if (XrmQGetResource(XtScreenDatabase(screen), names, classes,
 		      &rep, &db_value))
      {
-	if (rep == XrmPermStringToQuark(XmRString))
+	if (rep == XrmPermStringToQuark(XtRString))
 	    default_background_color_spec = db_value.addr;
      }
   else default_background_color_spec = XmDEFAULT_BACKGROUND;
@@ -515,7 +515,7 @@ _XmGetDefaultThresholdsForScreen( Screen *screen )
      /* convert the string to an int value */
       to_value.size = sizeof(int);
       to_value.addr = (XPointer) &int_value;
-      if (XtConvertAndStore(&widget, XmRString, &db_value, XmRInt, &to_value))
+      if (XtConvertAndStore(&widget, XtRString, &db_value, XmRInt, &to_value))
       {
 	default_light_threshold_spec = int_value;
 	if ( (default_light_threshold_spec < 0) ||
@@ -538,9 +538,9 @@ _XmGetDefaultThresholdsForScreen( Screen *screen )
      /* convert the string to an int value */
       to_value.size = sizeof(int);
       to_value.addr = (XPointer) &int_value;
-      if (XtConvertAndStore(&widget, XmRString, &db_value, XmRInt, &to_value))
+      if (XtConvertAndStore(&widget, XtRString, &db_value, XmRInt, &to_value))
       {
-        XtConvertAndStore(&widget, XmRString, &db_value, XmRInt, &to_value);
+        XtConvertAndStore(&widget, XtRString, &db_value, XmRInt, &to_value);
 	default_dark_threshold_spec = int_value;
 	if ( (default_dark_threshold_spec < 0) ||
 	     (default_dark_threshold_spec > 100) )
@@ -562,7 +562,7 @@ _XmGetDefaultThresholdsForScreen( Screen *screen )
      /* convert the string to an int value */
       to_value.size = sizeof(int);
       to_value.addr = (XPointer) &int_value;
-      if (XtConvertAndStore(&widget, XmRString, &db_value, XmRInt, &to_value))
+      if (XtConvertAndStore(&widget, XtRString, &db_value, XmRInt, &to_value))
       {
 	default_foreground_threshold_spec = int_value;
 	if ( (default_foreground_threshold_spec < 0) ||

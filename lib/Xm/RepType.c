@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
+
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$TOG: RepType.c /main/17 1997/09/15 10:10:39 cshi $"
@@ -1363,7 +1364,7 @@ XmRepTypeRegister(
     convertArg.address_id   = (XPointer)(long)NewRecord->rep_type_id;
     convertArg.size         = sizeof(convertArg.address_id);
 
-    XtSetTypeConverter( XmRString, NewRecord->rep_type_name, ConvertRepType,
+    XtSetTypeConverter( XtRString, NewRecord->rep_type_name, ConvertRepType,
 		       &convertArg, 1, XtCacheNone, NULL) ;
 
 
@@ -1390,7 +1391,7 @@ XmRepTypeAddReverse(
 	  convertArg.address_mode = XtImmediate;
 	  convertArg.address_id   = (XPointer)(long)rep_type_id;
 	  convertArg.size         = sizeof(convertArg.address_id);
-	  XtSetTypeConverter( Record->rep_type_name, XmRString,
+	  XtSetTypeConverter( Record->rep_type_name, XtRString,
 			     ReverseConvertRepType, &convertArg,
 			     1, XtCacheNone, NULL) ;
 	  Record->reverse_installed = TRUE ;
@@ -1717,7 +1718,7 @@ _XmRepTypeInstallConverters( void )
     convertArg.address_mode = XtImmediate;
     convertArg.address_id   = (XPointer)(long)Index;
     convertArg.size         = sizeof(convertArg.address_id);
-    XtSetTypeConverter(XmRString,
+    XtSetTypeConverter(XtRString,
 		       REAL_UNIT_TYPE_NAME,
 		       ConvertRepType, &convertArg, 1,
 		       XtCacheNone, NULL) ;
@@ -1734,7 +1735,7 @@ _XmRepTypeInstallConverters( void )
       /* only update the index data, the other field are already good */
       convertArg.address_id = (XPointer)(long)Index;
 
-      XtSetTypeConverter(XmRString,
+      XtSetTypeConverter(XtRString,
 			 StandardRepTypes[Index].rep_type_name,
 			 ConvertRepType, &convertArg, 1,
 			 XtCacheNone, NULL) ;

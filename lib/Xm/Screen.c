@@ -135,7 +135,7 @@ static XtResource resources[] = {
 	{
 		XmNmenuCursor, XmCCursor, XmRCursor,
 		sizeof(Cursor), Offset(screen.menuCursor),
-		XmRString, "arrow",
+		XtRString, "arrow",
 	},
 	{
 		XmNunpostBehavior, XmCUnpostBehavior, XmRUnpostBehavior,
@@ -145,7 +145,7 @@ static XtResource resources[] = {
 	{
 		XmNfont, XmCFont, XmRFontStruct,
 		sizeof(XFontStruct *), Offset(screen.font_struct),
-		XmRString, XmDEFAULT_FONT,
+		XtRString, XmDEFAULT_FONT,
 	},
 	{
 		XmNhorizontalFontUnit, XmCHorizontalFontUnit, XmRInt,
@@ -187,7 +187,7 @@ static XtResource resources[] = {
 		XmNinsensitiveStippleBitmap, XmCInsensitiveStippleBitmap,
 		XmRNoScalingBitmap,
 		sizeof(Pixmap), Offset(screen.insensitive_stipple_bitmap),
-		XmRString, XmS50_foreground
+		XtRString, XmS50_foreground
 	}
 };
 #undef Offset

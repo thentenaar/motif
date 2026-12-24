@@ -1,5 +1,5 @@
 /* $TOG: MenuB.c /main/6 1999/05/13 15:33:01 mgreess $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,6 +21,7 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 /*
  * HISTORY
  */
@@ -236,7 +237,7 @@ static XtResource resources[] =
     {
         XmNaccelerator,
 	XmCAccelerator,
-	XmRString,
+	XtRString,
 	sizeof(char *),
 	XtOffsetOf(ExmMenuButtonRec, menu_button.accelerator),
 	XmRImmediate,
@@ -256,7 +257,7 @@ static XtResource resources[] =
     {
         XmNmnemonicCharSet,
 	XmCMnemonicCharSet,
-	XmRString,
+	XtRString,
 	sizeof(XmStringTag),
 	XtOffsetOf(ExmMenuButtonRec, menu_button.mnemonic_charset),
 	XmRImmediate,

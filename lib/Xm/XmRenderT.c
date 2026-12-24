@@ -106,7 +106,7 @@ static XtResource _XmRenditionResources[] = {
     XmRImmediate, (XtPointer)XmAS_IS
   },
   {
-    XmNtag, XmCTag, XmRString,
+    XmNtag, XmCTag, XtRString,
     sizeof(XmStringTag), XtOffsetOf(_XmRenditionRec, tag),
     XmRImmediate, XmS
   },
@@ -121,22 +121,22 @@ static XtResource _XmRenditionResources[] = {
     XmRImmediate, NULL
   },
   { /* This will use XmNfontName for backward compatbility */
-    XmNfontName, XmCFontName, XmRString,
+    XmNfontName, XmCFontName, XtRString,
     sizeof(String), XtOffsetOf(_XmRenditionRec, pattern),
     XmRImmediate, NULL
   },
   {
-    XmNfontFoundry, XmCFontFoundry, XmRString,
+    XmNfontFoundry, XmCFontFoundry, XtRString,
     sizeof(String), XtOffsetOf(_XmRenditionRec, fontFoundry),
     XmRImmediate, NULL
   },
   {
-    XmNfontFamily, XmCFontFamily, XmRString,
+    XmNfontFamily, XmCFontFamily, XtRString,
     sizeof(String), XtOffsetOf(_XmRenditionRec, fontFamily),
     XmRImmediate, NULL
   },
   {
-    XmNfontStyle, XmCFontStyle, XmRString,
+    XmNfontStyle, XmCFontStyle, XtRString,
     sizeof(String), XtOffsetOf(_XmRenditionRec, fontStyle),
     XmRImmediate, NULL
   },

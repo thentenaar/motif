@@ -220,7 +220,7 @@ static XtResource extResources[] =
 	XmRImmediate, (XtPointer) DONT_CARE,
     },
     {
-	XmNmwmMenu, XmCMwmMenu, XmRString,
+	XmNmwmMenu, XmCMwmMenu, XtRString,
 	sizeof(String), Offset(mwm_menu),
 	XmRImmediate, (XtPointer) NULL,
     },
@@ -235,12 +235,12 @@ static XtResource extResources[] =
 	XmRImmediate, NULL,
     },
     {
-	XmNinputMethod, XmCInputMethod, XmRString,
+	XmNinputMethod, XmCInputMethod, XtRString,
 	sizeof(String), Offset(input_method_string),
 	XmRImmediate, NULL,
     },
     {
-	XmNpreeditType, XmCPreeditType, XmRString,
+	XmNpreeditType, XmCPreeditType, XtRString,
 	sizeof(String), Offset(preedit_type_string),
 	XmRImmediate, "OverTheSpot,OffTheSpot,Root,OnTheSpot",
     },
@@ -571,13 +571,13 @@ static void ToTitleEncoding(Widget w, int offset, XtArgVal *value)
 static void
 ClassInitialize( void )
 {
-    XtSetTypeConverter(XmRString,
+    XtSetTypeConverter(XtRString,
 		       XmRHorizontalInt,
 		       CvtStringToHorizontalInt,
 		       selfConvertArgs,
 		       XtNumber(selfConvertArgs),
 		       XtCacheNone, (XtDestructor)NULL);
-    XtSetTypeConverter(XmRString,
+    XtSetTypeConverter(XtRString,
 		       XmRVerticalInt,
 		       CvtStringToVerticalInt,
 		       selfConvertArgs,

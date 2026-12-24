@@ -1,5 +1,5 @@
 /* $TOG: Help.c /main/7 1997/03/31 13:22:37 dbl $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,8 +20,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
+
 /*
  * HISTORY
  */
@@ -129,10 +129,10 @@ static void unmanage_cb(Widget, Widget, XtPointer);
 /* Define the resources for the XmdHelp widget. */
 static XtResource resources[] =
 {
-  { XmdNhelpFile, XmdCHelpFile, XmRString, sizeof(String),
+  { XmdNhelpFile, XmdCHelpFile, XtRString, sizeof(String),
       XtOffsetOf( XmdHelpRec, help.help_file),
       XmRImmediate, (XtPointer) NULL },
-  { XmdNhelpPath, XmdCHelpPath,	XmRString, sizeof(String),
+  { XmdNhelpPath, XmdCHelpPath,	XtRString, sizeof(String),
       XtOffsetOf( XmdHelpRec, help.help_path),
       XmRImmediate, (XtPointer) NULL },
   { XmNspacing, XmCSpacing, XmRDimension, sizeof(Dimension),

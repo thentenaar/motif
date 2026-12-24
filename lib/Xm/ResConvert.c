@@ -443,36 +443,36 @@ _XmRegisterConverters( void )
     {
         _XmRepTypeInstallConverters() ;
 
-        XtSetTypeConverter( XmRString, XmRWidget, CvtStringToWidget,
+        XtSetTypeConverter( XtRString, XmRWidget, CvtStringToWidget,
                             selfConvertArgs, XtNumber(selfConvertArgs),
                             XtCacheNone, (XtDestructor) NULL) ;
-        XtSetTypeConverter( XmRString, XmRWindow, CvtStringToWindow,
+        XtSetTypeConverter( XtRString, XmRWindow, CvtStringToWindow,
                             selfConvertArgs, XtNumber(selfConvertArgs),
                             XtCacheNone, (XtDestructor) NULL) ;
-        XtSetTypeConverter( XmRString, XmRChar, CvtStringToChar, NULL, 0,
+        XtSetTypeConverter( XtRString, XmRChar, CvtStringToChar, NULL, 0,
 			   XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRFontList, CvtStringToXmFontList,
+        XtSetTypeConverter( XtRString, XmRFontList, CvtStringToXmFontList,
                             displayConvertArg,  XtNumber(displayConvertArg),
                             XtCacheByDisplay, CvtStringToXmFontListDestroy);
-        XtSetTypeConverter( XmRString, XmRXmString, CvtStringToXmString,
+        XtSetTypeConverter( XtRString, XmRXmString, CvtStringToXmString,
 			    NULL, 0, (XtCacheNone | XtCacheRefCount),
 			    CvtStringToXmStringDestroy ) ;
-        XtSetTypeConverter( XmRString, XmRKeySym, CvtStringToKeySym,
+        XtSetTypeConverter( XtRString, XmRKeySym, CvtStringToKeySym,
 			   NULL, 0, XtCacheNone, NULL) ;
 
-        XtSetTypeConverter( XmRString, XmRHorizontalPosition,
+        XtSetTypeConverter( XtRString, XmRHorizontalPosition,
                            CvtStringToHorizontalPosition, selfConvertArgs,
                              XtNumber( selfConvertArgs), XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRHorizontalDimension,
+        XtSetTypeConverter( XtRString, XmRHorizontalDimension,
                           CvtStringToHorizontalDimension, selfConvertArgs,
                              XtNumber( selfConvertArgs), XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRVerticalPosition,
+        XtSetTypeConverter( XtRString, XmRVerticalPosition,
                              CvtStringToVerticalPosition, selfConvertArgs,
                              XtNumber( selfConvertArgs), XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRVerticalDimension,
+        XtSetTypeConverter( XtRString, XmRVerticalDimension,
                             CvtStringToVerticalDimension, selfConvertArgs,
                              XtNumber( selfConvertArgs), XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRBooleanDimension,
+        XtSetTypeConverter( XtRString, XmRBooleanDimension,
                              CvtStringToBooleanDimension, selfConvertArgs,
                              XtNumber( selfConvertArgs), XtCacheNone, NULL) ;
 
@@ -481,39 +481,39 @@ _XmRegisterConverters( void )
         XtSetTypeConverter( XmRXmString, XmRCompoundText, XmCvtXmStringToText,
                            NULL, 0, XtCacheNone, NULL) ;
 
-        XtSetTypeConverter( XmRString, XmRCharSetTable,
+        XtSetTypeConverter( XtRString, XmRCharSetTable,
 			   CvtStringToCharSetTable, NULL, 0, XtCacheNone,
 			   CvtStringToCharSetTableDestroy) ;
-        XtSetTypeConverter( XmRString, XmRKeySymTable,
+        XtSetTypeConverter( XtRString, XmRKeySymTable,
 			   CvtStringToKeySymTable, NULL, 0, XtCacheNone,
 			   CvtStringToKeySymTableDestroy) ;
-        XtSetTypeConverter( XmRString, XmRButtonType,
+        XtSetTypeConverter( XtRString, XmRButtonType,
 			   ConvertStringToButtonType, NULL, 0, XtCacheNone,
 			   ConvertStringToButtonTypeDestroy) ;
-        XtSetTypeConverter( XmRString, XmRXmStringTable,
+        XtSetTypeConverter( XtRString, XmRXmStringTable,
 			   CvtStringToXmStringTable, NULL, 0,
 			   (XtCacheNone | XtCacheRefCount),
 			   XmStringCvtDestroy) ;
-        XtSetTypeConverter (XmRString, XmRStringTable,
+        XtSetTypeConverter (XtRString, XtRStringTable,
 			    CvtStringToStringTable, NULL, 0,
 			    (XtCacheNone | XtCacheRefCount),
 			    StringCvtDestroy) ;
-	XtSetTypeConverter( XmRString, XmRCardinalList,
+	XtSetTypeConverter( XtRString, XmRCardinalList,
                         CvtStringToCardinalList, NULL, 0,
                         XtCacheNone, CardinalListCvtDestroy) ;
-        XtSetTypeConverter( XmRString, XmRAtomList,
+        XtSetTypeConverter( XtRString, XmRAtomList,
                     CvtStringToAtomList, NULL, 0,
                       (XtCacheNone | XtCacheRefCount), SimpleDestructor) ;
-        XtSetTypeConverter( XmRString, XmRCardinal,
+        XtSetTypeConverter( XtRString, XmRCardinal,
                             CvtStringToCardinal, NULL, 0,
 			    XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRTextPosition,
+        XtSetTypeConverter( XtRString, XmRTextPosition,
                             CvtStringToTextPosition, NULL, 0,
                             XtCacheNone, NULL) ;
-        XtSetTypeConverter( XmRString, XmRTopItemPosition,
+        XtSetTypeConverter( XtRString, XmRTopItemPosition,
                              CvtStringToTopItemPosition, NULL, 0,
                              XtCacheNone, NULL) ;
-	XtSetTypeConverter(XmRString, XmRRenditionPixel,
+	XtSetTypeConverter(XtRString, XmRRenditionPixel,
 			   CvtStringToRenditionPixel,
 			   (const XtConvertArgList)colorConvertArgs, 2,
 			   XtCacheByDisplay, NULL);
@@ -525,53 +525,53 @@ _XmRegisterConverters( void )
 			   CvtPixelToRenditionPixel, NULL, 0,
 			   XtCacheByDisplay, NULL);
 
-	XtSetTypeConverter(XmRString, XmRSelectColor,
+	XtSetTypeConverter(XtRString, XmRSelectColor,
 			   CvtStringToSelectColor,
 			   (const XtConvertArgList)colorConvertArgs, 2,
 			   XtCacheByDisplay, NULL);
 
-	XtSetTypeConverter(XmRString, XmRTabList,
+	XtSetTypeConverter(XtRString, XmRTabList,
 			   CvtStringToXmTabList, NULL, 0,
 			   (XtCacheAll | XtCacheRefCount),
 			   CvtStringToXmTabListDestroy);
-        XtSetTypeConverter(XmRString, XmRRenderTable,
+        XtSetTypeConverter(XtRString, XmRRenderTable,
 			   CvtStringToRenderTable,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmRenderTableDestroy);
-        XtSetTypeConverter(XmRString, XmRButtonRenderTable,
+        XtSetTypeConverter(XtRString, XmRButtonRenderTable,
 			   CvtStringToButtonRenderTable,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmRenderTableDestroy);
-        XtSetTypeConverter(XmRString, XmRLabelRenderTable,
+        XtSetTypeConverter(XtRString, XmRLabelRenderTable,
 			   CvtStringToLabelRenderTable,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmRenderTableDestroy);
-        XtSetTypeConverter(XmRString, XmRTextRenderTable,
+        XtSetTypeConverter(XtRString, XmRTextRenderTable,
 			   CvtStringToTextRenderTable,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmRenderTableDestroy);
 
-        XtSetTypeConverter(XmRString, XmRButtonFontList,
+        XtSetTypeConverter(XtRString, XmRButtonFontList,
 			   CvtStringToButtonFontList,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmFontListDestroy);
-        XtSetTypeConverter(XmRString, XmRLabelFontList,
+        XtSetTypeConverter(XtRString, XmRLabelFontList,
 			   CvtStringToLabelFontList,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmFontListDestroy);
-        XtSetTypeConverter(XmRString, XmRTextFontList,
+        XtSetTypeConverter(XtRString, XmRTextFontList,
 			   CvtStringToTextFontList,
 			   selfConvertArgs, XtNumber(selfConvertArgs),
 			   (XtCacheNone | XtCacheRefCount),
 			   CvtStringToXmFontListDestroy);
 
-        XtSetTypeConverter(XmRString, XmRCursor,
+        XtSetTypeConverter(XtRString, XmRCursor,
                            CvtStringToCursor,
                            displayConvertArg, XtNumber(displayConvertArg),
                            XtCacheByDisplay,

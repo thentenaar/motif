@@ -1,5 +1,5 @@
 /* $XConsortium: PixConv.c /main/12 1996/12/16 18:32:08 drk $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -119,30 +119,30 @@ _XmRegisterPixmapConverters( void )
 	inited = True;
 
 	/* for icon masks - need scaling */
-	XtSetTypeConverter (XmRString, XmRBitmap,
+	XtSetTypeConverter (XtRString, XmRBitmap,
 			    CvtStringToPixmap,
 			    bitmapArgs, XtNumber(bitmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 	/* for insensitive stipple */
-	XtSetTypeConverter (XmRString, XmRNoScalingBitmap,
+	XtSetTypeConverter (XtRString, XmRNoScalingBitmap,
 			    CvtStringToPixmap,
 			    bitmapNoScalingArgs,
 			    XtNumber(bitmapNoScalingArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 	/* for most pixmap used as icon - need scaling */
-	XtSetTypeConverter (XmRString, XmRDynamicPixmap,
+	XtSetTypeConverter (XtRString, XmRDynamicPixmap,
 			    CvtStringToPixmap,
 			    dynamicArgs, XtNumber(dynamicArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
  	/* for pixmap used as tiling */
-	XtSetTypeConverter (XmRString, XmRNoScalingDynamicPixmap,
+	XtSetTypeConverter (XtRString, XmRNoScalingDynamicPixmap,
 			    CvtStringToPixmap,
 			    dynamicNoScalingArgs,
 			    XtNumber(dynamicNoScalingArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
  	/* for background and shell iconPixmap: no scaling by default */
-	XtSetTypeConverter (XmRString, XmRPixmap,
+	XtSetTypeConverter (XtRString, XmRPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
@@ -157,62 +157,62 @@ _XmRegisterPixmapConverters( void )
 
    define _NO_PIXMAP_CONV_BC if you don't want them */
 
-	XtSetTypeConverter (XmRString, XmRXmBackgroundPixmap,
+	XtSetTypeConverter (XtRString, XmRXmBackgroundPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRPrimForegroundPixmap,
+	XtSetTypeConverter (XtRString, XmRPrimForegroundPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRPrimHighlightPixmap,
+	XtSetTypeConverter (XtRString, XmRPrimHighlightPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRPrimTopShadowPixmap,
+	XtSetTypeConverter (XtRString, XmRPrimTopShadowPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRPrimBottomShadowPixmap,
+	XtSetTypeConverter (XtRString, XmRPrimBottomShadowPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRManForegroundPixmap,
+	XtSetTypeConverter (XtRString, XmRManForegroundPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRManHighlightPixmap,
+	XtSetTypeConverter (XtRString, XmRManHighlightPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRManTopShadowPixmap,
+	XtSetTypeConverter (XtRString, XmRManTopShadowPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRManBottomShadowPixmap,
+	XtSetTypeConverter (XtRString, XmRManBottomShadowPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRGadgetPixmap,
+	XtSetTypeConverter (XtRString, XmRGadgetPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRAnimationPixmap,
+	XtSetTypeConverter (XtRString, XmRAnimationPixmap,
 			    CvtStringToPixmap,
 			    pixmapArgs, XtNumber(pixmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);
 
-	XtSetTypeConverter (XmRString, XmRAnimationMask,
+	XtSetTypeConverter (XtRString, XmRAnimationMask,
 			    CvtStringToPixmap,
 			    bitmapArgs, XtNumber(bitmapArgs),
 			    (XtCacheNone | XtCacheRefCount), NULL);

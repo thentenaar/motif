@@ -228,7 +228,7 @@ static XtResource resources[] =
   {
     XmNpopupCursor, XmCCursor, XmRCursor,
     sizeof(Cursor), XtOffsetOf(XmDropDownRec, combo.popup_cursor),
-    XmRString, (XtPointer) "left_ptr"
+    XtRString, (XtPointer) "left_ptr"
   },
 
   {
@@ -240,7 +240,7 @@ static XtResource resources[] =
   {
     XmNcomboTranslations, XmCTranslations, XmRTranslationTable,
     sizeof(XtTranslations), XtOffsetOf(XmDropDownRec, combo.translations),
-    XmRString, (XtPointer) combo_translations
+    XtRString, (XtPointer) combo_translations
   },
 
   {
@@ -2286,7 +2286,7 @@ SetListFromText(Widget w, Boolean no_action)
 	to.size = sizeof(XmStringTable);
 	to.addr = (XtPointer) &table;
 
-	XtConvertAndStore(XmDropDown_list(cbw), XmRString, &from,
+	XtConvertAndStore(XmDropDown_list(cbw), XtRString, &from,
 			  XmRXmStringTable, &to);
 	XtFree(ptr);
 

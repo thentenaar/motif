@@ -245,7 +245,7 @@ WidgetClass xmButtonBoxWidgetClass = (WidgetClass)&xmButtonBoxClassRec;
  */
 static void ClassInitialize(void)
 {
-    XtSetTypeConverter(XmRString, XmRXmFillOption,
+    XtSetTypeConverter(XtRString, XmRXmFillOption,
 		       (XtTypeConverter) CvtStringToFillOption,
                        NULL, (Cardinal)0, XtCacheAll, (XtDestructor)NULL);
 }

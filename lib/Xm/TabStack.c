@@ -337,7 +337,7 @@ static XtResource resources[] =
   {
     XmNtearOffLabelString, XmCTearOffLabelString, XmRXmString,
     sizeof(XmString), XtOffsetOf(XmTabStackRec, tab_stack.tear_off_label),
-    XmRString, (XtPointer) "Tear Off Tab"
+    XtRString, (XtPointer) "Tear Off Tab"
   },
 #endif
   {
@@ -680,16 +680,16 @@ static void ClassInitialize(void)
      * also use.
      */
     XtInitializeWidgetClass(xmTabBoxWidgetClass);
-    XtSetTypeConverter(XmRString, XmRXmTabSide,
+    XtSetTypeConverter(XtRString, XmRXmTabSide,
 		       CvtStringToXmTabSide, NULL, 0, XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRXmPixmapPlacement,
+    XtSetTypeConverter(XtRString, XmRXmPixmapPlacement,
 		       CvtStringToXmPixmapPlacement, NULL, 0, XtCacheNone,
 		       NULL);
-    XtSetTypeConverter(XmRString, XmRXmPixel,
+    XtSetTypeConverter(XtRString, XmRXmPixel,
 		       CvtStringToXiPixel,
 		       XmColorConvertArgs, XtNumber(XmColorConvertArgs),
 		       XtCacheNone, NULL);
-    XtSetTypeConverter(XmRString, XmRXmPixmap,
+    XtSetTypeConverter(XtRString, XmRXmPixmap,
 		       CvtStringToXiPixmap,
 		       XmColorConvertArgs, XtNumber(XmColorConvertArgs),
 		       XtCacheNone, NULL);
@@ -2575,7 +2575,7 @@ CvtStringToXiPixel(Display *dpy, XrmValue *arg_list, Cardinal *arg_cnt,
 	XiCvtDone(Pixel, result);
     }
 
-    return( XtConvertAndStore(widget, XmRString, from, XmRPixel, to) );
+    return( XtConvertAndStore(widget, XtRString, from, XmRPixel, to) );
 }
 
 static Boolean
@@ -2594,7 +2594,7 @@ CvtStringToXiPixmap(Display *dpy, XrmValue *arg_list, Cardinal *arg_cnt,
 	XiCvtDone(Pixel, result);
     }
 
-    return( XtConvertAndStore(widget, XmRString, from, XmRPrimForegroundPixmap, to) );
+    return( XtConvertAndStore(widget, XtRString, from, XmRPrimForegroundPixmap, to) );
 }
 
 static Boolean

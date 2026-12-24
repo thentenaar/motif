@@ -1151,12 +1151,12 @@ ClassInitialize( void )
     iconGBaseClassExtRec.record_type = XmQmotif;
 
    /* Install the special converters for pixmap/mask */
-    XtSetTypeConverter (XmRString, XmRLargeIconPixmap,
+    XtSetTypeConverter (XtRString, XmRLargeIconPixmap,
 			CvtStringToIconPixmap,
 			largeIconArgs, XtNumber(largeIconArgs),
 			(XtCacheNone | XtCacheRefCount), NULL);
 
-    XtSetTypeConverter (XmRString, XmRSmallIconPixmap,
+    XtSetTypeConverter (XtRString, XmRSmallIconPixmap,
 			CvtStringToIconPixmap,
 			smallIconArgs, XtNumber(smallIconArgs),
 			(XtCacheNone | XtCacheRefCount), NULL);

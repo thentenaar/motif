@@ -317,7 +317,7 @@ FillBindingsFromDB(Display       *dpy,
   XrmValue 	    value;
   Cardinal	    vk_num;
   XrmQuark	    XmQVirtualBinding = XrmPermStringToQuark(XmRVirtualBinding);
-  XrmQuark	    XmQString         = XrmPermStringToQuark(XmRString);
+  XrmQuark	    XmQString         = XrmPermStringToQuark(XtRString);
 
   xrm_class[0] = XmQVirtualBinding;
   xrm_class[1] = 0;
@@ -474,7 +474,7 @@ _XmVirtKeysInitialize(Widget widget)
 	}
     }
 
-  XtSetTypeConverter(XmRString, XmRVirtualBinding, CvtStringToVirtualBinding,
+  XtSetTypeConverter(XtRString, XmRVirtualBinding, CvtStringToVirtualBinding,
 		     NULL, 0, XtCacheNone, (XtDestructor)NULL);
   keyDB = XrmGetStringDatabase( bindingsString );
   FillBindingsFromDB (XtDisplay(xmDisplay), keyDB,

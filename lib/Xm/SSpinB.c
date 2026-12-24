@@ -167,7 +167,7 @@ static XtResource resources[] = {
   {
     XmNvalues, XmCValues, XmRXmStringTable,
     sizeof(XmStringTable), Offset(values),
-    XmRStringTable, NULL
+    XtRStringTable, NULL
   },
 
   {

@@ -76,7 +76,7 @@ static void cancel_printer_cb(Widget, XtPointer,
 /* Define the resources for the XmdPrint widget. */
 static XtResource resources[] =
 {
-  { XmdNprinterList, XmdCPrinterList, XmRString, sizeof(String),
+  { XmdNprinterList, XmdCPrinterList, XtRString, sizeof(String),
       XtOffsetOf( XmdPrintRec, print.printer_list ),
       XmRImmediate, (XtPointer) NULL },
   { XmdNtwoSided, XmdCTwoSided, XmRBoolean, sizeof(Boolean),

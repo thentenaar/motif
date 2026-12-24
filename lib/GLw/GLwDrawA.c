@@ -242,7 +242,7 @@ static XtResource backgroundResources[] = {
 #ifdef __GLX_MOTIF
   {XmNbackground, XmCBackground,XmRPixel,
    sizeof(Pixel),XtOffset(GLwDrawingAreaWidget,core.background_pixel),
-   XmRString,(XtPointer)"lightgrey"},
+   XtRString,(XtPointer)"lightgrey"},
    /*XmRCallProc,(XtPointer)_XmBackgroundColorDefault},*/
 
   {XmNbackgroundPixmap,XmCPixmap,XmRXmBackgroundPixmap,
@@ -270,12 +270,12 @@ static XtResource backgroundResources[] = {
 static XtResource otherColorResources[] = {
   {XmNforeground,XmCForeground,XmRPixel,
    sizeof(Pixel),XtOffset(GLwDrawingAreaWidget,primitive.foreground),
-   XmRString,(XtPointer)"lightgrey"},
+   XtRString,(XtPointer)"lightgrey"},
    /*XmRCallProc, (XtPointer) _XmForegroundColorDefault},*/
 
   {XmNhighlightColor,XmCHighlightColor,XmRPixel,sizeof(Pixel),
    XtOffset(GLwDrawingAreaWidget,primitive.highlight_color),
-   XmRString,(XtPointer)"lightgrey"},
+   XtRString,(XtPointer)"lightgrey"},
    /*XmRCallProc,(XtPointer)_XmHighlightColorDefault},*/
 
   {XmNhighlightPixmap,XmCHighlightPixmap,XmRPrimHighlightPixmap,

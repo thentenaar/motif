@@ -266,7 +266,7 @@ static XtResource constraints[] = {
   },
   { XmNvalues, XmCValues, XmRXmStringTable,
     sizeof(XmStringTable), ConstraintOffset(values),
-    XmRStringTable, NULL
+    XtRStringTable, NULL
   },
   { XmNminimumValue, XmCMinimumValue, XmRInt,
     sizeof(int), ConstraintOffset(minimum_value),
@@ -474,7 +474,7 @@ ClassPartInitialize(WidgetClass classPart)
   /* Install the navigator trait for all subclasses */
   XmeTraitSet((XtPointer)spinC, XmQTnavigator, (XtPointer) &spinBoxNT);
 
-  XtSetTypeConverter( XmRString, XmRPositionValue, CvtStringToPositionValue,
+  XtSetTypeConverter( XtRString, XmRPositionValue, CvtStringToPositionValue,
                       selfConvertArgs, XtNumber(selfConvertArgs),
                       XtCacheNone, (XtDestructor) NULL) ;
 

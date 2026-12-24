@@ -196,7 +196,7 @@ static XtResource resources[] =
          XmRFontList,
          sizeof(XmRenderTable),
          XtOffsetOf( struct _XmMenuShellRec, menu_shell.default_font_list),
-         XmRString,
+         XtRString,
          (XtPointer) NULL
    },
 

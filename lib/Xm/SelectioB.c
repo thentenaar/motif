@@ -242,13 +242,13 @@ static XtResource resources[] =
 	{	XmNselectionLabelString,
 		XmCSelectionLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.selection_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNlistLabelString,
 		XmCListLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.list_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNtextColumns,
@@ -284,25 +284,25 @@ static XtResource resources[] =
 	{	XmNokLabelString,
 		XmCOkLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.ok_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNapplyLabelString,
 		XmCApplyLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.apply_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNcancelLabelString,
 		XmCCancelLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.cancel_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNhelpLabelString,
 		XmCHelpLabelString, XmRXmString, sizeof (XmString),
 		XtOffsetOf( struct _XmSelectionBoxRec, selection_box.help_label_string),
-		XmRString, NULL
+		XtRString, NULL
 	},
 
 	{	XmNnoMatchCallback,

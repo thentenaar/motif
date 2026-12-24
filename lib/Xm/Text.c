@@ -324,15 +324,15 @@ static XtResource resources[] =
   },
 
   {
-    XmNvalue, XmCValue, XmRString, sizeof(String),
+    XmNvalue, XmCValue, XtRString, sizeof(String),
     XtOffsetOf(struct _XmTextRec, text.value),
-    XmRString, ""
+    XtRString, ""
   },
 
   {
     XmNvalueWcs, XmCValueWcs, XmRValueWcs, sizeof(wchar_t*),
     XtOffsetOf(struct _XmTextRec, text.wc_value),
-    XmRString, NULL
+    XtRString, NULL
   },
 
   {

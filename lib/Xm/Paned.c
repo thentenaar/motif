@@ -207,7 +207,7 @@ static XtResource resources[] =
   {
     XmNsashTranslations, XmCTranslations, XmRTranslationTable,
     sizeof(XtTranslations), XtOffsetOf(XmPanedRec, paned.sash_translations),
-    XmRString, (XtPointer)defSashTranslations
+    XtRString, (XtPointer)defSashTranslations
   },
 
   {

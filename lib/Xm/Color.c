@@ -183,7 +183,7 @@ static XColor *GetDefaultBackgroundColor(Screen *screen, Colormap color_map)
   if (XrmQGetResource(XtScreenDatabase(screen), names, classes,
 		      &rep, &db_value))
      {
-       if (rep == XrmPermStringToQuark(XmRString)) {
+       if (rep == XrmPermStringToQuark(XtRString)) {
 	 if (!XParseColor(DisplayOfScreen(screen), color_map, db_value.addr,
 			  &color)) return NULL;
        }

@@ -40,6 +40,15 @@
 #define XmSTRING_COMPONENT_CHARSET \
 	_Pragma("GCC warning \"XmSTRING_COMPONENT_CHARSET is deprecated, use XmSTRING_COMPONENT_TAG instead\"") \
 	XmSTRING_COMPONENT_TAG
+#define XmRStringArray \
+	_Pragma("GCC warning \"XmRStringArray is deprecated, use XtRStringArray instead\"") \
+	XtRStringArray
+#define XmRStringTable \
+	_Pragma("GCC warning \"XmRStringTable is deprecated, use XtRStringTable instead\"") \
+	XtRStringTable
+#define XmRString \
+	_Pragma("GCC warning \"XmRString is deprecated, use XtRString instead\"") \
+	XtRString
 #elif defined(__clang__) && __STDC_VERSION__ >= 199901L
 #define XmSTRING_COMPONENT_FONTLIST_ELEMENT_TAG \
 	_Pragma("clang warning \"XmSTRING_COMPONENT_FONTLIST_ELEMENT_TAG is deprecated, use XmSTRING_COMPONENT_TAG instead\"") \
@@ -47,9 +56,21 @@
 #define XmSTRING_COMPONENT_CHARSET \
 	_Pragma("clang warning \"XmSTRING_COMPONENT_CHARSET is deprecated, use XmSTRING_COMPONENT_TAG instead\"") \
 	XmSTRING_COMPONENT_TAG
+#define XmRStringArray \
+	_Pragma("clang warning \"XmRStringArray is deprecated, use XtRStringArray instead\"") \
+	XtRStringArray
+#define XmRStringTable \
+	_Pragma("clang warning \"XmRStringTable is deprecated, use XtRStringTable instead\"") \
+	XtRStringTable
+#define XmRString \
+	_Pragma("clang warning \"XmRString is deprecated, use XtRString instead\"") \
+	XtRString
 #else
 #define XmSTRING_COMPONENT_FONTLIST_ELEMENT_TAG XmSTRING_COMPONENT_TAG
 #define XmSTRING_COMPONENT_CHARSET XmSTRING_COMPONENT_TAG
+#define XmRStringArray XtRStringArray
+#define XmRStringTable XtRStringTable
+#define XmRString XtRString
 #endif
 /* }}} */
 

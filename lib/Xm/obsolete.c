@@ -64,7 +64,7 @@ void XmCvtStringToUnitType(XrmValuePtr args, Cardinal *num_args,
 	 * So we use REAL_UNIT_TYPE_NAME, which has been registered with the
 	 * same semantics as the original XmRUnitType in RepType.c
 	 */
-	XtConvertAndStore(XmGetXmDisplay(dpy), XmRString, from_val, REAL_UNIT_TYPE_NAME, to_val);
+	XtConvertAndStore(XmGetXmDisplay(dpy), XtRString, from_val, REAL_UNIT_TYPE_NAME, to_val);
 }
 
 /************************************************************************
