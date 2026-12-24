@@ -27,10 +27,6 @@
 #include <stdlib.h>
 #include <Xm/XmP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #define ISEMPTY(r) ((r)->numRects == 0)
 
 /*  1 if two Boxs overlap.
@@ -223,9 +219,4 @@ extern XmRegion _XmRegionFromImage(
 			XImage *image );
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmRegionI_h */

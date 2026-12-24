@@ -1,5 +1,4 @@
-/* $TOG: HashI.h /main/6 1997/06/18 17:39:16 samborn $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,18 +20,14 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $TOG: HashI.h /main/6 1997/06/18 17:39:16 samborn $ */
 
 #ifndef _XmHashI_h
 #define _XmHashI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef int	                XmHashValue;
 typedef XtPointer               XmHashKey;
@@ -65,10 +60,4 @@ void _XmPrintHashTable(XmHashTable);
 #endif
 
 #define _XmGetHashEntry(table, key) _XmGetHashEntryIterate(table, key, NULL)
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmHashI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

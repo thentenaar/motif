@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,21 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: DragIconI.h /main/6 1995/07/14 10:25:29 drk $ */
+
 #ifndef _XmDragIconI_h
 #define _XmDragIconI_h
 
 #include <Xm/DragIconP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -44,11 +38,4 @@ extern void _XmDragIconClean(XmDragIconObject icon1,
 			     XmDragIconObject icon3) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmDragIconI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

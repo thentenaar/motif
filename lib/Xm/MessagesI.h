@@ -25,10 +25,6 @@
 
 #include <X11/Intrinsic.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 externalref const char *_XmMsgBaseClass_0000 ;
 externalref const char *_XmMsgBaseClass_0001 ;
 externalref const char *_XmMsgBaseClass_0002 ;
@@ -315,10 +311,4 @@ externalref const char *_XmMsgSSpinB_0003 ;
 externalref const char *XME_WARNING;
 
 #include "XmMsgI.h"
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmMessagesI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

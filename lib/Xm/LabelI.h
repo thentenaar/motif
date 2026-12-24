@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,22 +19,16 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: LabelI.h /main/5 1995/07/13 17:31:52 drk $ */
+
 #ifndef _XmLabelI_h
 #define _XmLabelI_h
 
 #include <Xm/LabelP.h>
 #include <Xm/MenuT.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -44,13 +38,5 @@ extern char* _XmCBNameActivate(void);
 extern char* _XmCBNameValueChanged(void);
 extern void _XmLabelCalcTextRect(Widget wid) ;
 
-
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmLabelI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,21 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: MenuStateI.h /main/5 1995/07/13 17:36:46 drk $ */
+
 #ifndef _XmMenuStateI_h
 #define _XmMenuStateI_h
 
 #include <Xm/MenuStateP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -48,10 +42,4 @@ extern void _XmSetInDragMode(
 extern XmMenuState _XmGetMenuState(
                         Widget widget) ;
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmMenuStateI_h */

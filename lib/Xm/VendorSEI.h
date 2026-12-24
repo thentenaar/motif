@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,32 +19,19 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: VendorSEI.h /main/5 1995/07/13 18:19:24 drk $ */
+
 #ifndef _XmVendorSEI_h
 #define _XmVendorSEI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations for VendorSE.c    ********/
 
 extern unsigned char _XmGetAudibleWarning(Widget w) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmVendorSEI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

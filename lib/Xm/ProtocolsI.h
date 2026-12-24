@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,32 +19,20 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: ProtocolsI.h /main/5 1995/07/13 17:42:04 drk $ */
+
 #ifndef _XmProtocolsI_h
 #define _XmProtocolsI_h
 
 #include <Xm/ProtocolsP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /********    Private Function Declarations    ********/
 
-extern void _XmInstallProtocols( 
+extern void _XmInstallProtocols(
                         Widget w) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmProtocolsI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

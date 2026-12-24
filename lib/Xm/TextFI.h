@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,21 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: TextFI.h /main/5 1995/07/13 18:05:32 drk $ */
+
 #ifndef _XmTextFI_h
 #define _XmTextFI_h
 
 #include <Xm/TextFP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -80,10 +74,4 @@ extern void _XmTextFieldHandleSecondaryFinished(Widget w,
 						XEvent *event);
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmTextFI_h */

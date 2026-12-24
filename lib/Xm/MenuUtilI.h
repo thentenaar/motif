@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: MenuUtilI.h /main/6 1996/07/23 16:45:49 pascale $ */
+
 #ifndef _XmMenuUtilI_h
 #define _XmMenuUtilI_h
 
 #include <Xm/MenuUtilP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations    ********/
 
@@ -119,9 +114,4 @@ extern void _XmMenuTraversalHandler(
                         Widget pw,
                         XmTraversalDirection direction) ;
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmMenuUtilI_h */

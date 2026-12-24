@@ -23,14 +23,11 @@
  */
 
 /* $XConsortium: TextI.h /main/6 1996/05/29 13:45:16 pascale $ */
+
 #ifndef _XmTextI_h
 #define _XmTextI_h
 
 #include <Xm/TextP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations    ********/
 
@@ -99,9 +96,4 @@ extern void _XmTextValidate(XmTextPosition *start,
 extern XmTextPosition _XmTextSetPreeditPosition(Widget w,
                                                 XmTextPosition cursor_position);
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmTextI_h */
-

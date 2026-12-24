@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: ScrolledWI.h /main/5 1995/07/13 17:56:39 drk $ */
+
 #ifndef _XmScrolledWI_h
 #define _XmScrolledWI_h
 
 #include <Xm/ScrolledWP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define SWCEPTR(wc)  ((XmScrolledWindowClassExt *)(&(((XmScrolledWindowWidgetClass)(wc))->swindow_class.extension)))
 
@@ -47,15 +42,8 @@ extern "C" {
 extern void _XmSWNotifyGeoChange(Widget sw,
 				 Widget child,
 				 XtWidgetGeometry *request);
-extern Boolean _XmSWGetClipArea(Widget widget, 
+extern Boolean _XmSWGetClipArea(Widget widget,
 				XRectangle *rect);
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmScrolledWI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

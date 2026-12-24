@@ -1,5 +1,4 @@
-/* $XConsortium: CareVisualTI.h /main/5 1995/07/15 20:48:25 drk $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,31 +19,22 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $XConsortium: CareVisualTI.h /main/5 1995/07/15 20:48:25 drk $ */
+
 #ifndef _XmCareVisualTI_h
 #define _XmCareVisualTI_h
 
 #include <Xm/Xm.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /********    Private Function Declarations    ********/
 
-extern Boolean _XmNotifyChildrenVisual( 
+extern Boolean _XmNotifyChildrenVisual(
 				       Widget cur,
 				       Widget new_w,
 				       Mask visual_flag) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmCareVisualTI_h */

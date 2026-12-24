@@ -39,10 +39,6 @@
 #define __has_builtin(x) 0
 #endif
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 extern Boolean _init_modifiers;
 extern unsigned int NumLockMask;
 extern unsigned int ScrollLockMask;
@@ -244,7 +240,4 @@ extern XtAppContext _XmLock(Display *);
 extern XtAppContext _XmLockWidget(Widget);
 extern void _XmUnlock(XtAppContext);
 
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmI_h */

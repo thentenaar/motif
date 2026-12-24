@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: XmImI.h /main/5 1995/07/13 18:23:12 drk $ */
+
 #ifndef _XmImI_h
 #define _XmImI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for XmIm.c    ********/
 
@@ -43,10 +38,4 @@ extern void _XmImResize(Widget vw) ;
 extern void _XmImRedisplay(Widget vw) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmImI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

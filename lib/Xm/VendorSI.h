@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: VendorSI.h /main/5 1995/07/13 18:19:43 drk $ */
+
 #ifndef _XmVendorSI_h
 #define _XmVendorSI_h
 
 #include <Xm/VendorSP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /* used in visual resources declaration and in _XmDefaultVisualResources.
    Cannot use 0 which is None = CopyFromParent, the Xt default */
@@ -49,10 +44,4 @@ extern void _XmRemoveGrab(
 extern void _XmDefaultVisualResources(Widget widget) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmVendorSI_h */

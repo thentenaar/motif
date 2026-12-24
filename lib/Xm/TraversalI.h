@@ -20,22 +20,15 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-
 #ifndef _XmTraversalI_h
 #define _XmTraversalI_h
 
 #include <Xm/XmP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
 #define NavigTypeIsTabGroup(navigation_type) \
   ((navigation_type == XmTAB_GROUP) || \
    (navigation_type == XmSTICKY_TAB_GROUP) || \
    (navigation_type == XmEXCLUSIVE_TAB_GROUP))
-
 
 typedef enum {
     XmUnrelated,
@@ -278,9 +271,4 @@ extern void _XmTabListDelete(
                         Widget wid) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmTraversalI_h */
-

@@ -1,5 +1,4 @@
-/* $XConsortium: CutPasteI.h /main/5 1995/07/15 20:50:21 drk $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,24 +20,15 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $XConsortium: CutPasteI.h /main/5 1995/07/15 20:50:21 drk $ */
 
 #ifndef _XmCutPasteI_H
 #define _XmCutPasteI_H
 
 #include <Xm/CutPaste.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void _XmClipboardPassType(Atom);
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
 
 #endif /* _XmCutPasteI_H */

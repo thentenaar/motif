@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 #ifndef _XmDragICCI_h
 #define _XmDragICCI_h
 
@@ -28,11 +28,6 @@
 #include <X11/Xmd.h>
 #include "DragCI.h"
 #include "DropSMgrI.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /*
  *  Xm ICC internal definitions
@@ -542,9 +537,4 @@ extern void _XmInitByteOrderChar( void ) ;
 /********    End Private Function Declarations    ********/
 
 #define _XmInitDragICC(dd)	_XmInitByteOrderChar()
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
 #endif /* _XmDragICCI_h */

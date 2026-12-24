@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,10 +19,8 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
-/*
- * HISTORY
-*/
+ */
+
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: CntrbmI.h /main/5 1995/07/14 10:15:34 drk $"
@@ -31,10 +29,6 @@ static char rcsid[] = "$XConsortium: CntrbmI.h /main/5 1995/07/14 10:15:34 drk $
 
 #ifndef	_XmCntrbmP_h
 #define	_XmCntrbmP_h
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /***************************/
 /* Default collapsedPixmap */
@@ -57,9 +51,5 @@ static char xm_expanded16_bits[] = {
    0x80, 0x01, 0x80, 0x01, 0xc0, 0x03, 0xc0, 0x03, 0xe0, 0x07, 0xe0, 0x07,
    0xf0, 0x0f, 0xf0, 0x0f, 0xf8, 0x1f, 0xf8, 0x1f, 0xfc, 0x3f, 0xfc, 0x3f,
    0xfe, 0x7f, 0xfe, 0x7f, 0xff, 0xff, 0xff, 0xff};
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
 
 #endif /* _XmCntrbmP_h */

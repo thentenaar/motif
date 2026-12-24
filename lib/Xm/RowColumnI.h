@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,9 +20,6 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
 
 #ifdef REV_INFO
 #ifndef lint
@@ -34,10 +31,6 @@ static char *rcsidRowColumnIH = "$XConsortium: RowColumnI.h /main/6 1996/08/15 1
 #define _XmRowColumnI_h
 
 #include <Xm/RowColumnP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define UNDEFINED_TYPE -1
 #define POST_TIME_OUT	3 /* sec */ * 1000
@@ -163,7 +156,6 @@ extern "C" {
 #define RCIndex(w)    (((XmRowColumnConstraintRec *)(w)->core.constraints)\
                        ->row_column.position_index)
 
-
 /********    Private Function Declarations    ********/
 
 extern void _XmRC_KeyboardInputHandler(
@@ -188,10 +180,4 @@ extern void _XmRC_RemoveFromPostFromListOnDestroyCB(Widget w, XtPointer clientDa
 extern void _XmRC_CheckAndSetOptionCascade(XmRowColumnWidget menu) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif  /* _XmRowColumnI_h */
-/* DON'T ADD STUFF AFTER THIS #endif */

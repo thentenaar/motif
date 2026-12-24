@@ -19,18 +19,14 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
 
 /* $XConsortium: GeoUtilsI.h /main/5 1995/07/13 17:28:18 drk $ */
+
 #ifndef _XmGeoUtilsI_h
 #define _XmGeoUtilsI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for GeoUtils.c    ********/
 
@@ -129,9 +125,4 @@ extern XtGeometryResult _XmMakeGeometryRequest(
                         XtWidgetGeometry *geom) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmGeoUtilsI_h */

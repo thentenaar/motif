@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,30 +19,24 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: MenuShellI.h /main/5 1995/07/13 17:36:29 drk $ */
+
 #ifndef _XmMenuShellI_h
 #define _XmMenuShellI_h
 
 #include <Xm/MenuShellP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
-
 /********    Private Function Declarations    ********/
 
-extern void _XmEnterRowColumn( 
+extern void _XmEnterRowColumn(
                         Widget widget,
                         XtPointer closure,
                         XEvent *event,
                         Boolean *cont) ;
-extern void _XmClearTraversal( 
+extern void _XmClearTraversal(
                         Widget wid,
                         XEvent *event,
                         String *params,
@@ -56,11 +50,4 @@ extern void _XmPopdown(
 		        Widget shell ) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmMenuShellI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

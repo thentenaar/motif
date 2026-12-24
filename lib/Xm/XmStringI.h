@@ -21,9 +21,7 @@
  * Floor, Boston, MA 02110-1301 USA
  */
 
-/*
- * HISTORY
-*/
+/* HISTORY */
 /*   $TOG: XmStringI.h /main/7 1999/09/01 17:15:15 mgreess $ */
 
 #ifndef _XmStringI_h
@@ -33,10 +31,6 @@
 #include <Xm/XmP.h>
 #include <Xm/XmRenderT.h>
 #include "SharedPtrI.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /* useful macros */
 #define two_byte_font(f)        (( (f)->min_byte1 != 0 || (f)->max_byte1 != 0))
@@ -928,8 +922,4 @@ extern void _Xm_dump_internal(_XmString string) ;
 #endif /* _XmDEBUG_XMSTRING */
 /********    End Private Function Declarations    ********/
 
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmStringI_h */
-

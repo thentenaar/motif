@@ -19,18 +19,14 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
 
 /* $XConsortium: ScreenI.h /main/5 1995/07/13 17:53:44 drk $ */
+
 #ifndef _XmScreenI_h
 #define _XmScreenI_h
 
 #include <Xm/ScreenP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 externalref XrmQuark _XmInvalidCursorIconQuark;
 externalref XrmQuark _XmValidCursorIconQuark;
@@ -59,8 +55,4 @@ extern Pixmap _XmGetInsensitiveStippleBitmap(Widget w);
 extern XtEnum _XmGetBitmapConversionModel(Screen *screen);
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
 #endif /* _XmScreenI_h */

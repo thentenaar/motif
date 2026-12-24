@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,21 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: ExtObjectI.h /main/6 1995/07/14 10:32:34 drk $ */
+
 #ifndef _XmExtObjectI_h
 #define _XmExtObjectI_h
 
 #include <Xm/ExtObjectP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -42,11 +36,4 @@ extern void _XmExtObjFree(XtPointer element);
 extern void _XmBuildExtResources(WidgetClass c);
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmExtObjectI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

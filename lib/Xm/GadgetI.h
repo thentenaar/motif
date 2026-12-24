@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,31 +19,19 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: GadgetI.h /main/5 1995/07/13 17:27:09 drk $ */
+
 #ifndef _XmGadgetI_h
 #define _XmGadgetI_h
 
 #include <Xm/GadgetP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations    ********/
 
 extern void _XmBuildGadgetResources(WidgetClass c) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmGadgetI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

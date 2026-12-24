@@ -19,19 +19,14 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
 
 /* $XConsortium: RCLayoutI.h /main/5 1995/07/13 17:44:58 drk $ */
+
 #ifndef _XmRCLayoutI_h
 #define _XmRCLayoutI_h
 
 #include <Xm/RCLayoutP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 
 /********    Private Function Declarations    ********/
 
@@ -72,9 +67,4 @@ extern void _XmRC_SetOrGetTextMargins(
                         XmBaselineMargins *textMargins) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmRCLayoutI_h */
-

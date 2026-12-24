@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,18 +20,14 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: TransferI.h /main/6 1996/10/16 16:57:37 drk $ */
+
 #ifndef _XmTransferI_H
 #define _XmTransferI_H
 
 #include <Xm/TransferT.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /****************************************************************/
 /* Structure which is stored for each transfer request.  This   */
@@ -81,7 +77,7 @@ typedef struct {
 } TransferContextRec, *TransferContext;
 
 enum{ TC_NONE = 0, TC_FLUSHED = 1, TC_CALLED_WIDGET = 2,
-      TC_CALLED_CALLBACKS = 4, TC_EXITED_DH = 8, 
+      TC_CALLED_CALLBACKS = 4, TC_EXITED_DH = 8,
       TC_DID_DELETE = 16, TC_IN_MULTIPLE = 32 };
 
 /****************************************************************/
@@ -116,8 +112,8 @@ extern char * _XmTextToLocaleText(Widget, XtPointer, Atom, int,
 
 extern void _XmConvertHandlerSetLocal(void);
 
-extern Boolean _XmConvertHandler(Widget wid, Atom *selection, Atom *target, 
-			  Atom *type, XtPointer *value, 
+extern Boolean _XmConvertHandler(Widget wid, Atom *selection, Atom *target,
+			  Atom *type, XtPointer *value,
 			  unsigned long *size, int *fmt);
 
 extern Boolean _XmDestinationHandler(Widget wid, Atom selection, XtEnum op,
@@ -125,16 +121,11 @@ extern Boolean _XmDestinationHandler(Widget wid, Atom selection, XtEnum op,
 			      XtPointer location_data, Time time,
 			      XSelectionRequestEvent *event);
 
-extern void _XmConvertComplete(Widget wid, XtPointer value, 
+extern void _XmConvertComplete(Widget wid, XtPointer value,
 			unsigned long size, int format, Atom type,
 			XmConvertCallbackStruct *cs);
 
 extern XmDestinationCallbackStruct
        *_XmTransferGetDestinationCBStruct(XtPointer);
 
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmTransferI_H */
-

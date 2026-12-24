@@ -1,5 +1,4 @@
-/* $XConsortium: IconGI.h /main/5 1995/07/15 20:52:08 drk $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,28 +19,16 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $XConsortium: IconGI.h /main/5 1995/07/15 20:52:08 drk $ */
 
 #ifndef _XmIconGI_h
 #define _XmIconGI_h
 
 #include <X11/Intrinsic.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 void _XmIconGadgetIconPos(Widget wid, int *x, int *y);
 
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmIconGI_h */
-
-/* DON'T ADD ANYTHING AFTER THIS #endif */
-

@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,35 +19,24 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: MessageBI.h /main/5 1995/07/13 17:37:52 drk $ */
+
 #ifndef _XmMessageBI_h
 #define _XmMessageBI_h
 
 #include <Xm/MessageBP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /********    Private Function Declarations    ********/
 
-extern XmGeoMatrix _XmMessageBoxGeoMatrixCreate( 
+extern XmGeoMatrix _XmMessageBoxGeoMatrixCreate(
                         Widget wid,
                         Widget instigator,
                         XtWidgetGeometry *desired) ;
-extern Boolean _XmMessageBoxNoGeoRequest( 
+extern Boolean _XmMessageBoxNoGeoRequest(
                         XmGeoMatrix geoSpec) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmMessageBI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: DestI.h /main/6 1995/07/14 10:18:13 drk $ */
+
 #ifndef _XmDestI_h
 #define _XmDestI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for Dest.c    ********/
 
@@ -40,9 +35,4 @@ extern void _XmSetDestination(Display *dpy, Widget w) ;
 
 /********    End Private Function Declarations    ********/
 
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmDestI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,12 +19,11 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: ImageCachI.h /main/7 1996/01/29 13:19:43 daniel $ */
+
 #ifndef _XmImageCacheI_h
 #define _XmImageCacheI_h
 
@@ -35,10 +34,6 @@
    and will not add this one in the pixmap_data cache because it is a
    _name_ based pixmap cache used during conversion */
 #define DIRECT_PIXMAP_CACHED ""
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for ImageCache.c    ********/
 
@@ -107,9 +102,4 @@ extern Pixmap XmGetScaledPixmap(
     double scaling_ratio);
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
-
 #endif /* _XmImageCacheI_h */

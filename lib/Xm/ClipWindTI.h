@@ -1,5 +1,4 @@
-/* $XConsortium: ClipWindTI.h /main/1 1996/10/10 11:36:14 cde-osf $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,12 +20,13 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
+/* HISTORY */
+/* $XConsortium: ClipWindTI.h /main/1 1996/10/10 11:36:14 cde-osf $ */
+
 /*
- * HISTORY
- */
-/*
- * (c) Copyright 1989, 1990, 1991, 1992, 1993 OPEN SOFTWARE FOUNDATION, INC. 
- * ALL RIGHTS RESERVED 
+ * (c) Copyright 1989, 1990, 1991, 1992, 1993 OPEN SOFTWARE FOUNDATION, INC.
+ * ALL RIGHTS RESERVED
  */
 
 #ifndef _XmClipWindowTI_H
@@ -34,10 +34,6 @@
 
 #include <Xm/Xm.h>
 #include <Xm/NavigatorT.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 externalref XrmQuark _XmQTclipWindow;
 
@@ -47,9 +43,4 @@ typedef struct _XmClipWindowTraitRec {
   int				    version;		/* 0 */
 } XmClipWindowTraitRec, *XmClipWindowTrait;
 
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmClipWindowTI_H */
-

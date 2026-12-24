@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,16 +19,12 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 #ifndef _XmRepTypeI_h
 #define _XmRepTypeI_h
 
 #include <Xm/RepType.h>
 #include "XmI.h"
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /* We need a name to refer to the original unit type converter.
    This name is used as a to_type when installing a duplicate of the
@@ -176,12 +172,4 @@ extern Boolean _XmConvertActionParamToRepTypeId(Widget widget,
 						int *result) ;
 
 /********    End Private Function Declarations    ********/
-
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmRepTypeI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

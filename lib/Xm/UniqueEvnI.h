@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,20 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: UniqueEvnI.h /main/5 1995/07/13 18:17:21 drk $ */
+
 #ifndef _XmUniqueEventI_h
 #define _XmUniqueEventI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for UniqueEvnt.c    ********/
 
@@ -40,10 +35,4 @@ extern Boolean _XmIsEventUnique(XEvent *event) ;
 extern void _XmRecordEvent(XEvent *event) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmUniqueEventI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

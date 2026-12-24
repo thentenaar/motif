@@ -22,14 +22,11 @@
  */
 
 /* $XConsortium: XmTabListI.h /main/5 1995/07/13 18:28:19 drk $ */
+
 #ifndef _XmTabListI_h
 #define _XmTabListI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 #define TAB_OPTIMIZED_BITS	1
 #define TAB_MARK_BITS		TAB_OPTIMIZED_BITS
@@ -91,10 +88,4 @@ extern Position _XmTabListGetPosition(
 
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmTabListI_h */
-/* DON'T ADD ANYTHING AFTER THIS #endif */

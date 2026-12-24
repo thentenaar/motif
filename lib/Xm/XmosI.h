@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,28 +19,22 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
 /* $XConsortium: XmosI.h /main/6 1995/07/13 18:28:56 drk $ */
+
 #ifndef _XmosI_h
 #define _XmosI_h
 
 #include <stddef.h>
 #include <Xm/XmosP.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /* Vendor dependent macro for XmCvtXmStringToCT */
 /* Sample implementation treats unmapped charsets as locale encoded text. */
 #define _XmOSProcessUnmappedCharsetAndText(tag, ctext, sep, outc, outl, prev) \
 	processCharsetAndText(XmFONTLIST_DEFAULT_TAG, (ctext), (sep), \
 			      (outc), (outl), (prev))
-
 
 /********    Private Function Declarations    ********/
 
@@ -106,10 +100,4 @@ extern Boolean _XmOSAbsolutePathName(
                         String buf) ;
 
 /********    End Private Function Declarations    ********/
-
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmosI_h */

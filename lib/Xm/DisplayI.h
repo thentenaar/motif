@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,15 +19,11 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/ 
+ */
 #ifndef _XmDisplayI_h
 #define _XmDisplayI_h
 
 #include <Xm/DisplayP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 typedef struct _XmDisplayEventQueryStruct {
   XmDisplay			dd;
@@ -45,25 +41,18 @@ typedef struct _XmDisplayEventQueryStruct {
 
 /********    Private Function Declarations    ********/
 
-extern XmDropSiteManagerObject _XmGetDropSiteManagerObject( 
+extern XmDropSiteManagerObject _XmGetDropSiteManagerObject(
                         XmDisplay xmDisplay) ;
-extern unsigned char _XmGetDragProtocolStyle( 
+extern unsigned char _XmGetDragProtocolStyle(
                         Widget w) ;
-extern unsigned char _XmGetDragTrackingMode( 
+extern unsigned char _XmGetDragTrackingMode(
                         Widget w) ;
-extern Widget _XmGetDragContextFromHandle( 
+extern Widget _XmGetDragContextFromHandle(
                         Widget w,
                         Atom iccHandle) ;
 extern WidgetClass _XmGetXmDisplayClass( void ) ;
-extern WidgetClass _XmSetXmDisplayClass( 
+extern WidgetClass _XmSetXmDisplayClass(
                         WidgetClass wc) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
-
 #endif /* _XmDisplayI_h */
-/* DON'T ADD STUFF AFTER THIS #endif */
-

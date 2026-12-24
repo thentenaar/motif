@@ -19,18 +19,14 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- *
  */
 
 /* $XConsortium: MapEventsI.h /main/5 1995/07/13 17:35:36 drk $ */
+
 #ifndef _XmMapEventsI_h
 #define _XmMapEventsI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for MapEvents.c    ********/
 
@@ -56,9 +52,5 @@ extern Boolean _XmMatchKeyEvent(
                         Modifiers modifiers) ;
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmMapEventsI_h */
 

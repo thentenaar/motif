@@ -22,14 +22,11 @@
  */
 
 /* $XConsortium: ResIndI.h /main/5 1995/07/13 17:50:09 drk $ */
+
 #ifndef _XmResIndI_h
 #define _XmResIndI_h
 
 #include <Xm/XmP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for ResInd.c    ********/
 
@@ -63,9 +60,4 @@ extern void _XmStringDirectionDefault(Widget widget,
 				      XrmValue *value );
 
 /********    End Private Function Declarations    ********/
-
-#ifdef __cplusplus
-}
-#endif
 #endif /* _XmResIndI_h */
-

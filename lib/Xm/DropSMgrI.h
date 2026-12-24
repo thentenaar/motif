@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,17 +19,13 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 
 #ifndef _XmDropSMgrI_h
 #define _XmDropSMgrI_h
 
 #include <Xm/XmP.h>
 #include <Xm/DropSMgrP.h>
-
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /********    Private Function Declarations for DropSMgr.c    ********/
 
@@ -614,9 +610,5 @@ extern Dimension _XmDSIGetBorderWidth(
 
 externalref XtResource _XmDSResources[];
 externalref Cardinal _XmNumDSResources;
-
-#ifdef __cplusplus
-}  /* Close scope of 'extern "C"' declaration which encloses file. */
-#endif
 
 #endif /* _XmDropSMgrI_h */
