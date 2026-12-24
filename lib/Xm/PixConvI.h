@@ -47,10 +47,4 @@ extern GC _XmGetPixmapBasedGC(
 			      Pixmap pixmap);
 
 /********    End Private Function Declarations    ********/
-
-
-/* tmp - go to XmStrDef */
-#define XmRNoScalingBitmap "NoScalingBitmap"
-#define XmRNoScalingDynamicPixmap "NoScalingDynamicPixmap"
-
 #endif /* _XmPixConvI_h */
