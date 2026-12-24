@@ -209,8 +209,6 @@ typedef int boolean;
 /*
 ** Function declarations not defined elsewhere
 */
-#define _ARGUMENTS(arglist) arglist
-
 /* uilcmd.c */
 
 #if defined(__cplusplus) || defined(c_plusplus)
@@ -567,18 +565,18 @@ extern void sar_cat_value_entry(sym_value_entry_type **target_entry,
                                 sym_value_entry_type *op2_entry);
 
 /* uilsrcsrc.c */
-extern void src_initialize_source  _ARGUMENTS(( void ));
-extern void Uil_src_cleanup_source  _ARGUMENTS(( void ));
-extern void src_open_file  _ARGUMENTS(( const char *c_file_name , char *full_file_name ));
-extern status src_get_source_line  _ARGUMENTS(( void ));
-extern status open_source_file  _ARGUMENTS(( const char *c_file_name , uil_fcb_type *az_fcb , src_source_buffer_type *az_source_buffer ));
-extern status close_source_file  _ARGUMENTS(( uil_fcb_type *az_fcb ));
-extern status get_line  _ARGUMENTS(( uil_fcb_type *az_fcb ));
-extern boolean reget_line  _ARGUMENTS(( uil_fcb_type *az_fcb , char *c_buffer , const z_key *z_access_key ));
-extern char *src_get_file_name  _ARGUMENTS(( const src_source_record_type *az_src_rec ));
-extern boolean src_retrieve_source  _ARGUMENTS(( const src_source_record_type *az_src_rec , char *c_buffer ));
-extern void src_append_diag_info  _ARGUMENTS(( const src_source_record_type *az_src_rec , const int l_src_pos , const char *c_msg_text , const int l_msg_number ));
-extern void src_append_machine_code  _ARGUMENTS(( src_source_record_type *az_src_rec , const int l_offset , const int l_code_len , const char *c_code , const char *c_text_arg ));
+extern void src_initialize_source(void);
+extern void Uil_src_cleanup_source(void);
+extern void src_open_file(const char *c_file_name, char *full_file_name);
+extern status src_get_source_line(void);
+extern status open_source_file(const char *c_file_name , uil_fcb_type *az_fcb , src_source_buffer_type *az_source_buffer);
+extern status close_source_file(uil_fcb_type *az_fcb);
+extern status get_line(uil_fcb_type *az_fcb);
+extern boolean reget_line(uil_fcb_type *az_fcb , char *c_buffer , const z_key *z_access_key);
+extern char *src_get_file_name(const src_source_record_type *az_src_rec);
+extern boolean src_retrieve_source(const src_source_record_type *az_src_rec , char *c_buffer);
+extern void src_append_diag_info(const src_source_record_type *az_src_rec , const int l_src_pos , const char *c_msg_text , const int l_msg_number);
+extern void src_append_machine_code(src_source_record_type *az_src_rec , const int l_offset , const int l_code_len , const char *c_code , const char *c_text_arg);
 
 /* uilsymnam.c */
 extern sym_name_entry_type *sym_find_name(int l_length, const char *c_text);

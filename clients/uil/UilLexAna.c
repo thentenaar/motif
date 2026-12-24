@@ -74,7 +74,7 @@ typedef struct	_lex_buffer_type
 } lex_buffer_type;
 
 
-static lex_buffer_type *get_lex_buffer  _ARGUMENTS(( lex_buffer_type *az_current_lex_buffer ));
+static lex_buffer_type *get_lex_buffer(lex_buffer_type *az_current_lex_buffer);
 #ifdef DEBUG
 static void dump_token(lex_buffer_type *az_current_lex_buffer, int l_lex_pos);
 #endif

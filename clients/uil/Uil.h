@@ -146,11 +146,6 @@ typedef unsigned int (*uil_status_cb_t)(const char *status_data,
 **  Entry Points
 **
 */
-
-#ifndef _ARGUMENTS
-#define _ARGUMENTS(arglist) arglist
-#endif
-
 #if defined(__cplusplus) || defined(c_plusplus)
 extern "C" {
 #endif
@@ -166,9 +161,4 @@ extern Uil_status_type Uil(Uil_command_type *command_desc,
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif
-
-#undef _ARGUMENTS
-
-
 #endif /* Uil_h */
-/* DON'T ADD STUFF AFTER THIS #endif */
