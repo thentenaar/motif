@@ -41,9 +41,6 @@
 #define MAX(x,y)	((x) > (y) ? (x) : (y))
 #endif
 
-/* Backward-compat */
-#define XmConst const
-
 /*
  * The following macro is used to round the size of memory allocation requests
  * up to eight bytes. This is done to help satisfy alignment
