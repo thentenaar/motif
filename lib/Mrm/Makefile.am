@@ -1,9 +1,7 @@
 MAINTAINERCLEANFILES = Makefile.in Mrm.pc
 CLEANFILES = $(CAT_FILES)
 EXTRA_DIST = Mrm.msg
-DEFAULT_INCLUDES  = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                    -I$(top_builddir)/include -I$(top_builddir)/lib
-AM_CPPFLAGS       = -I$(top_srcdir)/lib/Xm -I$(top_builddir)/lib/Xm \
+AM_CPPFLAGS       = -I.. -I$(top_srcdir)/lib/Xm -I$(top_builddir)/lib/Xm \
                     $(X_CFLAGS)
 libMrm_la_LDFLAGS = -version-info @ABI_VERSION@ @NO_UNDEF@
 libMrm_la_LIBADD  = ../Xm/libXm.la ${X_LIBS}

@@ -10,9 +10,7 @@ data_DATA         = Dog.h DogP.h Square.h SquareP.h $(dogs_SOURCES) \
 bin_PROGRAMS      = dogs
 dogs_SOURCES      = dogs.c Dog.c Square.c
 dogs_DEPENDENCIES = dogs.uid
-AM_CPPFLAGS       = $(X_CFLAGS)
-DEFAULT_INCLUDES  = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                    -I$(top_builddir)/include -I$(top_builddir)/lib
+AM_CPPFLAGS       = $(X_CFLAGS) -I$(top_srcdir)/lib
 dogs_LDADD        = $(top_builddir)/lib/Mrm/libMrm.la \
                     $(top_builddir)/lib/Xm/libXm.la $(X_LIBS)
 

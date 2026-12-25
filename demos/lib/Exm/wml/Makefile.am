@@ -14,9 +14,7 @@ AM_CPPFLAGS       = -I$(srcdir)/../.. \
                     -I$(top_srcdir)/tools/wml \
                     -I$(top_builddir)/tools/wml \
                     -I$(top_builddir)/clients/uil \
-                    $(X_CFLAGS)
-DEFAULT_INCLUDES  = -I. -I$(top_srcdir)/include -I$(top_srcdir)/lib \
-                    -I$(top_builddir)/include -I$(top_builddir)/lib
+                    $(X_CFLAGS) -I$(top_srcdir)/lib
 wmldbcreate_LDADD = $(top_builddir)/lib/Xm/libXm.la $(X_LIBS)
 
 all-local: Exm.wmd
