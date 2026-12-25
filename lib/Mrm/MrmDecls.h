@@ -228,7 +228,4 @@ extern Cardinal MrmFetchSetValues  ( MrmHierarchy hierarchy_id , Widget w , ArgL
 #if defined(__cplusplus) || defined(c_plusplus)
 }
 #endif
-
-#undef _ARGUMENTS
-
 #endif /* MrmDecls_H */

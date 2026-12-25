@@ -98,7 +98,7 @@
  */
 #define MrmResourceUnswapped (unsigned char)128
 
-
+
 /*
  * URM-wide constants
  */
@@ -182,7 +182,6 @@ MrmManageManage,
 MrmManageDefault
 } MrmManageFlag;
 
-
 /*
  * Urm typedefs
  */
@@ -217,8 +216,6 @@ typedef struct {
 #define	UrmPlistNum(list) ((list)->num_ptrs)
 #define	UrmPlistPtrN(list,ndx) ((list)->ptr_vec[ndx])
 
-
-
 /*
  * URM Resource context
  *
@@ -275,7 +272,6 @@ typedef struct {
 #define UrmRCSetLock(context,lckval)	  {(context)->lock=(lckval);}
 #define UrmRCSetByteSwap(context,swapval) {(context)->byte_swapped=(swapval);}
 
-
 /*
  * Error reporting states
  */
@@ -288,8 +284,6 @@ typedef struct {
 #define	URMErrOutMemory	1	/* Save error messages in memory, no print */
 #define	URMErrOutStdout	2	/* print error messages to stdout */
 
-
-
 /*
  * IDB definitions in common use. The principal one is IDBFile; others
  * are included to make that definition valid.
@@ -349,9 +343,6 @@ typedef union {
 typedef unsigned        IDBResource ;		/* a declaration for RIDs
 						   passed by value */
 
-
-
-
 /*
  * Class descriptor.
  *
@@ -381,7 +372,6 @@ typedef struct _WCIClassDesc {
 					   XmRenderTable) */
 } WCIClassDesc, *WCIClassDescPtr ;
 
-
 /*
  * Table used to uncompress compression codes in a self-encoding UID file.
  * Table entries can be overlaid with function pointers for tables which
@@ -423,8 +413,6 @@ typedef struct
     UidCTableEntry	entry[1];		/* first entry */
     } UidCompressionTable, *UidCompressionTablePtr;
 
-
-
 /*
  * Hash table entry
  */
@@ -438,8 +426,6 @@ typedef struct _URMHashTableEntry
     char		c_text[1];	/* text of the name */
 } URMHashTableEntry, *URMHashTableEntryPtr;
 
-
-
 /*
  * Low level file information.
  *
@@ -508,8 +494,6 @@ typedef struct {
 	unsigned char 	*uid_buffer ;		/* pointer to memory buffer */
 } IDBOpenFile, *IDBFile ;
 
-
-
 /*
  * Open hierarchy struct
  *
@@ -540,8 +524,6 @@ typedef struct MrmHierarchyDescStruct {
 #define	MrmHierarchyValid(hierarchy)		\
     ((hierarchy)->validation==MrmHIERARCHY_VALID)
 
-
-
 /*
  * RGM widget record typedefs
  */
@@ -610,8 +592,6 @@ typedef struct {
 #define	UrmWRPLock(context)		(UrmWRWidgetRec(context)->lock)
 #define	UrmWRPType(context)		(UrmWRWidgetRec(context)->type)
 
-
-
 /*
  * value descriptor. This consists of a representation type, followed
  * by a union of either an immediate value or an offset, depending
@@ -657,8 +637,6 @@ typedef struct {
 	RGMArgument	args[1] ;	/* first of the argument descriptors */
 } RGMArgListDesc, *RGMArgListDescPtr ;
 
-
-
 /*
  * RGM widget record text vector item (text vector literal)
  *
@@ -709,7 +687,6 @@ typedef struct {
 					/* of n = .count+1 items.	    */
 } RGMIntegerVector, *RGMIntegerVectorPtr ;
 
-
 /*
  * RGM widget record callback item
  *
@@ -782,8 +759,6 @@ typedef struct {
 					   of n = .count+1 items */
 } OldRGMCallbackDesc, *OldRGMCallbackDescPtr ;
 
-/* BEGIN OSF Fix CR 4859 */
-
 /*
  * Wide character uid form
  *
@@ -799,8 +774,6 @@ typedef union {
     } wchar_item;
 } RGMWCharEntry, *RGMWCharEntryPtr;
 
-/* END OSF Fix CR 4859 */
-
 /*
  * Font literal
  *
@@ -865,7 +838,6 @@ typedef struct {
 	OldRGMFontItem		item[1] ;	/* vector of RGMFontItems */
 } OldRGMFontList, *OldRGMFontListPtr ;
 
-
 /*
  * RGM widget record child descriptor
  */
@@ -933,7 +905,6 @@ typedef struct {
 					   the current operation */
 
 
-
 /*
  * Interface module descriptor
  *
@@ -977,7 +948,6 @@ typedef struct {
     ((module)->validation==URMInterfaceModuleValid)
 
 
-
 /*
  * Representations for URM color descriptor (MrmRtypeColor) and
  * color table (MrmRtypeColorTable).
@@ -1077,7 +1047,7 @@ typedef struct {
 #define	URMColorTableUserMin	2
 
 
-
+
 /*
  * Definitions to a support a URM icon; the representation for
  * MrmRtypeIconImage objects.
@@ -1137,7 +1107,7 @@ typedef struct {
 #define	URMPixelSize8Bit	4	/* 8 bits */
 
 
-
+
 /*
  * Definitions of the data structures used to store units information for
  * dimensional values.
@@ -1154,7 +1124,7 @@ typedef struct {
 		     the Xm units values in Xm.h */
 } RGMUnitsFloat, *RGMUnitsFloatPtr ;
 
-
+
 /*
  * Definition of the data structure used during widget creation to retain
  * and provide the information required to resolve widget arguments which
@@ -1189,7 +1159,7 @@ typedef struct {
 #define	URMsvIconImage		2	/* icon image */
 #define	URMsvCallBackList	3	/* list of callbacks */
 
-
+
 /*
  * The following data structures support resolving references to widgets
  * found during creation of a widget tree. The data structure retains
@@ -1233,10 +1203,6 @@ typedef struct {
 /*
  * Function prototypes for URM routines
  */
-#ifndef _ARGUMENTS
-#define _ARGUMENTS(arglist) arglist
-#endif
-
 #include "IDB.h"			/* needed for prototype definitions */
 
 /* mrmcontext.c */
@@ -1244,9 +1210,8 @@ extern Cardinal UrmGetResourceContext(char *(*alloc_func)(Cardinal),
                                       void (*free_func)(void *),
                                       MrmSize size,
                                       URMResourceContextPtr *context_id_return);
-extern Cardinal UrmResizeResourceContext  _ARGUMENTS(( URMResourceContextPtr context_id ,
-						    int size ));
-extern Cardinal UrmFreeResourceContext  _ARGUMENTS(( URMResourceContextPtr context_id ));
+extern Cardinal UrmResizeResourceContext(URMResourceContextPtr context_id , int size);
+extern Cardinal UrmFreeResourceContext(URMResourceContextPtr context_id);
 
 /* mrmerror.c */
 extern Cardinal Urm__UT_Error(const char *module,
@@ -1254,172 +1219,169 @@ extern Cardinal Urm__UT_Error(const char *module,
                               IDBFile file_id,
                               URMResourceContextPtr context_id,
                               Cardinal status);
-extern Cardinal Urm__UT_SetErrorReport  _ARGUMENTS(( MrmCode report_type ));
-extern MrmCode Urm__UT_LatestErrorCode  _ARGUMENTS(( void ));
-extern String Urm__UT_LatestErrorMessage  _ARGUMENTS(( void ));
-extern String Urm__UT_UrmCodeString  _ARGUMENTS(( MrmCode cod ));
+extern Cardinal Urm__UT_SetErrorReport(MrmCode report_type);
+extern MrmCode Urm__UT_LatestErrorCode(void);
+extern String Urm__UT_LatestErrorMessage(void);
+extern String Urm__UT_UrmCodeString(MrmCode cod);
 
 /* mrmhier.c */
-extern Cardinal Urm__OpenHierarchy  _ARGUMENTS(( MrmCount num_files ,
+extern Cardinal Urm__OpenHierarchy(MrmCount num_files,
 						 String *name_list ,
 						 MrmOsOpenParamPtr *os_ext_list ,
 						 MrmHierarchy *hierarchy_id_return,
 						 MrmFlag in_memory,
-						 unsigned char *uid_buffer));
-extern Cardinal Urm__CloseHierarchy  _ARGUMENTS(( MrmHierarchy hierarchy_id ));
+						 unsigned char *uid_buffer);
+extern Cardinal Urm__CloseHierarchy(MrmHierarchy hierarchy_id);
 extern Cardinal UrmHGetIndexedResource(MrmHierarchy hierarchy_id,
                                        const char *index,
                                        MrmGroup group_filter,
                                        MrmType type_filter,
                                        URMResourceContextPtr context_id,
                                        IDBFile *file_id_return);
-extern Cardinal Urm__RegisterNamesInHierarchy  _ARGUMENTS(( MrmHierarchy hierarchy_id ,
+extern Cardinal Urm__RegisterNamesInHierarchy(MrmHierarchy hierarchy_id,
 							    String *names ,
 							    XtPointer *values ,
-							    MrmCount num_cb ));
-extern Cardinal Urm__LookupNameInHierarchy  _ARGUMENTS(( MrmHierarchy hierarchy_id ,
+							    MrmCount num_cb);
+extern Cardinal Urm__LookupNameInHierarchy(MrmHierarchy hierarchy_id,
 							String name ,
-							XtPointer *value_return ));
+							XtPointer *value_return);
 
 /* mrmibuffer.c */
-extern Cardinal Idb__BM_InitBufferVector _ARGUMENTS(( void ));
-extern Cardinal Idb__BM_GetBuffer  _ARGUMENTS(( IDBFile file_id ,
-						IDBRecordBufferPtr *buffer_return ));
-extern Cardinal Idb__BM_MarkActivity  _ARGUMENTS(( IDBRecordBufferPtr buffer ));
-extern Cardinal Idb__BM_MarkModified  _ARGUMENTS(( IDBRecordBufferPtr buffer ));
-extern Cardinal Idb__BM_GetRecord  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal Idb__BM_InitBufferVector(void);
+extern Cardinal Idb__BM_GetBuffer(IDBFile file_id, IDBRecordBufferPtr *buffer_return);
+extern Cardinal Idb__BM_MarkActivity(IDBRecordBufferPtr buffer);
+extern Cardinal Idb__BM_MarkModified(IDBRecordBufferPtr buffer);
+extern Cardinal Idb__BM_GetRecord(IDBFile file_id,
 						IDBRecordNumber record ,
-						IDBRecordBufferPtr *buffer_return ));
-extern Cardinal Idb__BM_InitRecord  _ARGUMENTS(( IDBFile file_id ,
+						IDBRecordBufferPtr *buffer_return);
+extern Cardinal Idb__BM_InitRecord(IDBFile file_id,
 						IDBRecordNumber record ,
 						MrmType type ,
-						IDBRecordBufferPtr *buffer_return ));
-extern Cardinal Idb__BM_InitDataRecord  _ARGUMENTS(( IDBFile file_id ,
-						IDBRecordBufferPtr *buffer_return ));
-extern Cardinal Idb__BM_Decommit  _ARGUMENTS(( IDBRecordBufferPtr buffer ));
-extern Cardinal Idb__BM_DecommitAll  _ARGUMENTS(( IDBFile file_id ));
+						IDBRecordBufferPtr *buffer_return);
+extern Cardinal Idb__BM_InitDataRecord(IDBFile file_id, IDBRecordBufferPtr *buffer_return);
+extern Cardinal Idb__BM_Decommit(IDBRecordBufferPtr buffer);
+extern Cardinal Idb__BM_DecommitAll(IDBFile file_id);
 
 /* mrmicon.c */
-extern Cardinal UrmCreatePixmap  _ARGUMENTS(( RGMIconImagePtr icon ,
+extern Cardinal UrmCreatePixmap(RGMIconImagePtr icon,
 					    Screen *screen ,
 					    Display *display ,
 					    Pixel fgpix ,
 					    Pixel bgpix ,
 					    Pixel *pixmap ,
-					    Widget parent ));
-extern Cardinal UrmCreateBitmap	_ARGUMENTS(( RGMIconImagePtr icon ,
+					    Widget parent);
+extern Cardinal UrmCreateBitmap(RGMIconImagePtr icon,
 					    Screen *screen ,
 					    Display *display ,
-					    Pixel *pixmap ));
-extern Cardinal Urm__CW_ReadBitmapFile  _ARGUMENTS(( String filename ,
+					    Pixel *pixmap);
+extern Cardinal Urm__CW_ReadBitmapFile(String filename,
 						    Screen *screen ,
 						    Pixel fgint ,
 						    Pixel bgint ,
 						    Pixmap *pixmap ,
-						    Widget parent ));
-extern Cardinal Urm__MapIconBitmap  _ARGUMENTS(( RGMIconImagePtr icon ,
+						    Widget parent);
+extern Cardinal Urm__MapIconBitmap(RGMIconImagePtr icon,
 						int srcpix ,
 						RGMColorTablePtr ctable ,
 						Screen *screen ,
 						Display *display ,
-						Pixmap *pixmap ));
-extern Cardinal Urm__MapIconBitmapDepth1  _ARGUMENTS(( RGMIconImagePtr icon ,
+						Pixmap *pixmap);
+extern Cardinal Urm__MapIconBitmapDepth1(RGMIconImagePtr icon,
  						int srcpix ,
  						Screen *screen ,
  						Display *display ,
- 						Pixmap *pixmap ));
-extern Cardinal Urm__MapIconReplace  _ARGUMENTS(( RGMIconImagePtr icon ,
+ 						Pixmap *pixmap);
+extern Cardinal Urm__MapIconReplace(RGMIconImagePtr icon,
 						int srcpix ,
 						RGMColorTablePtr ctable ,
 						Screen *screen ,
 						Display *display ,
 						Pixmap *pixmap ,
-						Widget parent ));
-extern Cardinal Urm__MapIconAllocate  _ARGUMENTS(( RGMIconImagePtr icon ,
+						Widget parent);
+extern Cardinal Urm__MapIconAllocate(RGMIconImagePtr icon,
 						int srcpix ,
 						int dstpix ,
 						RGMColorTablePtr ctable ,
 						Screen *screen ,
 						Display *display ,
 						Pixmap *pixmap ,
-						Widget parent ));
-extern Cardinal Urm__RealizeColorTable  _ARGUMENTS(( Screen *screen ,
+						Widget parent);
+extern Cardinal Urm__RealizeColorTable(Screen *screen,
 						Display *display ,
 						Pixel fgpix ,
 						Pixel bgpix ,
 						RGMColorTablePtr ctable ,
-						Widget parent ));
-extern RGMIconImagePtr UrmCopyAllocatedIconImage  _ARGUMENTS(( RGMIconImagePtr dst_icon ,
-							    RGMIconImagePtr src_icon ));
-extern Cardinal Urm__UT_GetNamedColorPixel  _ARGUMENTS(( Display *display ,
+						Widget parent);
+extern RGMIconImagePtr UrmCopyAllocatedIconImage(RGMIconImagePtr dst_icon ,
+							    RGMIconImagePtr src_icon);
+extern Cardinal Urm__UT_GetNamedColorPixel(Display *display,
 							Colormap cmap ,
 							RGMColorDescPtr colorptr ,
 							Pixel *pixel_return ,
-							Pixel fallback));
-extern Cardinal Urm__UT_GetColorPixel  _ARGUMENTS(( Display *display ,
+							Pixel fallback);
+extern Cardinal Urm__UT_GetColorPixel(Display *display,
 						    Colormap cmap ,
 						    RGMColorDescPtr colorptr ,
 						    Pixel *pixel_return,
-						    Pixel fallback));
-extern Cardinal UrmIconImageSize  _ARGUMENTS(( RGMIconImagePtr icon ));
-extern Cardinal UrmColorTableSize  _ARGUMENTS(( RGMColorTablePtr ctable ));
+						    Pixel fallback);
+extern Cardinal UrmIconImageSize(RGMIconImagePtr icon);
+extern Cardinal UrmColorTableSize(RGMColorTablePtr ctable);
 
 /* mrmientry.c */
-extern Cardinal Idb__DB_GetDataEntry  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal Idb__DB_GetDataEntry(IDBFile file_id,
 						IDBDataHandle data_entry ,
-						URMResourceContextPtr context_id ));
-extern Cardinal Idb__DB_PutDataEntry  _ARGUMENTS(( IDBFile file_id ,
+						URMResourceContextPtr context_id);
+extern Cardinal Idb__DB_PutDataEntry(IDBFile file_id,
 						URMResourceContextPtr context_id ,
-						IDBDataHandle *data_entry ));
-extern Boolean Idb__DB_MatchFilter  _ARGUMENTS(( IDBFile file_id ,
+						IDBDataHandle *data_entry);
+extern Boolean Idb__DB_MatchFilter(IDBFile file_id,
 						IDBDataHandle data_entry ,
 						MrmCode group_filter ,
-						MrmCode type_filter ));
+						MrmCode type_filter);
 
 /* mrmifile.c */
-extern Cardinal Idb__FU_OpenFile  _ARGUMENTS(( char *name ,
+extern Cardinal Idb__FU_OpenFile(char *name,
 						MrmCode access ,
 						MrmOsOpenParamPtr os_ext ,
 						IDBLowLevelFilePtr *file_id ,
-						char *returned_fname ));
-extern Cardinal Idb__FU_PutBlock _ARGUMENTS((IDBLowLevelFile	*file_id,
+						char *returned_fname);
+extern Cardinal Idb__FU_PutBlock(IDBLowLevelFile *file_id,
 					     IDBRecordNumber	block_num,
-					     char		*buffer)) ;
-extern Cardinal Idb__FU_CloseFile _ARGUMENTS((IDBLowLevelFile	*file_id,
-				   int			del)) ;
-extern Cardinal Idb__FU_GetBlock  _ARGUMENTS(( IDBLowLevelFile *file_id ,
+					     char *buffer);
+extern Cardinal Idb__FU_CloseFile(IDBLowLevelFile *file_id, int del);
+extern Cardinal Idb__FU_GetBlock(IDBLowLevelFile *file_id,
 						IDBRecordNumber block_num ,
-						char *buffer ));
+						char *buffer);
 
 /* mrmiheader.c */
-extern Cardinal Idb__HDR_GetHeader  _ARGUMENTS(( IDBFile file_id ));
-extern Cardinal Idb__HDR_InitHeader  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal Idb__HDR_GetHeader(IDBFile file_id);
+extern Cardinal Idb__HDR_InitHeader(IDBFile file_id,
 						String creator ,
 						String creator_version ,
 						String module ,
-						String module_version ));
-extern Cardinal Idb__HDR_PutHeader  _ARGUMENTS(( IDBFile file_id ));
-extern Cardinal Idb__HDR_UpdateHeader  _ARGUMENTS(( IDBFile file_id ,
-						    IDBRecordBufferPtr *buffer ));
-extern Cardinal Idb__HDR_EnterItem  _ARGUMENTS(( IDBFile file_id ,
+						String module_version);
+extern Cardinal Idb__HDR_PutHeader(IDBFile file_id);
+extern Cardinal Idb__HDR_UpdateHeader(IDBFile file_id,
+						    IDBRecordBufferPtr *buffer);
+extern Cardinal Idb__HDR_EnterItem(IDBFile file_id,
 						IDBResource resource_id ,
-						IDBDataHandle data_entry ));
-extern Cardinal Idb__HDR_ReturnItem  _ARGUMENTS(( IDBFile file_id ,
+						IDBDataHandle data_entry);
+extern Cardinal Idb__HDR_ReturnItem(IDBFile file_id,
 						IDBResource resource_id ,
 						Boolean signal_null ,
-						IDBDataHandle *entry_return ));
-extern Cardinal Idb__HDR_NextRID  _ARGUMENTS(( IDBFile file_id ,
-						IDBResource *res_id_return ));
-extern Cardinal Idb__HDR_GetDataEntry  _ARGUMENTS(( IDBFile file_id ,
+						IDBDataHandle *entry_return);
+extern Cardinal Idb__HDR_NextRID(IDBFile file_id,
+						IDBResource *res_id_return);
+extern Cardinal Idb__HDR_GetDataEntry(IDBFile file_id,
 						    IDBDataHandle data_entry ,
-						    URMResourceContextPtr context_id ));
-extern Cardinal Idb__HDR_PutDataEntry  _ARGUMENTS(( IDBFile file_id ,
+						    URMResourceContextPtr context_id);
+extern Cardinal Idb__HDR_PutDataEntry(IDBFile file_id,
 						    URMResourceContextPtr context_id ,
-						    IDBDataHandle *data_entry ));
-extern Boolean Idb__HDR_MatchFilter  _ARGUMENTS(( IDBFile file_id ,
+						    IDBDataHandle *data_entry);
+extern Boolean Idb__HDR_MatchFilter(IDBFile file_id,
 						    IDBDataHandle data_entry ,
 						    MrmCode group_filter ,
-						    MrmCode type_filter ));
+						    MrmCode type_filter);
 
 /* mrmiindex.c */
 extern Cardinal Idb__INX_ReturnItem(IDBFile file_id,
@@ -1433,15 +1395,15 @@ extern Cardinal Idb__INX_SearchIndex(IDBFile file_id,
                                      const char *index,
                                      IDBRecordBufferPtr buffer,
                                      MrmCount *index_return);
-extern Cardinal Idb__INX_GetBtreeRecord  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal Idb__INX_GetBtreeRecord(IDBFile file_id,
 							IDBRecordBufferPtr *buffer_return ,
 							MrmCount entry_index ,
-							Cardinal order ));
-extern Cardinal Idb__INX_FindResources  _ARGUMENTS(( IDBFile file_id ,
+							Cardinal order);
+extern Cardinal Idb__INX_FindResources(IDBFile file_id,
 							IDBRecordNumber recno ,
 							MrmGroup group_filter ,
 							MrmType type_filter ,
-							URMPointerListPtr index_list ));
+							URMPointerListPtr index_list);
 
 /* mrmiindexw.c */
 extern Cardinal Idb__INX_EnterItem(IDBFile file_id,
@@ -1459,90 +1421,84 @@ extern Cardinal Idb__INX_EnterNodeIndex(IDBFile file_id,
                                         IDBDataHandle data_entry,
                                         IDBRecordNumber lt_record,
                                         IDBRecordNumber gt_record);
-extern Cardinal Idb__INX_SplitLeafRecord  _ARGUMENTS(( IDBFile file_id ,
-							IDBRecordBufferPtr gt_buffer ));
-extern Cardinal Idb__INX_SplitNodeRecord  _ARGUMENTS(( IDBFile file_id ,
-							IDBRecordBufferPtr gt_buffer ));
-extern Cardinal Idb__INX_InitRootLeafRecord  _ARGUMENTS(( IDBFile file_id ,
-							    IDBRecordBufferPtr *buffer_return ));
+extern Cardinal Idb__INX_SplitLeafRecord(IDBFile file_id, IDBRecordBufferPtr gt_buffer);
+extern Cardinal Idb__INX_SplitNodeRecord(IDBFile file_id, IDBRecordBufferPtr gt_buffer);
+extern Cardinal Idb__INX_InitRootLeafRecord(IDBFile file_id, IDBRecordBufferPtr *buffer_return);
 extern Cardinal Idb__INX_InitRootNodeRecord(IDBFile file_id,
                                             IDBRecordBufferPtr *buffer_return,
                                             const char *index,
                                             IDBDataHandle data_entry,
                                             IDBRecordNumber lt_record,
                                             IDBRecordNumber gt_record);
-extern void Idb__INX_CopyLeafRecord  _ARGUMENTS(( IDBIndexLeafRecordPtr dst_recptr ,
-						    IDBIndexLeafRecordPtr src_recptr ));
-extern void Idb__INX_CopyNodeRecord  _ARGUMENTS(( IDBIndexNodeRecordPtr dst_recptr ,
-						    IDBIndexNodeRecordPtr src_recptr ));
-extern void Idb__INX_CollapseLeafRecord  _ARGUMENTS(( IDBIndexLeafRecordPtr recptr ,
+extern void Idb__INX_CopyLeafRecord(IDBIndexLeafRecordPtr dst_recptr,
+                                    IDBIndexLeafRecordPtr src_recptr);
+extern void Idb__INX_CopyNodeRecord(IDBIndexNodeRecordPtr dst_recptr,
+                                    IDBIndexNodeRecordPtr src_recptr);
+extern void Idb__INX_CollapseLeafRecord(IDBIndexLeafRecordPtr recptr,
 							MrmCount start ,
-							MrmCount end ));
-extern void Idb__INX_CollapseNodeRecord  _ARGUMENTS(( IDBIndexNodeRecordPtr recptr ,
+							MrmCount end);
+extern void Idb__INX_CollapseNodeRecord(IDBIndexNodeRecordPtr recptr,
 							MrmCount start ,
-							MrmCount end ));
-extern Cardinal Idb__INX_ConfirmNodeSpace  _ARGUMENTS(( IDBFile file_id ,
-							IDBRecordBufferPtr buffer ));
-extern Cardinal Idb__INX_SetParent  _ARGUMENTS(( IDBFile file_id ,
+							MrmCount end);
+extern Cardinal Idb__INX_ConfirmNodeSpace(IDBFile file_id,
+							IDBRecordBufferPtr buffer);
+extern Cardinal Idb__INX_SetParent(IDBFile file_id,
 						    IDBRecordNumber parent_record ,
-						    IDBRecordNumber child_record ));
-extern Cardinal Idb__INX_FixNodeChildren  _ARGUMENTS(( IDBFile file_id ,
-							IDBRecordNumber p_record ));
+						    IDBRecordNumber child_record);
+extern Cardinal Idb__INX_FixNodeChildren(IDBFile file_id,
+							IDBRecordNumber p_record);
 
 /* mrmirid.c */
-extern Cardinal Idb__RID_EnterItem  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal Idb__RID_EnterItem(IDBFile file_id,
 						    IDBResource resource_id ,
-						    IDBDataHandle data_entry ));
-extern Cardinal Idb__RID_ReturnItem  _ARGUMENTS(( IDBFile file_id ,
+						    IDBDataHandle data_entry);
+extern Cardinal Idb__RID_ReturnItem(IDBFile file_id,
 						    IDBResource resource_id ,
 						    Boolean signal_null ,
-						    IDBDataHandle *entry_return ));
-extern Cardinal Idb__RID_NextRID  _ARGUMENTS(( IDBFile file_id ,
-						IDBResource *res_id_return ));
-extern Cardinal Idb__RID_AddRecord  _ARGUMENTS(( IDBFile file_id ));
+						    IDBDataHandle *entry_return);
+extern Cardinal Idb__RID_NextRID(IDBFile file_id,
+						IDBResource *res_id_return);
+extern Cardinal Idb__RID_AddRecord(IDBFile file_id);
 
 /* mrmitop.c */
-extern Cardinal UrmIdbOpenFileRead  _ARGUMENTS(( String name ,
+extern Cardinal UrmIdbOpenFileRead(String name,
 						    MrmOsOpenParamPtr os_ext ,
 						    IDBFile *file_id_return ,
-						    char *fname_return ));
-extern Cardinal UrmIdbOpenBuffer  _ARGUMENTS(( unsigned char *uid_buffer ,
-						    IDBFile *file_id_return ));
-extern Cardinal UrmIdbCloseFile  _ARGUMENTS(( IDBFile file_id ,
-						Boolean keep_new_file ));
+						    char *fname_return);
+extern Cardinal UrmIdbOpenBuffer(unsigned char *uid_buffer, IDBFile *file_id_return);
+extern Cardinal UrmIdbCloseFile(IDBFile file_id, Boolean keep_new_file);
 extern Cardinal UrmIdbGetIndexedResource(IDBFile file_id,
                                          const char *index,
                                          MrmGroup group_filter,
                                          MrmType type_filter,
                                          URMResourceContextPtr context_id );
-extern Cardinal UrmIdbFindIndexedResource  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmIdbFindIndexedResource(IDBFile file_id,
 							MrmGroup group_filter ,
 							MrmType type_filter ,
-							URMPointerListPtr index_list ));
-extern Cardinal UrmIdbGetRIDResource  _ARGUMENTS(( IDBFile file_id ,
+							URMPointerListPtr index_list);
+extern Cardinal UrmIdbGetRIDResource(IDBFile file_id,
 							MrmResource_id resource_id ,
 							MrmGroup group_filter ,
 							MrmType type_filter ,
-							URMResourceContextPtr context_id ));
-extern Cardinal UrmIdbGetResourceId  _ARGUMENTS(( IDBFile file_id ,
-							MrmResource_id *resource_id_return ));
-extern Cardinal Idb__FIL_Valid  _ARGUMENTS(( IDBFile file_id ));
+							URMResourceContextPtr context_id);
+extern Cardinal UrmIdbGetResourceId(IDBFile file_id, MrmResource_id *resource_id_return);
+extern Cardinal Idb__FIL_Valid(IDBFile file_id);
 
 /* mrmitopw.c */
-extern Cardinal UrmIdbOpenFileWrite  _ARGUMENTS(( String name ,
+extern Cardinal UrmIdbOpenFileWrite(String name ,
 						    MrmOsOpenParamPtr os_ext ,
 						    String creator ,
 						    String creator_version ,
 						    String module ,
 						    String module_version ,
 						    IDBFile *file_id_return ,
-						    char *fname_return ));
+						    char *fname_return);
 extern Cardinal UrmIdbPutIndexedResource(IDBFile file_id,
                                          const char *index,
                                          URMResourceContextPtr context_id );
-extern Cardinal UrmIdbPutRIDResource  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmIdbPutRIDResource(IDBFile file_id,
 						    MrmResource_id resource_id ,
-						    URMResourceContextPtr context_id ));
+						    URMResourceContextPtr context_id);
 
 /* mrmlread.c */
 extern Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
@@ -1552,9 +1508,9 @@ extern Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
 extern Cardinal UrmGetIndexedLiteral(IDBFile file_id,
                                      const char *index,
                                      URMResourceContextPtr context_id);
-extern Cardinal UrmGetRIDLiteral  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmGetRIDLiteral(IDBFile file_id,
 						MrmResource_id resource_id ,
-						URMResourceContextPtr context_id ));
+						URMResourceContextPtr context_id);
 extern Cardinal Urm__HGetIndexedLiteral(MrmHierarchy hierarchy_id,
                                         const char *index,
                                         URMResourceContextPtr context_id,
@@ -1564,21 +1520,21 @@ extern Cardinal UrmHGetIndexedLiteral(MrmHierarchy hierarchy_id,
                                       URMResourceContextPtr context_id);
 
 /* mrmlwrite.c */
-extern Cardinal UrmPutIndexedLiteral  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmPutIndexedLiteral(IDBFile file_id,
 						    String index ,
-						    URMResourceContextPtr context_id ));
-extern Cardinal UrmPutRIDLiteral  _ARGUMENTS(( IDBFile file_id ,
+						    URMResourceContextPtr context_id);
+extern Cardinal UrmPutRIDLiteral(IDBFile file_id,
 						    MrmResource_id resource_id ,
-						    URMResourceContextPtr context_id ));
+						    URMResourceContextPtr context_id);
 
 /* mrmmodule.c */
-extern Cardinal UrmIFMInitModule  _ARGUMENTS(( URMResourceContextPtr context_id ,
+extern Cardinal UrmIFMInitModule(URMResourceContextPtr context_id,
 						MrmCount num_widget ,
 						MrmCode access ,
-						MrmCode lock ));
-extern Cardinal UrmIFMSetTopmost  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						MrmCode lock);
+extern Cardinal UrmIFMSetTopmost(URMResourceContextPtr context_id,
 						Cardinal topmost_ndx ,
-						String index ));
+						String index);
 extern Cardinal UrmIFMPutModule(IDBFile file_id, const char *index,
                                 URMResourceContextPtr context_id);
 extern Cardinal UrmIFMHGetModule(MrmHierarchy hierarchy_id,
@@ -1589,56 +1545,43 @@ extern Cardinal UrmIFMGetModule(IDBFile file_id, const char *index,
                                 URMResourceContextPtr context_id);
 
 /* mrmptrlist.c */
-extern Cardinal UrmPlistInit  _ARGUMENTS(( int size ,
-					    URMPointerListPtr *list_id_return ));
-extern Cardinal UrmPlistResize  _ARGUMENTS(( URMPointerListPtr list_id ,
-						int size ));
-extern Cardinal UrmPlistFree  _ARGUMENTS(( URMPointerListPtr list_id ));
-extern Cardinal UrmPlistFreeContents  _ARGUMENTS(( URMPointerListPtr list_id ));
-extern Cardinal UrmPlistAppendPointer  _ARGUMENTS(( URMPointerListPtr list_id ,
-						    XtPointer ptr ));
-extern Cardinal UrmPlistAppendString  _ARGUMENTS(( URMPointerListPtr list_id ,
-						    String stg ));
-extern MrmCount UrmPlistFindString  _ARGUMENTS(( URMPointerListPtr list_id ,
-						    String stg ));
+extern Cardinal UrmPlistInit(int size, URMPointerListPtr *list_id_return);
+extern Cardinal UrmPlistResize(URMPointerListPtr list_id, int size);
+extern Cardinal UrmPlistFree(URMPointerListPtr list_id);
+extern Cardinal UrmPlistFreeContents(URMPointerListPtr list_id);
+extern Cardinal UrmPlistAppendPointer(URMPointerListPtr list_id, XtPointer ptr);
+extern Cardinal UrmPlistAppendString(URMPointerListPtr list_id, String stg);
+extern MrmCount UrmPlistFindString(URMPointerListPtr list_id, String stg);
 
 /* mrmtable.c */
-extern Cardinal Urm__FixupCompressionTable  _ARGUMENTS(( UidCompressionTablePtr ctable ,
-							    Boolean qfindcldesc,							    Boolean byte_swapped ));
-extern Cardinal Urm__FindClassDescriptor  _ARGUMENTS(( IDBFile cfile ,
+extern Cardinal Urm__FixupCompressionTable(UidCompressionTablePtr ctable,
+                                           Boolean qfindcldesc,
+                                           Boolean byte_swapped);
+extern Cardinal Urm__FindClassDescriptor(IDBFile cfile,
 							MrmCode code ,
 							char *name ,
-							WCIClassDescPtr *class_return ));
-extern Cardinal Urm__UncompressCode  _ARGUMENTS(( IDBFile cfile ,
+							WCIClassDescPtr *class_return);
+extern Cardinal Urm__UncompressCode(IDBFile cfile,
 						    MrmCode code ,
-						    String *stg_return ));
-extern Boolean Urm__IsSubtreeResource  _ARGUMENTS(( IDBFile cfile ,
-						    MrmCode code ));
+						    String *stg_return);
+extern Boolean Urm__IsSubtreeResource(IDBFile cfile, MrmCode code);
 
 /* mrmtime.c */
-extern void Urm__UT_Time  _ARGUMENTS(( char time_stg[26] ));
+extern void Urm__UT_Time(char time_stg[26]);
 
 /* mrmvm.c */
-extern String Urm__UT_AllocString  _ARGUMENTS(( String stg ));
+extern String Urm__UT_AllocString(String stg);
 
 /* mrmwci.c */
-extern Cardinal Urm__WCI_RegisterNames  _ARGUMENTS(( String *names ,
-							XtPointer *values ,
-							MrmCount num_cb ));
-extern Cardinal Urm__WCI_UnregisterName  _ARGUMENTS(( String name ));
-extern Cardinal Urm__WCI_LookupClassDescriptor  _ARGUMENTS(( String class_name ,
-								WCIClassDescPtr *class_return ));
-extern WidgetClass Urm__WCI_GetClRecOfName  _ARGUMENTS(( String clname ));
-extern Cardinal Urm__WCI_LookupRegisteredName  _ARGUMENTS(( String name ,
-							    XtPointer *value_return ));
-extern void hash_initialize  _ARGUMENTS(( URMHashTableEntryPtr *htable ,
-					    Boolean *initflag ));
-extern URMHashTableEntryPtr hash_find_name  _ARGUMENTS(( URMHashTableEntryPtr *htable ,
-							    char *c_text ));
-extern URMHashTableEntryPtr hash_insert_name  _ARGUMENTS(( URMHashTableEntryPtr *htable ,
-							    char *c_text ));
-extern URMHashTableEntryPtr hash_delete_name  _ARGUMENTS(( URMHashTableEntryPtr *htable ,
-							    char *c_text ));
+extern Cardinal Urm__WCI_RegisterNames(String *names, XtPointer *values, MrmCount num_cb);
+extern Cardinal Urm__WCI_UnregisterName(String name);
+extern Cardinal Urm__WCI_LookupClassDescriptor(String class_name, WCIClassDescPtr *class_return);
+extern WidgetClass Urm__WCI_GetClRecOfName(String clname);
+extern Cardinal Urm__WCI_LookupRegisteredName(String name, XtPointer *value_return);
+extern void hash_initialize(URMHashTableEntryPtr *htable, Boolean *initflag);
+extern URMHashTableEntryPtr hash_find_name(URMHashTableEntryPtr *htable, char *c_text);
+extern URMHashTableEntryPtr hash_insert_name(URMHashTableEntryPtr *htable , char *c_text);
+extern URMHashTableEntryPtr hash_delete_name(URMHashTableEntryPtr *htable, char *c_text);
 
 /* mrmwcrw.c */
 extern Cardinal UrmCreateWidgetTree(URMResourceContextPtr context_id,
@@ -1655,8 +1598,7 @@ extern Cardinal UrmCreateWidgetTree(URMResourceContextPtr context_id,
                                     URMPointerListPtr *svlist,
                                     URMResourceContextPtr wref_id,
                                     Widget *w_return);
-extern Cardinal UrmCreateWidgetInstance
-                               _ARGUMENTS((URMResourceContextPtr context_id ,
+extern Cardinal UrmCreateWidgetInstance(URMResourceContextPtr context_id,
 					   Widget parent ,
 					   MrmHierarchy hierarchy_id ,
 					   IDBFile file_id ,
@@ -1670,9 +1612,8 @@ extern Cardinal UrmCreateWidgetInstance
 					   URMPointerListPtr *svlist ,
 					   URMResourceContextPtr wref_id ,
 					   Widget *w_return,
-					   char **w_name));
-extern Cardinal UrmCreateOrSetWidgetInstance
-                               _ARGUMENTS((URMResourceContextPtr context_id ,
+					   char **w_name);
+extern Cardinal UrmCreateOrSetWidgetInstance(URMResourceContextPtr context_id,
 					   Widget parent ,
 					   MrmHierarchy hierarchy_id ,
 					   IDBFile file_id ,
@@ -1686,7 +1627,7 @@ extern Cardinal UrmCreateOrSetWidgetInstance
 					   URMPointerListPtr *svlist ,
 					   URMResourceContextPtr wref_id ,
 					   Widget *w_return,
-					   char **w_name));
+					   char **w_name);
 extern Cardinal UrmSetWidgetInstance(URMResourceContextPtr context_id,
                                      Widget parent,
                                      MrmHierarchy hierarchy_id,
@@ -1700,7 +1641,7 @@ extern Cardinal UrmSetWidgetInstance(URMResourceContextPtr context_id,
                                      URMPointerListPtr *svlist,
                                      URMResourceContextPtr wref_id,
                                      Widget *w_return);
-extern void Urm__CW_CreateArglist  _ARGUMENTS(( Widget parent ,
+extern void Urm__CW_CreateArglist(Widget parent,
 						RGMWidgetRecordPtr widgetrec ,
 						RGMArgListDescPtr argdesc ,
 						URMPointerListPtr ctxlist ,
@@ -1711,35 +1652,30 @@ extern void Urm__CW_CreateArglist  _ARGUMENTS(( Widget parent ,
 						ArgList args ,
 						URMPointerListPtr *svlist ,
 						URMResourceContextPtr wref_id ,
-						Cardinal *num_used ));
-extern long Urm__CW_EvaluateValOrOffset  _ARGUMENTS(( MrmType reptype ,
-						XtPointer bufptr ,
-						long ival ,
-						MrmOffset offset ));
-extern Cardinal Urm__CW_FixupValue  _ARGUMENTS(( long val ,
+						Cardinal *num_used);
+extern long Urm__CW_EvaluateValOrOffset(MrmType reptype, XtPointer bufptr, long ival, MrmOffset offset);
+extern Cardinal Urm__CW_FixupValue(long val,
 						 MrmType reptype ,
 						 XtPointer bufptr ,
 						 IDBFile file_id ,
-						 Boolean *swap_needed));
-extern String Urm__CW_DisplayToString _ARGUMENTS(( char *val ,
-						    String add_string ,
-						    int add_string_size ));
-extern Cardinal Urm__CW_ConvertValue  _ARGUMENTS((  Widget parent,
+						 Boolean *swap_needed);
+extern String Urm__CW_DisplayToString(char *val, String add_string, int add_string_size);
+extern Cardinal Urm__CW_ConvertValue(Widget parent,
 						    long *val ,
 						    MrmType reptype ,
 						    MrmType cvttype ,
 						    Display *display ,
 						    MrmHierarchy hierarchy_id ,
-						    URMPointerListPtr ftllist ));
-extern void Urm__CW_SafeCopyValue  _ARGUMENTS(( long *val ,
+						    URMPointerListPtr ftllist);
+extern void Urm__CW_SafeCopyValue(long *val,
 						MrmType reptype ,
 					        URMPointerListPtr cblist,
 						int vec_count ,
-					        int vec_size ));
-extern void UrmDestroyCallback _ARGUMENTS((Widget w ,
+					        int vec_size);
+extern void UrmDestroyCallback(Widget w ,
 					    URMPointerListPtr list_id ,
-					    XmAnyCallbackStruct *reason));
-extern Cardinal Urm__CW_ReadLiteral  _ARGUMENTS(( RGMResourceDescPtr resptr ,
+					    XmAnyCallbackStruct *reason);
+extern Cardinal Urm__CW_ReadLiteral(RGMResourceDescPtr resptr,
 						  MrmHierarchy hierarchy_id ,
 						  IDBFile file_id ,
 						  URMPointerListPtr ctxlist ,
@@ -1747,21 +1683,21 @@ extern Cardinal Urm__CW_ReadLiteral  _ARGUMENTS(( RGMResourceDescPtr resptr ,
 						  long *val ,
 						  int *vec_count ,
 						  IDBFile *act_file_id ,
-						  int *vec_size ));
-extern Cardinal Urm__CW_LoadIconImage  _ARGUMENTS(( RGMIconImagePtr iconptr ,
+						  int *vec_size);
+extern Cardinal Urm__CW_LoadIconImage(RGMIconImagePtr iconptr,
 						    XtPointer bufptr ,
 						    MrmHierarchy hierarchy_id ,
 						    IDBFile file_id ,
-						    URMPointerListPtr ctxlist ));
-extern Cardinal Urm__CW_FixupCallback  _ARGUMENTS(( Widget parent ,
+						    URMPointerListPtr ctxlist);
+extern Cardinal Urm__CW_FixupCallback(Widget parent,
 						    XtPointer bufptr ,
 						    RGMCallbackDescPtr cbdesc ,
 						    URMPointerListPtr ctxlist ,
 						    URMPointerListPtr cblist ,
 						    MrmHierarchy hierarchy_id ,
 						    IDBFile file_id ,
-						    URMResourceContextPtr   wref_id));
-extern Cardinal Urm__CW_LoadWidgetResource  _ARGUMENTS(( Widget parent ,
+						    URMResourceContextPtr wref_id);
+extern Cardinal Urm__CW_LoadWidgetResource(Widget parent,
 						    RGMWidgetRecordPtr widgetrec ,
 						    RGMResourceDescPtr resptr ,
 						    URMPointerListPtr ctxlist ,
@@ -1769,64 +1705,62 @@ extern Cardinal Urm__CW_LoadWidgetResource  _ARGUMENTS(( Widget parent ,
 						    IDBFile file_id ,
 						    URMPointerListPtr *svlist ,
 						    URMResourceContextPtr wref_id ,
-						    long *val ));
-extern void Urm__CW_GetPixmapParms  _ARGUMENTS(( Widget w ,
+						    long *val);
+extern void Urm__CW_GetPixmapParms(Widget w,
 						    Screen **screen ,
 						    Display **display ,
 						    Pixel *fgint ,
-						    Pixel *bgint ));
-extern RGMCallbackDescPtr
-  Urm__CW_TranslateOldCallback _ARGUMENTS(( OldRGMCallbackDescPtr oldptr));
+						    Pixel *bgint);
+extern RGMCallbackDescPtr Urm__CW_TranslateOldCallback(OldRGMCallbackDescPtr oldptr);
 
 /* mrmwcrwr.c */
-extern Cardinal UrmCWRInit  _ARGUMENTS(( URMResourceContextPtr context_id ,
+extern Cardinal UrmCWRInit(URMResourceContextPtr context_id,
 					    String name ,
 					    MrmCode access ,
-					    MrmCode lock ));
-extern Cardinal UrmCWRSetClass  _ARGUMENTS(( URMResourceContextPtr context_id,
+					    MrmCode lock);
+extern Cardinal UrmCWRSetClass(URMResourceContextPtr context_id,
 					     MrmCode type,
 					     String urm_class,
-					     unsigned long variety ));
-extern Cardinal UrmCWRInitArglist  _ARGUMENTS(( URMResourceContextPtr context_id ,
-						Cardinal nargs ));
-extern Cardinal UrmCWRSetCompressedArgTag  _ARGUMENTS(( URMResourceContextPtr context_id ,
+					     unsigned long variety);
+extern Cardinal UrmCWRInitArglist(URMResourceContextPtr context_id, Cardinal nargs);
+extern Cardinal UrmCWRSetCompressedArgTag(URMResourceContextPtr context_id,
 							Cardinal arg_ndx ,
 							MrmCode tag ,
-							MrmCode related_tag ));
-extern Cardinal UrmCWRSetUncompressedArgTag  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmCode related_tag);
+extern Cardinal UrmCWRSetUncompressedArgTag(URMResourceContextPtr context_id,
 							    Cardinal arg_ndx ,
-							    String tag ));
-extern Cardinal UrmCWRSetArgValue  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							    String tag);
+extern Cardinal UrmCWRSetArgValue(URMResourceContextPtr context_id,
 						Cardinal arg_ndx ,
 						MrmCode type ,
-						unsigned long arg_val ));
-extern Cardinal UrmCWRSetArgResourceRef  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						unsigned long arg_val);
+extern Cardinal UrmCWRSetArgResourceRef(URMResourceContextPtr context_id,
 							Cardinal arg_ndx ,
 							MrmCode access ,
 							MrmGroup group ,
 							MrmCode type ,
 							MrmCode key_type ,
 							String index ,
-							MrmResource_id resource_id ));
-extern Cardinal UrmCWRSetArgChar8Vec  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmResource_id resource_id);
+extern Cardinal UrmCWRSetArgChar8Vec(URMResourceContextPtr context_id,
 						    Cardinal arg_ndx ,
 						    String *stg_vec ,
-						    MrmCount num_stg ));
-extern Cardinal UrmCWRSetArgCStringVec  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    MrmCount num_stg);
+extern Cardinal UrmCWRSetArgCStringVec(URMResourceContextPtr context_id,
 							Cardinal arg_ndx ,
 							XmString *cstg_vec ,
-							MrmCount num_cstg ));
-extern Cardinal UrmCWRSetArgCallback  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmCount num_cstg);
+extern Cardinal UrmCWRSetArgCallback(URMResourceContextPtr context_id,
 						    Cardinal arg_ndx ,
 						    Cardinal nitems ,
-						    MrmOffset *cb_offs_return ));
-extern Cardinal UrmCWRSetCallbackItem  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    MrmOffset *cb_offs_return);
+extern Cardinal UrmCWRSetCallbackItem(URMResourceContextPtr context_id,
 						    MrmOffset cb_offs ,
 						    Cardinal item_ndx ,
 						    String routine ,
 						    MrmCode type ,
-						    unsigned long itm_val ));
-extern Cardinal UrmCWRSetCallbackItemRes  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    unsigned long itm_val);
+extern Cardinal UrmCWRSetCallbackItemRes(URMResourceContextPtr context_id,
 							MrmOffset cb_offs ,
 							Cardinal item_ndx ,
 							String routine ,
@@ -1835,58 +1769,53 @@ extern Cardinal UrmCWRSetCallbackItemRes  _ARGUMENTS(( URMResourceContextPtr con
 							MrmCode type ,
 							MrmCode key_type ,
 							String index ,
-							MrmResource_id resource_id ));
-extern Cardinal UrmCWRSetExtraArgs  _ARGUMENTS(( URMResourceContextPtr context_id ,
-						    Cardinal nextra ));
-extern Cardinal UrmCWRInitChildren  _ARGUMENTS(( URMResourceContextPtr context_id ,
-						    Cardinal nchildren ));
-extern Cardinal UrmCWRSetChild  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmResource_id resource_id);
+extern Cardinal UrmCWRSetExtraArgs(URMResourceContextPtr context_id, Cardinal nextra);
+extern Cardinal UrmCWRInitChildren(URMResourceContextPtr context_id, Cardinal nchildren);
+extern Cardinal UrmCWRSetChild(URMResourceContextPtr context_id,
 						Cardinal child_ndx ,
 						Boolean manage ,
 						MrmCode access ,
 						MrmCode key_type ,
 						String index ,
-						MrmResource_id resource_id ));
-extern Cardinal UrmCWRSetComment  _ARGUMENTS(( URMResourceContextPtr context_id ,
-						String comment ));
-extern Cardinal UrmCWRSetCreationCallback  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						MrmResource_id resource_id);
+extern Cardinal UrmCWRSetComment(URMResourceContextPtr context_id, String comment);
+extern Cardinal UrmCWRSetCreationCallback(URMResourceContextPtr context_id,
 							Cardinal nitems ,
-							MrmOffset *cb_offs_return ));
-extern Cardinal UrmCWR__AppendString  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmOffset *cb_offs_return);
+extern Cardinal UrmCWR__AppendString(URMResourceContextPtr context_id,
 						    String stg ,
-						    MrmOffset *offset ));
-extern Cardinal UrmCWR__AppendCString  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    MrmOffset *offset);
+extern Cardinal UrmCWR__AppendCString(URMResourceContextPtr context_id,
 						    XmString cstg ,
-						    MrmOffset *offset ));
-extern Cardinal UrmCWR__AppendWcharString
-                               _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    MrmOffset *offset);
+extern Cardinal UrmCWR__AppendWcharString(URMResourceContextPtr context_id,
 					    wchar_t *wcs ,
-					    MrmOffset *offset ));
-extern Cardinal UrmCWR__GuaranteeSpace  _ARGUMENTS(( URMResourceContextPtr context_id ,
+					    MrmOffset *offset);
+extern Cardinal UrmCWR__GuaranteeSpace(URMResourceContextPtr context_id,
 							MrmSize delta ,
 							MrmOffset *offset ,
-							char **addr ));
-extern Cardinal UrmCWR__AppendResource  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							char **addr);
+extern Cardinal UrmCWR__AppendResource(URMResourceContextPtr context_id,
 							MrmCode access ,
 							MrmCode group ,
 							MrmCode type ,
 							MrmCode key_type ,
 							String index ,
 							MrmResource_id resource_id ,
-							MrmOffset *offset ));
-extern Cardinal UrmCWR__ValidateContext  _ARGUMENTS(( URMResourceContextPtr context_id ,
-							String routine));
-extern Cardinal UrmCWR__BindArgPtrs  _ARGUMENTS(( URMResourceContextPtr context_id ,
+							MrmOffset *offset);
+extern Cardinal UrmCWR__ValidateContext(URMResourceContextPtr context_id, String routine);
+extern Cardinal UrmCWR__BindArgPtrs(URMResourceContextPtr context_id,
 						    String routine ,
 						    Cardinal argndx ,
 						    RGMArgListDescPtr *descptr ,
-						    RGMArgumentPtr *argptr ));
-extern Cardinal UrmCWR__BindCallbackPtrs  _ARGUMENTS(( URMResourceContextPtr context_id ,
+						    RGMArgumentPtr *argptr);
+extern Cardinal UrmCWR__BindCallbackPtrs(URMResourceContextPtr context_id ,
 							String routine ,
 							MrmOffset descoffs ,
 							Cardinal itemndx ,
 							RGMCallbackDescPtr *descptr ,
-							RGMCallbackItemPtr *itmptr ));
+							RGMCallbackItemPtr *itmptr);
 
 /* mrmwread.c */
 extern Cardinal UrmHGetWidget(MrmHierarchy hierarchy_id,
@@ -1895,60 +1824,52 @@ extern Cardinal UrmHGetWidget(MrmHierarchy hierarchy_id,
                               IDBFile *file_id_return);
 extern Cardinal UrmGetIndexedWidget(IDBFile file_id, const char *index,
                                     URMResourceContextPtr context_id);
-extern Cardinal UrmGetRIDWidget  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmGetRIDWidget(IDBFile file_id,
 						MrmResource_id resource_id ,
-						URMResourceContextPtr context_id ));
+						URMResourceContextPtr context_id);
 
 /* mrmwrefs.c */
-extern Cardinal Urm__CW_InitWRef  _ARGUMENTS(( URMResourceContextPtr *wref_id ));
-extern Cardinal Urm__CW_AddWRef  _ARGUMENTS(( URMResourceContextPtr wref_id ,
+extern Cardinal Urm__CW_InitWRef(URMResourceContextPtr *wref_id);
+extern Cardinal Urm__CW_AddWRef(URMResourceContextPtr wref_id,
 						String w_name ,
-						Widget w_id ));
-extern Cardinal Urm__CW_FindWRef  _ARGUMENTS(( URMResourceContextPtr wref_id ,
+						Widget w_id);
+extern Cardinal Urm__CW_FindWRef(URMResourceContextPtr wref_id,
 						String w_name ,
-						Widget *w_id_return ));
-extern void Urm__CW_AppendSVWidgetRef  _ARGUMENTS(( IDBFile file_id ,
+						Widget *w_id_return);
+extern void Urm__CW_AppendSVWidgetRef(IDBFile file_id,
 						    URMPointerListPtr *svlist ,
 						    String w_name ,
 						    MrmCode argtag ,
-						    String argname ));
-extern void Urm__CW_AppendCBSVWidgetRef _ARGUMENTS((IDBFile file_id,
+						    String argname);
+extern void Urm__CW_AppendCBSVWidgetRef(IDBFile file_id,
 						    URMPointerListPtr *svlist,
 						    RGMCallbackDescPtr cbptr,
 						    MrmCode argtag,
-						    String argname));
-extern void Urm__CW_UpdateSVWidgetRef  _ARGUMENTS(( URMPointerListPtr *svlist ,
-						    Widget cur_id ));
-extern void Urm__CW_ResolveSVWidgetRef  _ARGUMENTS(( URMPointerListPtr *svlist ,
-						    String cur_name ,
-						    Widget cur_id ));
-
-extern void Urm__CW_FreeSetValuesDesc _ARGUMENTS((URMSetValuesDescPtr svdesc));
-
+						    String argname);
+extern void Urm__CW_UpdateSVWidgetRef(URMPointerListPtr *svlist, Widget cur_id);
+extern void Urm__CW_ResolveSVWidgetRef(URMPointerListPtr *svlist, String cur_name, Widget cur_id);
+extern void Urm__CW_FreeSetValuesDesc(URMSetValuesDescPtr svdesc);
 
 /* mrmwvalues.c */
-extern Cardinal UrmFetchSetValues  _ARGUMENTS(( MrmHierarchy hierarchy_id ,
+extern Cardinal UrmFetchSetValues(MrmHierarchy hierarchy_id,
 						Widget w ,
 						ArgList args ,
-						Cardinal num_args ));
+						Cardinal num_args);
 
 /* mrmwwrite.c */
-extern Cardinal UrmPutIndexedWidget  _ARGUMENTS(( IDBFile file_id ,
+extern Cardinal UrmPutIndexedWidget(IDBFile file_id,
 						    String index ,
-						    URMResourceContextPtr context_id ));
-extern Cardinal UrmPutRIDWidget  _ARGUMENTS(( IDBFile file_id ,
+						    URMResourceContextPtr context_id);
+extern Cardinal UrmPutRIDWidget(IDBFile file_id,
 						MrmResource_id resource_id ,
-						URMResourceContextPtr context_id ));
+						URMResourceContextPtr context_id);
 
 /* mrmiswap.c */
-extern Cardinal Idb__BM_SwapRecordBytes _ARGUMENTS(( IDBRecordBufferPtr	buffer ));
-extern unsigned Urm__SwapValidation _ARGUMENTS(( unsigned validation ));
-extern Cardinal Urm__SwapRGMResourceDesc _ARGUMENTS(( RGMResourceDescPtr res_desc ));
-extern Cardinal Urm__SwapRGMCallbackDesc _ARGUMENTS(( RGMCallbackDescPtr callb_desc,
-					      RGMWidgetRecordPtr widget_rec ));
-extern Cardinal Urm__SwapRGMWidgetRecord _ARGUMENTS(( RGMWidgetRecordPtr widget_rec ));
-
-
+extern Cardinal Idb__BM_SwapRecordBytes(IDBRecordBufferPtr buffer);
+extern unsigned int Urm__SwapValidation(unsigned int validation);
+extern Cardinal Urm__SwapRGMResourceDesc(RGMResourceDescPtr res_desc);
+extern Cardinal Urm__SwapRGMCallbackDesc(RGMCallbackDescPtr callb_desc, RGMWidgetRecordPtr widget_rec);
+extern Cardinal Urm__SwapRGMWidgetRecord(RGMWidgetRecordPtr widget_rec);
 
 /*
  * string copy macro
@@ -1996,6 +1917,4 @@ extern Cardinal Urm__SwapRGMWidgetRecord _ARGUMENTS(( RGMWidgetRecordPtr widget_
 #define _MrmProcessLock()
 #define _MrmProcessUnlock()
 #endif /* XTHREADS */
-
 #endif /* Mrm_H */
-/* DON'T ADD STUFF AFTER THIS #endif */
