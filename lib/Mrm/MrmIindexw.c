@@ -1037,9 +1037,7 @@ Idb__INX_CopyLeafRecord (IDBIndexLeafRecordPtr	dst_recptr,
    */
   dst_data = (char *) dst_recptr->index ;
   src_data = (char *) src_recptr->index ;
-
-  UrmBCopy (src_data, dst_data, IDBIndexLeafFreeMax) ;
-
+  memmove(src_data, dst_data, IDBIndexLeafFreeMax);
 }
 
 /*
@@ -1093,8 +1091,7 @@ Idb__INX_CopyNodeRecord (IDBIndexNodeRecordPtr	dst_recptr,
    */
   dst_data = (char *) dst_recptr->index ;
   src_data = (char *) src_recptr->index ;
-  UrmBCopy (src_data, dst_data, IDBIndexNodeFreeMax) ;
-
+  memmove(src_data, dst_data, IDBIndexNodeFreeMax);
 }
 
 /*
@@ -1190,7 +1187,7 @@ Idb__INX_CollapseLeafRecord (IDBIndexLeafRecordPtr	recptr,
   nfree = IDBIndexLeafFreeMax - heap_size - ndxcnt*IDBIndexLeafEntrySize ;
   hdrptr->free_bytes = nfree ;
 
-  UrmBCopy (temp_heap, &stgbase[heap_start], heap_size) ;
+  memmove(temp_heap, &stgbase[heap_start], heap_size);
   for ( ndx=0 ; ndx<ndxcnt ; ndx++ )
     dstvec[ndx].index_stg += heap_start ;
 
@@ -1297,7 +1294,7 @@ Idb__INX_CollapseNodeRecord (IDBIndexNodeRecordPtr	recptr,
   nfree = IDBIndexNodeFreeMax - heap_size - ndxcnt*IDBIndexNodeEntrySize ;
   hdrptr->free_bytes = nfree ;
 
-  UrmBCopy (temp_heap, &stgbase[heap_start], heap_size) ;
+  memmove(temp_heap, &stgbase[heap_start], heap_size);
   for ( ndx=0 ; ndx<ndxcnt ; ndx++ )
     dstvec[ndx].index_stg += heap_start ;
 

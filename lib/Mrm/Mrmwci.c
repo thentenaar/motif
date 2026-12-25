@@ -669,8 +669,8 @@ insert_name:
   az_new_name = (URMHashTableEntryPtr)
     XtMalloc (sizeof(URMHashTableEntry)+l_length+1);
 
-  az_new_name -> az_value = (char *) NULL;
-  UrmBCopy (c_text, az_new_name -> c_text, l_length + 1);
+  az_new_name -> az_value = NULL;
+  memmove(c_text, az_new_name -> c_text, l_length + 1);
 
   /*
   **  link the name entry into the hash table

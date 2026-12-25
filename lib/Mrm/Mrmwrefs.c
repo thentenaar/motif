@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,17 +20,16 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: Mrmwrefs.c /main/14 1996/11/13 14:07:43 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -53,13 +52,13 @@ static char rcsid[] = "$XConsortium: Mrmwrefs.c /main/14 1996/11/13 14:07:43 drk
  *  INCLUDE FILES
  *
  */
-
 #include <stdio.h>
+#include <string.h>
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
 #include "MrmMsgI.h"
 
-
+
 /*
  *++
  *
@@ -107,7 +106,7 @@ Urm__CW_InitWRef (URMResourceContextPtr		*wref_id)
 }
 
 
-
+
 /*
  *++
  *
@@ -178,7 +177,7 @@ Urm__CW_AddWRef (URMResourceContextPtr	wref_id,
       refdsc = (URMWRefStructPtr) UrmRCBuffer (wref_id);
       old_heap = (char *) refdsc+old_size-refdsc->heap_size;
       new_heap = (char *) (old_heap+delta);
-      UrmBCopy (old_heap, new_heap, refdsc->heap_size);
+      memmove(old_heap, new_heap, refdsc->heap_size);
       for ( ndx=0 ; ndx<refdsc->num_refs ; ndx++ )
 	refdsc->refs[ndx].w_name_offs += delta;
     }
@@ -198,7 +197,7 @@ Urm__CW_AddWRef (URMResourceContextPtr	wref_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -255,7 +254,7 @@ Urm__CW_FindWRef (URMResourceContextPtr	wref_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -340,7 +339,7 @@ Urm__CW_AppendSVWidgetRef (IDBFile		file_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -429,7 +428,7 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -478,7 +477,7 @@ Urm__CW_UpdateSVWidgetRef (URMPointerListPtr		*svlist,
 	svdesc->setw = cur_id ;
     }
 }
-
+
 /*
  *++
  *
@@ -615,7 +614,7 @@ Urm__CW_ResolveSVWidgetRef (URMPointerListPtr		*svlist,
 	}
     }
 }
-
+
 /*
  *++
  *

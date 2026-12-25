@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,17 +20,16 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: Mrmcontext.c /main/12 1996/11/13 14:00:18 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -54,7 +53,7 @@ static char rcsid[] = "$XConsortium: Mrmcontext.c /main/12 1996/11/13 14:00:18 d
  *  INCLUDE FILES
  *
  */
-
+#include <string.h>
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
 #include "MrmMsgI.h"
@@ -245,7 +244,7 @@ UrmResizeResourceContext (URMResourceContextPtr	context_id,
 			      NULL, context_id, MrmFAILURE) ;
       if ( context_id->data_buffer != NULL )
         {
-	  UrmBCopy (context_id->data_buffer, newbuf, context_id->buffer_size) ;
+	  memmove(context_id->data_buffer, newbuf, context_id->buffer_size);
 	  (*(context_id->free_func)) (context_id->data_buffer) ;
         }
       context_id->data_buffer = newbuf ;

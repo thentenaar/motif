@@ -51,6 +51,7 @@ static char rcsid[] = "$TOG: Mrmwcrw.c /main/20 1999/05/19 15:26:23 mgreess $"
  *
  */
 #include <stdio.h>
+#include <string.h>
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
 #include "MrmosI.h"
@@ -2651,7 +2652,7 @@ Urm__CW_SafeCopyValue (long				*val,
     case MrmRtypeIntegerVector:
       int_src = (int *) *val ;
       int_dst = (int *) XtMalloc ((unsigned int)vec_size) ;
-      UrmBCopy (int_src, int_dst, vec_size) ;
+      memmove(int_src, int_dst, vec_size);
       *val = (long) int_dst ;
       if (cblist != NULL)
 	{
@@ -2680,7 +2681,7 @@ Urm__CW_SafeCopyValue (long				*val,
       char8_table_dst = (String *) XtMalloc (vec_size) ;
 
       /* Copy the pointers and strings. */
-      UrmBCopy (char8_table_src, char8_table_dst, vec_size) ;
+      memmove(char8_table_src, char8_table_dst, vec_size);
 
       /* Now adjust the pointers at the beginning of the destination
 	 string table to point to the strings in the destination

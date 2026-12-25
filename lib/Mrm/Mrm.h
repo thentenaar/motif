@@ -1877,27 +1877,6 @@ extern Cardinal Urm__SwapRGMWidgetRecord(RGMWidgetRecordPtr widget_rec);
 /* If the alignment characteristics of your machine are right, these may be
    faster */
 
-#ifdef UNALIGNED
-
-#define UrmBCopy(src, dst, size)                            \
-    if (size == sizeof(long))                               \
-        *((long *) (dst)) = *((long *) (src));              \
-    else if (size == sizeof(int))                           \
-        *((int *) (dst)) = *((int *) (src));                \
-    else if (size == sizeof(short))                         \
-        *((short *) (dst)) = *((short *) (src));            \
-    else if (size == sizeof(char))                          \
-        *((char *) (dst)) = *((char *) (src));              \
-    else                                                    \
-        memmove((char *) (dst), (char *) (src), (int) (size));
-
-#else
-
-#define UrmBCopy(src, dst, size)                \
-        memmove((char *) (dst), (char *) (src), (int) (size));
-
-#endif /* UNALIGNED */
-
 /********    Conditionally defined macros for thread_safe DtTerm ******/
 #ifdef XTHREADS
 #define _MrmWidgetToAppContext(w) \
