@@ -167,13 +167,11 @@ static char rcsid[] = "$TOG: Mrminit.c /main/14 1999/05/19 15:25:33 mgreess $"
 #include <Xm/SpinBP.h>
 #include <Xm/SSpinBP.h>
 #include <Xm/IconGP.h>
-
 #include <Xm/Column.h>
 #include <Xm/ColumnP.h>
-
 #include <Xm/XmRenderTI.h>
 #include <Xm/XmTabListI.h>
-
+#include <Xm/XmI.h>
 
 /*
  *
@@ -193,7 +191,7 @@ static char rcsid[] = "$TOG: Mrminit.c /main/14 1999/05/19 15:25:33 mgreess $"
 /*
  * The following flag is set to indicate successful URM initialization
  */
-static	Boolean	urm__initialize_complete = FALSE;
+static Boolean urm__initialize_complete = False;
 
 static void __XmRenderTableFree(void *rt)
 {
@@ -232,22 +230,13 @@ static void __XmRenditionFree(void *rt)
  *--
  */
 
-void MrmInitialize (void)
+void MrmInitialize(void)
 {
-
-  /*
-   *  Local variables
-   */
-
-  _MrmProcessLock();
-  /*
-   * Initialize only once
-   */
-  if ( urm__initialize_complete )
-    {
-      _MrmProcessUnlock();
-      return ;
-    }
+  _XmProcessLock();
+  if (urm__initialize_complete) {
+      _XmProcessUnlock();
+      return;
+  }
 
   /*
    * Initialize the class descriptors for all the known widgets.
@@ -569,7 +558,7 @@ void MrmInitialize (void)
   /*
    * Initialization complete
    */
-  urm__initialize_complete = TRUE ;
-  _MrmProcessUnlock();
-
+  urm__initialize_complete = True;
+  _XmProcessUnlock();
 }
+
