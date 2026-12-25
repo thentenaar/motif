@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,17 +20,16 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: MrmIfile.c /main/13 1996/11/13 13:56:30 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -112,13 +111,8 @@ static char rcsid[] = "$XConsortium: MrmIfile.c /main/13 1996/11/13 13:56:30 drk
  *
  *--
  */
-
-Cardinal
-Idb__FU_OpenFile (char 			*name,
-		  MrmCode 		access,
-		  MrmOsOpenParamPtr 	os_ext,
-		  IDBLowLevelFilePtr 	*file_id,
-		  char 			*returned_fname)
+Cardinal Idb__FU_OpenFile(const char *name, MrmCode access, MrmOsOpenParamPtr os_ext,
+                          IDBLowLevelFilePtr *file_id, char *returned_fname)
 {
 
   /*

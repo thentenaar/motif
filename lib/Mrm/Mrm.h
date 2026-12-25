@@ -1340,11 +1340,10 @@ extern Boolean Idb__DB_MatchFilter(IDBFile file_id,
 						MrmCode type_filter);
 
 /* mrmifile.c */
-extern Cardinal Idb__FU_OpenFile(char *name,
-						MrmCode access ,
-						MrmOsOpenParamPtr os_ext ,
-						IDBLowLevelFilePtr *file_id ,
-						char *returned_fname);
+extern Cardinal Idb__FU_OpenFile(const char *name, MrmCode access,
+                                 MrmOsOpenParamPtr os_ext,
+                                 IDBLowLevelFilePtr *file_id,
+                                 char *returned_fname);
 extern Cardinal Idb__FU_PutBlock(IDBLowLevelFile *file_id,
 					     IDBRecordNumber	block_num,
 					     char *buffer);
