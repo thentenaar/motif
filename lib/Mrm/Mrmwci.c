@@ -60,7 +60,7 @@ static char rcsid[] = "$TOG: Mrmwci.c /main/16 1999/05/19 15:25:58 mgreess $"
 
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
-
+#include <Xm/XmI.h>
 #include "MrmMsgI.h"
 
 /*
@@ -155,18 +155,18 @@ Cardinal MrmRegisterClassWithCleanup(MrmType class_code,
 
 	(void)class_code;
 	(void)class_name;
-	_MrmProcessLock();
+	_XmProcessLock();
 
 	/* Allocate and fill in a new descriptor */
 	if (!create_name) {
-		_MrmProcessUnlock();
+		_XmProcessUnlock();
 		return MrmFAILURE;
 	}
 
 	cldesc = (WCIClassDescPtr)XtMalloc(sizeof(WCIClassDesc) +
 	                                   strlen(create_name) + 1);
 	if (!cldesc) {
-		_MrmProcessUnlock();
+		_XmProcessUnlock();
 		return MrmFAILURE;
 	}
 
@@ -188,7 +188,7 @@ Cardinal MrmRegisterClassWithCleanup(MrmType class_code,
 		XtFree((XtPointer)hash_entry->az_value);
 	hash_entry->az_value = (XtPointer)cldesc;
 
-	_MrmProcessUnlock();
+	_XmProcessUnlock();
 	return MrmSUCCESS;
 }
 

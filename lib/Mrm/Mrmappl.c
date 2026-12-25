@@ -52,6 +52,7 @@ static char rcsid[] = "$XConsortium: Mrmappl.c /main/17 1996/11/13 13:59:58 drk 
  */
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
+#include <Xm/XmI.h>
 #include "MrmMsgI.h"
 
 /*
@@ -125,11 +126,10 @@ MrmOpenHierarchy (
    */
   Cardinal result;
 
-  _MrmProcessLock();
+  _XmProcessLock();
   result = Urm__OpenHierarchy
     (num_files, name_list, os_ext_list, hierarchy_id_return, FALSE, NULL);
-  _MrmProcessUnlock();
-
+  _XmProcessUnlock();
   return result;
 }
 
@@ -184,8 +184,7 @@ MrmOpenHierarchyPerDisplay (Display		*display,
   MrmOsOpenParamPtr	new_os_ext_list = &os_data;
   Cardinal		result;
 
-  _MrmProcessLock();
-
+  _XmProcessLock();
   if (os_ext_list == NULL)
     os_ext_list = (MrmOsOpenParamPtr *)&new_os_ext_list;
 
@@ -193,7 +192,7 @@ MrmOpenHierarchyPerDisplay (Display		*display,
 
   result = Urm__OpenHierarchy(num_files, name_list, os_ext_list,
 			      hierarchy_id_return, FALSE, NULL);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 }
 
@@ -236,10 +235,10 @@ MrmOpenHierarchyFromBuffer (unsigned char	*uid_buffer,
    */
   Cardinal		result;
 
-  _MrmProcessLock();
+  _XmProcessLock();
   result = Urm__OpenHierarchy((MrmCount) 1, NULL, NULL,
 			      hierarchy_id_return, TRUE, uid_buffer);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 }
 
@@ -278,9 +277,9 @@ MrmCloseHierarchy (MrmHierarchy                hierarchy_id)
    */
   Cardinal		result;
 
-  _MrmProcessLock();
+  _XmProcessLock();
   result = Urm__CloseHierarchy (hierarchy_id);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 }
 
@@ -338,7 +337,7 @@ MrmRegisterNames (MrmRegisterArglist		reglist,
   int			ndx;		/* loop index */
 
 
-  _MrmProcessLock();
+  _XmProcessLock();
   /*
    * Construct RegisterNames vectors, and call the WCI routine
    */
@@ -353,7 +352,7 @@ MrmRegisterNames (MrmRegisterArglist		reglist,
   result = Urm__WCI_RegisterNames (names, values, num_reg);
   XtFree ((char*)names);
   XtFree ((char*)values);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 
 }
@@ -408,7 +407,7 @@ MrmRegisterNamesInHierarchy (MrmHierarchy		hierarchy_id,
   XtPointer		*values;	/* vector of values */
   int			ndx;		/* loop index */
 
-  _MrmProcessLock();
+  _XmProcessLock();
   /*
    * Construct RegisterNames vectors, and call the hierarchy routine
    */
@@ -424,9 +423,8 @@ MrmRegisterNamesInHierarchy (MrmHierarchy		hierarchy_id,
     (hierarchy_id, names, values, num_reg);
   XtFree ((char*)names);
   XtFree ((char*)values);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
-
 }
 
 /*
@@ -488,10 +486,8 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
   Widget		cur_w;		/* current widget id */
   MrmType		class;		/* current widget class */
   IDBFile		hfile_id;	/* file where module was found */
-  _MrmWidgetToAppContext(parent);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
   /*
    * Validate the hierachy, then attempt to fetch the module.
    */
@@ -499,8 +495,7 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0023,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -508,16 +503,14 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0024,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
   result = UrmGetResourceContext (NULL, NULL, 0, &mod_context);
   if ( result != MrmSUCCESS )
     {
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -525,8 +518,7 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
   if ( result != MrmSUCCESS )
     {
       UrmFreeResourceContext (mod_context);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -540,8 +532,7 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
       UrmFreeResourceContext (mod_context);
       result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0025,
 			      NULL, mod_context, MrmBAD_IF_MODULE);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -552,8 +543,7 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
       if ( result != MrmSUCCESS )
         {
 	  UrmFreeResourceContext (mod_context);
-	  _MrmProcessUnlock();
-	  _MrmAppUnlock(app);
+	  _XmProcessUnlock();
 	  return result;
         }
     }
@@ -562,10 +552,8 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
    * successfully fetched all widgets
    */
   UrmFreeResourceContext (mod_context);
-  _MrmProcessUnlock();
-  _MrmAppUnlock(app);
+  _XmProcessUnlock();
   return MrmSUCCESS;
-
 }
 
 /*
@@ -715,10 +703,8 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
   URMSetValuesDescPtr	svlist = NULL;	/* list of SetValues descriptors */
   int			ndx ;		/* loop index */
   char			errmsg[300];
-  _MrmWidgetToAppContext(parent);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Validate the hierachy, then attempt to fetch the widget
@@ -727,8 +713,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0023,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -736,16 +721,14 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0024,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
   result = UrmGetResourceContext (NULL, NULL, 300, &w_context);
   if ( result != MrmSUCCESS )
     {
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -753,8 +736,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
   if ( result != MrmSUCCESS )
     {
       UrmFreeResourceContext (w_context);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -768,8 +750,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
       UrmFreeResourceContext (w_context);
       result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0026,
 			      NULL, w_context, MrmFAILURE);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
   /*
@@ -799,8 +780,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
   UrmFreeResourceContext (w_context);
   if ( result != MrmSUCCESS )
     {
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -819,8 +799,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
   /*
    * successfully initialized
    */
-  _MrmProcessUnlock();
-  _MrmAppUnlock(app);
+  _XmProcessUnlock();
   return MrmSUCCESS;
 }
 
@@ -886,10 +865,8 @@ MrmFetchSetValues (MrmHierarchy                hierarchy_id,
    *  Local variables
    */
   Cardinal		result;
-  _MrmWidgetToAppContext(w);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Validate the hierachy, then attempt to modify the widget
@@ -898,8 +875,7 @@ MrmFetchSetValues (MrmHierarchy                hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchSetValues", _MrmMMsg_0023,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
@@ -907,13 +883,12 @@ MrmFetchSetValues (MrmHierarchy                hierarchy_id,
     {
       result = Urm__UT_Error ("MrmFetchSetValues", _MrmMMsg_0024,
 			      NULL, NULL, MrmBAD_HIERARCHY);
-      _MrmProcessUnlock();
-      _MrmAppUnlock(app);
+      _XmProcessUnlock();
       return result;
     }
 
   result = UrmFetchSetValues (hierarchy_id, w, args, num_args);
-  _MrmProcessUnlock();
-  _MrmAppUnlock(app);
+  _XmProcessUnlock();
   return result;
 }
+

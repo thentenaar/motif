@@ -55,6 +55,7 @@ static char rcsid[] = "$XConsortium: Mrmlread.c /main/16 1996/11/13 14:02:28 drk
 #include <stdio.h>
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
+#include <Xm/XmI.h>
 #include "MrmosI.h"
 #include "MrmMsgI.h"
 
@@ -244,10 +245,8 @@ Cardinal MrmFetchLiteral(MrmHierarchy hierarchy_id,
   Cardinal		ndx;		/* loop index */
   int			vec_size = 0;
   int			vec_count = 0;
-  _MrmDisplayToAppContext(display);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Read the literal, discard the context, and return.
@@ -274,8 +273,7 @@ Cardinal MrmFetchLiteral(MrmHierarchy hierarchy_id,
 	    }
 
 	  UrmFreeResourceContext (context_id);
-	  _MrmAppUnlock(app);
-	  _MrmProcessUnlock();
+	  _XmProcessUnlock();
 	  return MrmWRONG_TYPE;
 
 	case MrmRtypeChar8Vector:
@@ -290,8 +288,7 @@ Cardinal MrmFetchLiteral(MrmHierarchy hierarchy_id,
 					 hierarchy_id, NULL) ;
 	  if ( result != MrmSUCCESS )
 	    {
-	      _MrmAppUnlock(app);
-	      _MrmProcessUnlock();
+	      _XmProcessUnlock();
 	      return MrmFAILURE;
 	    }
 	  Urm__CW_SafeCopyValue ((long *)value_return, (MrmType)*type_return,
@@ -310,8 +307,7 @@ Cardinal MrmFetchLiteral(MrmHierarchy hierarchy_id,
 					 hierarchy_id, NULL) ;
 	  if ( result != MrmSUCCESS )
 	    {
-	      _MrmAppUnlock(app);
-	      _MrmProcessUnlock();
+	      _XmProcessUnlock();
 	      return MrmFAILURE;
 	    }
 	  Urm__CW_SafeCopyValue ((long *)value_return, (MrmType)*type_return,
@@ -348,23 +344,18 @@ Cardinal MrmFetchLiteral(MrmHierarchy hierarchy_id,
 
 	  if ( result != MrmSUCCESS )
 	    {
-	      _MrmAppUnlock(app);
-	      _MrmProcessUnlock();
+	      _XmProcessUnlock();
 	      return MrmFAILURE;
 	    }
 	  break;
 	}
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
+      _XmProcessUnlock();
       return MrmSUCCESS;
     }
-  else
-    {
-      (*(context_id->free_func)) (context_id) ;
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
-      return result;
-    }
+
+    (*(context_id->free_func))(context_id);
+    _XmProcessUnlock();
+    return result;
 }
 
 /*
@@ -408,10 +399,8 @@ Cardinal MrmFetchIconLiteral(MrmHierarchy hierarchy_id,
   URMPointerListPtr	ctxlist = NULL;	/* save added contexts */
   Cardinal		ndx;		/* loop index */
   MrmType		type;
-  _MrmDisplayToAppContext(display);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Read the literal, and deal with errors
@@ -431,8 +420,7 @@ Cardinal MrmFetchIconLiteral(MrmHierarchy hierarchy_id,
 	  UrmPlistFree (ctxlist) ;
 	}
       UrmFreeResourceContext (context_id);
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
+      _XmProcessUnlock();
       return result;
     }
 
@@ -461,10 +449,8 @@ Cardinal MrmFetchIconLiteral(MrmHierarchy hierarchy_id,
       UrmPlistFree (ctxlist) ;
     }
   UrmFreeResourceContext (context_id);
-  _MrmAppUnlock(app);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
-
 }
 
 /*
@@ -507,10 +493,8 @@ Cardinal MrmFetchBitmapLiteral(MrmHierarchy hierarchy_id,
   Cardinal		ndx;		/* loop index */
   MrmType		type;
   RGMIconImagePtr	icon;
-  _MrmDisplayToAppContext(display);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Read the literal, and deal with errors
@@ -530,8 +514,7 @@ Cardinal MrmFetchBitmapLiteral(MrmHierarchy hierarchy_id,
 	  UrmPlistFree (ctxlist) ;
 	}
       UrmFreeResourceContext (context_id);
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
+      _XmProcessUnlock();
       return result;
     }
 
@@ -566,8 +549,7 @@ Cardinal MrmFetchBitmapLiteral(MrmHierarchy hierarchy_id,
       UrmPlistFree (ctxlist) ;
     }
   UrmFreeResourceContext (context_id);
-  _MrmAppUnlock(app);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 }
 
@@ -609,10 +591,8 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
   Cardinal		ndx;		/* loop index */
   RGMColorDescPtr	colorptr;
   char			err_msg[300] ;
-  _MrmDisplayToAppContext(display);
 
-  _MrmAppLock(app);
-  _MrmProcessLock();
+  _XmProcessLock();
 
   /*
    * Read the literal, and deal with errors.
@@ -632,8 +612,7 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
 	  UrmPlistFree (ctxlist) ;
 	}
       UrmFreeResourceContext (context_id);
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
+      _XmProcessUnlock();
       return result;
     }
 
@@ -658,8 +637,7 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
       strcpy(err_msg, _MrmMMsg_0040);
       result = Urm__UT_Error ("MrmFetchColorLiteral",
 			      err_msg, NULL, NULL, MrmFAILURE) ;
-      _MrmAppUnlock(app);
-      _MrmProcessUnlock();
+      _XmProcessUnlock();
       return result;
     };
   UrmFreeResourceContext (context_id);
@@ -667,8 +645,7 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
   /* partial success only returned when a color allocation fails, but
      we've tried to make a reasonable substitution */
   if (result == MrmPARTIAL_SUCCESS) result = MrmSUCCESS;
-  _MrmAppUnlock(app);
-  _MrmProcessUnlock();
+  _XmProcessUnlock();
   return result;
 }
 

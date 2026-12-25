@@ -1870,29 +1870,4 @@ extern Cardinal Urm__SwapRGMResourceDesc(RGMResourceDescPtr res_desc);
 extern Cardinal Urm__SwapRGMCallbackDesc(RGMCallbackDescPtr callb_desc, RGMWidgetRecordPtr widget_rec);
 extern Cardinal Urm__SwapRGMWidgetRecord(RGMWidgetRecordPtr widget_rec);
 
-/*
- * string copy macro
- */
-
-/* If the alignment characteristics of your machine are right, these may be
-   faster */
-
-/********    Conditionally defined macros for thread_safe DtTerm ******/
-#ifdef XTHREADS
-#define _MrmWidgetToAppContext(w) \
-        XtAppContext app = XtWidgetToApplicationContext(w)
-#define _MrmDisplayToAppContext(d) \
-        XtAppContext app = XtDisplayToApplicationContext(d)
-#define _MrmAppLock(app) XtAppLock(app)
-#define _MrmAppUnlock(app) XtAppUnlock(app)
-#define _MrmProcessLock() XtProcessLock()
-#define _MrmProcessUnlock() XtProcessUnlock()
-#else /* XTHREADS */
-#define _MrmWidgetToAppContext(w)
-#define _MrmDisplayToAppContext(d)
-#define _MrmAppLock(app)
-#define _MrmAppUnlock(app)
-#define _MrmProcessLock()
-#define _MrmProcessUnlock()
-#endif /* XTHREADS */
 #endif /* Mrm_H */
