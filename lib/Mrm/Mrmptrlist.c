@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,18 +19,17 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- */ 
+ */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: Mrmptrlist.c /main/12 1996/11/13 14:03:53 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -63,7 +62,7 @@ static char rcsid[] = "$XConsortium: Mrmptrlist.c /main/12 1996/11/13 14:03:53 d
  *
  */
 
-
+
 /*
  *++
  *
@@ -100,13 +99,11 @@ UrmPlistInit (int		size,
    */
   *list_id_return = (URMPointerListPtr) XtMalloc (sizeof(URMPointerList)) ;
   if ( *list_id_return == NULL )
-    return Urm__UT_Error ("UrmPlistInit", _MrmMMsg_0046,
-			  NULL, NULL, MrmFAILURE) ;
+    return Urm__UT_Error("UrmPlistInit", _MrmMMsg_0046, MrmFAILURE);
 
   (*list_id_return)->ptr_vec = (XtPointer *) XtMalloc (size*sizeof(XtPointer)) ;
   if ( (*list_id_return)->ptr_vec == NULL )
-    return Urm__UT_Error ("UrmPlistInit", _MrmMMsg_0047,
-			  NULL, NULL, MrmFAILURE) ;
+    return Urm__UT_Error("UrmPlistInit", _MrmMMsg_0047, MrmFAILURE);
 
   (*list_id_return)->num_slots = size ;
   (*list_id_return)->num_ptrs = 0 ;
@@ -115,7 +112,7 @@ UrmPlistInit (int		size,
 }
 
 
-
+
 /*
  *++
  *
@@ -144,7 +141,7 @@ UrmPlistInit (int		size,
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPlistResize (URMPointerListPtr	list_id,
 		int			size)
 {
@@ -155,8 +152,7 @@ UrmPlistResize (URMPointerListPtr	list_id,
   list_id->ptr_vec = (XtPointer *) XtRealloc ((char *)(list_id->ptr_vec),
 					      size*sizeof(XtPointer)) ;
   if ( list_id->ptr_vec == NULL )
-    return Urm__UT_Error ("UrmPlistResize", _MrmMMsg_0048,
-			  NULL, NULL, MrmFAILURE) ;
+    return Urm__UT_Error("UrmPlistResize", _MrmMMsg_0048, MrmFAILURE);
 
   list_id->num_slots = size ;
   return MrmSUCCESS ;
@@ -164,7 +160,7 @@ UrmPlistResize (URMPointerListPtr	list_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -199,7 +195,7 @@ Cardinal UrmPlistFree (URMPointerListPtr	list_id)
 }
 
 
-
+
 /*
  *++
  *
@@ -226,7 +222,7 @@ Cardinal UrmPlistFree (URMPointerListPtr	list_id)
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPlistFreeContents (URMPointerListPtr	list_id)
 {
 
@@ -243,7 +239,7 @@ UrmPlistFreeContents (URMPointerListPtr	list_id)
 }
 
 
-
+
 /*
  *++
  *
@@ -271,7 +267,7 @@ UrmPlistFreeContents (URMPointerListPtr	list_id)
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPlistAppendPointer (URMPointerListPtr	list_id ,
 		       XtPointer		ptr )
 {
@@ -294,7 +290,7 @@ UrmPlistAppendPointer (URMPointerListPtr	list_id ,
 }
 
 
-
+
 /*
  *++
  *
@@ -323,7 +319,7 @@ UrmPlistAppendPointer (URMPointerListPtr	list_id ,
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPlistAppendString (URMPointerListPtr		list_id ,
 		      String			stg )
 {
@@ -336,8 +332,7 @@ UrmPlistAppendString (URMPointerListPtr		list_id ,
 
   newstg = XtMalloc (strlen(stg)+1) ;
   if ( newstg == NULL )
-    return Urm__UT_Error ("UrmPlistAppendString", _MrmMMsg_0049,
-			  NULL, NULL, MrmFAILURE) ;
+    return Urm__UT_Error("UrmPlistAppendString", _MrmMMsg_0049, MrmFAILURE);
 
   strcpy (newstg, stg) ;
   result = UrmPlistAppendPointer (list_id, newstg) ;
@@ -346,7 +341,6 @@ UrmPlistAppendString (URMPointerListPtr		list_id ,
 }
 
 
-
 /*
  *++
  *
@@ -375,7 +369,7 @@ UrmPlistAppendString (URMPointerListPtr		list_id ,
  *--
  */
 
-MrmCount 
+MrmCount
 UrmPlistFindString (URMPointerListPtr		list_id ,
 		    String			stg )
 

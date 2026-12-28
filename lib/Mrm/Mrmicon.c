@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,10 +20,10 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
@@ -59,7 +59,7 @@ static char rcsid[] = "$XConsortium: Mrmicon.c /main/14 1996/11/13 14:01:43 drk 
 
 
 
-
+
 /*
  *++
  *
@@ -188,7 +188,7 @@ UrmCreatePixmap (RGMIconImagePtr	icon,
   return MrmNOT_VALID;
 }
 
-
+
 /*
  *++
  *
@@ -246,7 +246,7 @@ UrmCreateBitmap (RGMIconImagePtr	icon,
 
 }
 
-
+
 /*
  *++
  *
@@ -300,8 +300,7 @@ Urm__CW_ReadBitmapFile (String			filename,
     {
       pixmap = 0;
       sprintf (err_msg, _MrmMMsg_0033, filename);
-      return Urm__UT_Error ("UrmReadBitmapFile", err_msg,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("UrmReadBitmapFile", err_msg, MrmFAILURE);
     }
 
   return MrmSUCCESS;
@@ -309,7 +308,7 @@ Urm__CW_ReadBitmapFile (String			filename,
 
 
 
-
+
 /*
  *++
  *
@@ -473,8 +472,7 @@ Urm__MapIconBitmap(RGMIconImagePtr		icon,
 			dstlinebyt);
 
   if ( imagep == NULL )
-    return Urm__UT_Error ("Urm__MapIconBitmap", _MrmMMsg_0034,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconBitmap", _MrmMMsg_0034, MrmFAILURE);
 
   /*
    * Well, Uil creates a uid icon in its byteorder, on his side
@@ -502,8 +500,7 @@ Urm__MapIconBitmap(RGMIconImagePtr		icon,
   if ( *pixmap == (Pixmap)0)
     {
       XFree((char*)imagep);
-      return Urm__UT_Error ("Urm__MapIconBitmap", _MrmMMsg_0035,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconBitmap", _MrmMMsg_0035, MrmFAILURE);
     }
 
   /*
@@ -519,8 +516,7 @@ Urm__MapIconBitmap(RGMIconImagePtr		icon,
 		  GCForeground | GCBackground | GCFillStyle | GCTile,
 		  &gcValues);
   if ( gc == NULL )
-    return Urm__UT_Error ("Urm__MapIconBitmap", _MrmMMsg_0036,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconBitmap", _MrmMMsg_0036, MrmFAILURE);
 
   /*
    * Put bits into the pixmap
@@ -542,7 +538,7 @@ Urm__MapIconBitmap(RGMIconImagePtr		icon,
 
 }
 
-
+
 /*
  *++
  *
@@ -649,8 +645,7 @@ Urm__MapIconBitmapDepth1 (RGMIconImagePtr	icon,
 			dstlinebyt);
 
   if ( imagep == NULL )
-    return Urm__UT_Error ("Urm__MapIconBitmapDepth1", _MrmMMsg_0034,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconBitmapDepth1", _MrmMMsg_0034, MrmFAILURE);
 
   /* Well, Uil creates a uid icon in its byteorder, on his side
      XCreateImage creates an image in the byte_order of the server, so
@@ -676,8 +671,7 @@ Urm__MapIconBitmapDepth1 (RGMIconImagePtr	icon,
   if ( *pixmap == (Pixmap)0)
     {
       XFree((char*)imagep);
-      return Urm__UT_Error ("Urm__MapIconBitmapDepth1", _MrmMMsg_0035,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconBitmapDepth1", _MrmMMsg_0035, MrmFAILURE);
     }
 
 
@@ -695,8 +689,7 @@ Urm__MapIconBitmapDepth1 (RGMIconImagePtr	icon,
 		  &gcValues);
 
   if ( gc == NULL )
-    return Urm__UT_Error ("Urm__MapIconBitmapDepth1", _MrmMMsg_0036,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconBitmapDepth1", _MrmMMsg_0036, MrmFAILURE);
 
   /*
    * Put bits into the pixmap
@@ -718,7 +711,7 @@ Urm__MapIconBitmapDepth1 (RGMIconImagePtr	icon,
   return MrmSUCCESS;
 }
 
-
+
 /*
  *++
  *
@@ -810,8 +803,7 @@ Urm__MapIconReplace (RGMIconImagePtr		icon,
 			linebyt);
 
   if ( imagep == NULL )
-    return Urm__UT_Error ("Urm__MapIconReplace", _MrmMMsg_0034,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconReplace", _MrmMMsg_0034, MrmFAILURE);
 
   *pixmap = XCreatePixmap (display,
 			   RootWindowOfScreen(screen),
@@ -821,8 +813,7 @@ Urm__MapIconReplace (RGMIconImagePtr		icon,
   if ( *pixmap == (Pixmap)0)
     {
       XFree((char*)imagep);
-      return Urm__UT_Error ("Urm__MapIconReplace", _MrmMMsg_0035,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconReplace", _MrmMMsg_0035, MrmFAILURE);
     }
 
   /*
@@ -838,8 +829,7 @@ Urm__MapIconReplace (RGMIconImagePtr		icon,
 		  GCForeground | GCBackground | GCFillStyle | GCTile,
 		  &gcValues);
   if ( gc == NULL )
-    return Urm__UT_Error ("Urm__MapIconReplace", _MrmMMsg_0036,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconReplace", _MrmMMsg_0036, MrmFAILURE);
 
   /*
    * Put bits into the pixmap
@@ -862,7 +852,7 @@ Urm__MapIconReplace (RGMIconImagePtr		icon,
 }
 
 
-
+
 /*
  *++
  *
@@ -938,8 +928,8 @@ Urm__MapIconAllocate (RGMIconImagePtr		icon,
   dstbytsize = dstpix / 8;
   alloc_pixmap = (char *) XtMalloc (iconwid * iconhgt * dstbytsize);
   if (alloc_pixmap == NULL)
-    return Urm__UT_Error ("Urm__MapIconAllocate", _MrmMMsg_0037,
-			  NULL, NULL, MrmFAILURE);
+    return Urm__UT_Error("Urm__MapIconAllocate", _MrmMMsg_0037, MrmFAILURE);
+
   srclinebyt = (iconwid * srcpix + 7) / 8;
   srcbytptr = icon->pixel_data.pdptr;
 
@@ -959,8 +949,7 @@ Urm__MapIconAllocate (RGMIconImagePtr		icon,
   if ( imagep == NULL )
     {
       XtFree (alloc_pixmap);
-      return Urm__UT_Error ("Urm__MapIconAllocate", _MrmMMsg_0034,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconAllocate", _MrmMMsg_0034, MrmFAILURE);
     }
 
   if(icon->pixel_size == URMPixelSize1Bit)
@@ -996,8 +985,7 @@ Urm__MapIconAllocate (RGMIconImagePtr		icon,
     {
       XtFree (alloc_pixmap);
       XFree((char*)imagep);
-      return Urm__UT_Error ("Urm__MapIconAllocate", _MrmMMsg_0035,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconAllocate", _MrmMMsg_0035, MrmFAILURE);
     }
 
   /*
@@ -1015,8 +1003,7 @@ Urm__MapIconAllocate (RGMIconImagePtr		icon,
   if ( gc == NULL )
     {
       XtFree (alloc_pixmap);
-      return Urm__UT_Error ("Urm__MapIconAllocate", _MrmMMsg_0036,
-			    NULL, NULL, MrmFAILURE);
+      return Urm__UT_Error("Urm__MapIconAllocate", _MrmMMsg_0036, MrmFAILURE);
     }
 
   /*
@@ -1044,7 +1031,7 @@ Urm__MapIconAllocate (RGMIconImagePtr		icon,
 }
 
 
-
+
 /*
  *++
  *
@@ -1131,16 +1118,13 @@ Urm__RealizeColorTable (Screen			*screen,
 		     substituted the fallback color. We still
 		     want a warning, though */
 		  if (result == MrmPARTIAL_SUCCESS) {
-		    result = MrmSUCCESS;
 		    sprintf (err_msg, _MrmMMsg_0038,
 			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error ("Urm__RealizeColorTable",
-					  err_msg, NULL, NULL, result);
+		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
 		  } else {
 		    sprintf (err_msg, _MrmMMsg_0038,
 			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error ("Urm__RealizeColorTable",
-					  err_msg, NULL, NULL, result);
+		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
 		  }
 		}
 		break;
@@ -1154,25 +1138,21 @@ Urm__RealizeColorTable (Screen			*screen,
 		     substituted the fallback color. We still
 		     want a warning, though */
 		  if (result == MrmPARTIAL_SUCCESS) {
-		    result = MrmSUCCESS;
 		    sprintf (err_msg, _MrmMMsg_0038,
 			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error ("Urm__RealizeColorTable",
-					  err_msg, NULL, NULL, result);
+		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
 		  } else {
 		    sprintf (err_msg, _MrmMMsg_0039,
 			     citem->color_item.cptr->desc.rgb.red,
 			     citem->color_item.cptr->desc.rgb.green,
 			     citem->color_item.cptr->desc.rgb.blue) ;
-		    return Urm__UT_Error ("Urm__RealizeColorTable",
-					  err_msg, NULL, NULL, result);
+		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
 		  }
 		}
 		break;
 	      default:
 		strcpy(err_msg, _MrmMMsg_0040);
-		return Urm__UT_Error ("Urm__RelizeColorTable",
-				      err_msg, NULL, NULL, MrmFAILURE) ;
+		return Urm__UT_Error("Urm__RelizeColorTable", err_msg, MrmFAILURE);
 	      }
 	    break;
 	  case URMColorMonochromeForeground:
@@ -1186,8 +1166,7 @@ Urm__RealizeColorTable (Screen			*screen,
 	  default:
 	    sprintf (err_msg, _MrmMMsg_0041,
 		     citem->color_item.cptr->mono_state);
-	    return Urm__UT_Error ("Urm__RealizeColorTable",
-				  err_msg, NULL, NULL, result);
+	    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
 	  }
       else
         {
@@ -1206,16 +1185,13 @@ Urm__RealizeColorTable (Screen			*screen,
 		   substituted the fallback color. We still
 		   want a warning, though */
 		if (result == MrmPARTIAL_SUCCESS) {
-		  result = MrmSUCCESS;
 		  sprintf (err_msg, _MrmMMsg_0038,
 			   citem->color_item.cptr->desc.name);
-		  return Urm__UT_Error ("Urm__RealizeColorTable",
-					err_msg, NULL, NULL, result);
+		  return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
 		} else {
 		  sprintf (err_msg, _MrmMMsg_0038,
 			   citem->color_item.cptr->desc.name);
-		  Urm__UT_Error ("Urm__RealizeColorTable",
-				 err_msg, NULL, NULL, result);
+		  Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
 		}
 	      }
 	      break;
@@ -1229,26 +1205,22 @@ Urm__RealizeColorTable (Screen			*screen,
 		   substituted the fallback color. We still
 		   want a warning, though */
 		if (result == MrmPARTIAL_SUCCESS) {
-		  result = MrmSUCCESS;
 		  sprintf (err_msg, _MrmMMsg_0038,
 			   citem->color_item.cptr->desc.name);
-		  return Urm__UT_Error ("Urm__RealizeColorTable",
-					err_msg, NULL, NULL, result);
+		  return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
 		} else {
 		  sprintf (err_msg, _MrmMMsg_0039,
 			   citem->color_item.cptr->desc.rgb.red,
 			   citem->color_item.cptr->desc.rgb.green,
 			   citem->color_item.cptr->desc.rgb.blue) ;
-		  Urm__UT_Error ("Urm__RealizeColorTable",
-				 err_msg, NULL, NULL, result);
+		  Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
 		}
 	      }
 	      break;
 	    default:
 	      result = MrmFAILURE;
 	      strcpy(err_msg, _MrmMMsg_0040);
-	      Urm__UT_Error ("Urm__RelizeColorTable",
-			     err_msg, NULL, NULL, MrmFAILURE) ;
+	      Urm__UT_Error("Urm__RelizeColorTable", err_msg, MrmFAILURE);
 	    }
 	  if ( result != MrmSUCCESS )
             {
@@ -1271,7 +1243,7 @@ Urm__RealizeColorTable (Screen			*screen,
 
   return MrmSUCCESS;
 }
-
+
 /*
  *++
  *
@@ -1327,7 +1299,7 @@ UrmCopyAllocatedIconImage (RGMIconImagePtr	dst_icon,
 }
 
 
-
+
 /*
  *++
  *
@@ -1416,7 +1388,7 @@ Urm__UT_GetNamedColorPixel (Display		*display,
 }
 
 
-
+
 /*
  *++
  *
@@ -1487,7 +1459,7 @@ Urm__UT_GetColorPixel (Display			*display,
 }
 
 
-
+
 /*
  *++
  *
@@ -1531,7 +1503,7 @@ UrmIconImageSize (RGMIconImagePtr	icon)
 
 }
 
-
+
 /*
  *++
  *

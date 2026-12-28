@@ -164,8 +164,7 @@ Idb__BM_InitBufferVector (void)
   idb__buffer_pool_vec = (IDBRecordBufferPtr) XtMalloc
     (idb__buffer_pool_size*sizeof(IDBRecordBuffer)) ;
   if ( idb__buffer_pool_vec == NULL )
-    return Urm__UT_Error ("Idb__BM_InitBufferVector", _MrmMMsg_0000,
-			  NULL, NULL, MrmFAILURE) ;
+    return Urm__UT_Error("Idb__BM_InitBufferVector", _MrmMMsg_0000, MrmFAILURE);
 
   for ( ndx=0,bufptr=idb__buffer_pool_vec ;
         ndx<idb__buffer_pool_size ;
@@ -285,8 +284,8 @@ Idb__BM_GetBuffer (IDBFile			file_id,
       (*buffer_return)->IDB_record =
         (IDBDummyRecord *) XtMalloc(sizeof(IDBDummyRecord)) ;
       if ( (*buffer_return)->IDB_record == NULL )
-        return Urm__UT_Error ("Idb__BM_GetBuffer",
-			      _MrmMMsg_0001, NULL, NULL, MrmFAILURE) ;
+        return Urm__UT_Error("Idb__BM_GetBuffer", _MrmMMsg_0001, MrmFAILURE);
+
       _IDB_Getbuffer_return ();
     }
   if ( (*buffer_return)->activity == 0 ) _IDB_Getbuffer_return ();
@@ -342,14 +341,11 @@ Idb__BM_MarkActivity (IDBRecordBufferPtr	buffer)
 {
 
   if ( ! Idb__BM_Valid(buffer) )
-    return Urm__UT_Error ("Idb__BM_MarkActivity", _MrmMMsg_0002,
-			  NULL, NULL, MrmNOT_VALID) ;
+    return Urm__UT_Error("Idb__BM_MarkActivity", _MrmMMsg_0002, MrmNOT_VALID);
+
   buffer->activity = idb__buffer_activity_count++ ;
   return MrmSUCCESS ;
-
 }
-
-
 
 /*
  *++
@@ -381,14 +377,12 @@ Cardinal
 Idb__BM_MarkModified (IDBRecordBufferPtr	buffer)
 
 {
-
   if ( ! Idb__BM_Valid(buffer) )
-    return Urm__UT_Error ("Idb__BM_MarkModified", _MrmMMsg_0002,
-			  NULL, NULL, MrmNOT_VALID) ;
+    return Urm__UT_Error("Idb__BM_MarkModified", _MrmMMsg_0002, MrmNOT_VALID);
+
   buffer->activity = idb__buffer_activity_count++ ;
   buffer->modified = TRUE ;
   return MrmSUCCESS ;
-
 }
 
 
@@ -483,8 +477,7 @@ Idb__BM_GetRecord (IDBFile                     file_id,
 
 
   if ( result != MrmSUCCESS )
-    return Urm__UT_Error ("Idb__BM_GetRecord", _MrmMMsg_0003,
-			  file_id, NULL, result) ;
+    return Urm__UT_Error("Idb__BM_GetRecord", _MrmMMsg_0003, result);
   file_id->get_count++ ;
 
   /*
@@ -506,8 +499,7 @@ Idb__BM_GetRecord (IDBFile                     file_id,
 	return MrmSUCCESS ;
       }
     /* byte swapping has done no good, return error */
-    return Urm__UT_Error("Idb__BM_GetRecord", _MrmMMsg_0005,
-			 file_id, NULL, MrmNOT_VALID) ;
+    return Urm__UT_Error("Idb__BM_GetRecord", _MrmMMsg_0005, MrmNOT_VALID);
   }
 
   /*
@@ -718,8 +710,7 @@ Idb__BM_Decommit (IDBRecordBufferPtr		buffer)
 
 
   if ( ! Idb__BM_Valid(buffer) )
-    return Urm__UT_Error ("Idb__BM_Decommit", _MrmMMsg_0002,
-			  NULL, NULL, MrmNOT_VALID) ;
+    return Urm__UT_Error("Idb__BM_Decommit", _MrmMMsg_0002, MrmNOT_VALID);
 
   if ((buffer->access == URMWriteAccess) && (buffer->modified == TRUE))
     {
@@ -727,10 +718,9 @@ Idb__BM_Decommit (IDBRecordBufferPtr		buffer)
 				 buffer->IDB_record->header.record_num,
 				 (char*)buffer->IDB_record) ;
       if ( result != MrmSUCCESS )
-        return Urm__UT_Error ("Idb__BM_Decommit", _MrmMMsg_0004,
-			      NULL, NULL, MrmNOT_VALID) ;
-      buffer->cur_file->put_count++ ;
+        return Urm__UT_Error("Idb__BM_Decommit", _MrmMMsg_0004, MrmNOT_VALID);
 
+      buffer->cur_file->put_count++ ;
       buffer->activity = 0;
       buffer->modified = FALSE;
     }

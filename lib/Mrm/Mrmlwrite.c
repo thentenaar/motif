@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,11 +19,11 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- */ 
+ */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
@@ -68,7 +68,7 @@ static char rcsid[] = "$XConsortium: Mrmlwrite.c /main/11 1996/11/13 14:02:48 dr
  */
 
 
-
+
 /*
  *++
  *
@@ -99,7 +99,7 @@ static char rcsid[] = "$XConsortium: Mrmlwrite.c /main/11 1996/11/13 14:02:48 dr
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPutIndexedLiteral (IDBFile			file_id ,
 		      String			index ,
 		      URMResourceContextPtr	context_id )
@@ -115,8 +115,7 @@ UrmPutIndexedLiteral (IDBFile			file_id ,
    * IDB file.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmPutIndexedLiteral", _MrmMMsg_0043,
-			  file_id, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmPutIndexedLiteral", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   UrmRCSetGroup (context_id, URMgLiteral) ;
   /*
@@ -133,8 +132,6 @@ UrmPutIndexedLiteral (IDBFile			file_id ,
 
 }
 
-
-
 /*
  *++
  *
@@ -149,7 +146,7 @@ UrmPutIndexedLiteral (IDBFile			file_id ,
  *
  *	file_id		file into which to write record
  *	resource_id	resource id for the record
- *	context_id	resource context containing literal 
+ *	context_id	resource context containing literal
  *
  *  IMPLICIT INPUTS:
  *
@@ -166,7 +163,7 @@ UrmPutIndexedLiteral (IDBFile			file_id ,
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPutRIDLiteral (IDBFile		file_id ,
 		  MrmResource_id	resource_id ,
 		  URMResourceContextPtr	context_id )
@@ -183,8 +180,7 @@ UrmPutRIDLiteral (IDBFile		file_id ,
    * IDB file.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmPutRIDLiteral", _MrmMMsg_0043,
-			  file_id, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmPutRIDLiteral", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   UrmRCSetGroup (context_id, URMgLiteral) ;
   UrmRCSetAccess (context_id, URMaPrivate) ;

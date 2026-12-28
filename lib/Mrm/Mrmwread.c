@@ -129,8 +129,7 @@ Cardinal UrmHGetWidget(MrmHierarchy hierarchy_id,
 	}
     }
 
-  return Urm__UT_Error("UrmHGetIndexedWidget", _MrmMMsg_0026,
-		       NULL, context_id, MrmBAD_WIDGET_REC) ;
+  return Urm__UT_Error("UrmHGetIndexedWidget", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 }
 
 /*
@@ -172,8 +171,7 @@ Cardinal UrmGetIndexedWidget(IDBFile file_id, const char *index,
    * Validate context, then attempt the read.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmGetIndexedWidget", _MrmMMsg_0043,
-			  file_id, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmGetIndexedWidget", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   result =
     UrmIdbGetIndexedResource (file_id, index, URMgWidget, URMtNul, context_id) ;
@@ -195,8 +193,7 @@ Cardinal UrmGetIndexedWidget(IDBFile file_id, const char *index,
 	}
     }
 
-  return Urm__UT_Error("UrmGetIndexedWidget", _MrmMMsg_0026,
-		       NULL, context_id, MrmBAD_WIDGET_REC) ;
+  return Urm__UT_Error("UrmGetIndexedWidget", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 }
 
 /*
@@ -244,8 +241,7 @@ UrmGetRIDWidget (IDBFile		file_id,
    * Validate context, then attempt the read.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmGetRIDWidget", _MrmMMsg_0043,
-			  file_id, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmGetRIDWidget", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   result = UrmIdbGetRIDResource (file_id, resource_id,
 				 URMgWidget, URMgNul, context_id) ;
@@ -266,8 +262,6 @@ UrmGetRIDWidget (IDBFile		file_id,
 	  return MrmSUCCESS ;
 	}
     }
-  return Urm__UT_Error("UrmGetRIDWidget", _MrmMMsg_0026,
-		       NULL, context_id, MrmBAD_WIDGET_REC) ;
-
+  return Urm__UT_Error("UrmGetRIDWidget", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 }
 

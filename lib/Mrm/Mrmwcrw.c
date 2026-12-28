@@ -151,12 +151,11 @@ UrmCreateWidgetInstanceCleanup (URMResourceContextPtr	context_id,
    * Check the variety and call the appropriate set or create function.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0043,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error ("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   if (widgetrec->variety == UilMrmWidgetVariety)
     {
@@ -170,8 +169,7 @@ UrmCreateWidgetInstanceCleanup (URMResourceContextPtr	context_id,
       if (NULL != cldesc->cleanup) (*(cldesc->cleanup)) (child) ;
     }
   else if (widgetrec->variety != UilMrmAutoChildVariety)
-    return Urm__UT_Error("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0055,
-			 NULL, context_id, MrmBAD_WIDGET_REC);
+    return Urm__UT_Error("UrmCreateWidgetInstanceCleanup", _MrmMMsg_0055, MrmBAD_WIDGET_REC);
 
   return MrmSUCCESS;
 }
@@ -318,8 +316,7 @@ Cardinal UrmCreateWidgetTree(URMResourceContextPtr context_id,
 	    }
 	  if ( result != MrmSUCCESS )
 	    {
-	      Urm__UT_Error ("UrmCreateWidgetTree",
-			     err_msg, NULL, NULL, result) ;
+	      Urm__UT_Error("UrmCreateWidgetTree", err_msg, result);
 	      continue ;
 	    }
 
@@ -444,12 +441,11 @@ UrmCreateOrSetWidgetInstance (URMResourceContextPtr	context_id,
    * Check the variety and call the appropriate set or create function.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmCreateOrSetWidgetInstance", _MrmMMsg_0043,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmCreateOrSetWidgetInstance", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmCreateOrSetWidgetInstance", _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error ("UrmCreateOrSetWidgetInstance", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   if (widgetrec->variety == UilMrmWidgetVariety)
     {
@@ -466,8 +462,7 @@ UrmCreateOrSetWidgetInstance (URMResourceContextPtr	context_id,
 				  krid, manage, svlist, wref_id, w_return);
     }
   else
-    return Urm__UT_Error("UrmCreateOrSetWidgetInstance", _MrmMMsg_0055,
-			 NULL, context_id, MrmBAD_WIDGET_REC);
+    return Urm__UT_Error("UrmCreateOrSetWidgetInstance", _MrmMMsg_0055, MrmBAD_WIDGET_REC);
 }
 
 
@@ -580,12 +575,11 @@ UrmCreateWidgetInstance (URMResourceContextPtr	context_id,
    * Get the low-level creation routine pointer.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmCreateWidgetInstance", _MrmMMsg_0043,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmCreateWidgetInstance", _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error ("UrmCreateWidgetInstance", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   result = Urm__FindClassDescriptor (file_id,
 				     widgetrec->type,
@@ -682,11 +676,9 @@ UrmCreateWidgetInstance (URMResourceContextPtr	context_id,
 	      }
 	  }
       else if (result == MrmUNRESOLVED_REFS)
-	Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0056,
-		      NULL, NULL, MrmFAILURE) ;
+	Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0056, MrmFAILURE);
       else
-	return Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0057,
-			     NULL, NULL, MrmFAILURE);
+	return Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0057, MrmFAILURE);
 
       if (strcmp(file_id->db_version, URM1_1version) <= 0)
 	XtFree((char *)cbptr);
@@ -839,17 +831,15 @@ Cardinal UrmSetWidgetInstance(URMResourceContextPtr context_id,
    * Validate the context and the widget record in the context.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmSetWidgetInstance", _MrmMMsg_0043,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmSetWidgetInstance", _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   result = Urm__UncompressCode (file_id, widgetrec->type, &c_name) ;
   if ( result != MrmSUCCESS )
-    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0058,
-			 NULL, context_id, result) ;
+    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0058, result);
 
   /* Find the widget */
   if (strcmp(c_name, "TearOffControl") == 0) /* Special case */
@@ -873,8 +863,7 @@ Cardinal UrmSetWidgetInstance(URMResourceContextPtr context_id,
     }
 
   if (*w_return == NULL)
-    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0059,
-			 NULL, context_id, MrmFAILURE) ;
+    return Urm__UT_Error("UrmSetWidgetInstance", _MrmMMsg_0059, MrmFAILURE);
 
   /*
    * Allocate the args list, big enough for all the arguments in the widget
@@ -960,11 +949,9 @@ Cardinal UrmSetWidgetInstance(URMResourceContextPtr context_id,
 	      }
 	  }
       else if (result == MrmUNRESOLVED_REFS)
-	Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0056,
-		      NULL, NULL, MrmFAILURE) ;
+	Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0056, MrmFAILURE);
       else
-	return Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0057,
-			     NULL, NULL, MrmFAILURE);
+	return Urm__UT_Error("UrmCreateWidgetInstance", _MrmMMsg_0057, MrmFAILURE);
 
       if (strcmp(file_id->db_version, URM1_1version) <= 0)
 	XtFree((char *)cbptr);
@@ -1219,8 +1206,7 @@ Urm__CW_CreateArglist (Widget			parent,
 		{
 		  if ( resptr->type != URMrIndex )
 		    {
-		      Urm__UT_Error ("Urm__CW_CreateArglist", _MrmMMsg_0060,
-				     NULL, NULL, MrmFAILURE) ;
+		      Urm__UT_Error("Urm__CW_CreateArglist", _MrmMMsg_0060, MrmFAILURE);
 		      continue;
 		    }
 		  ref_name = (String) resptr->key.index;
@@ -1343,8 +1329,7 @@ Urm__CW_CreateArglist (Widget			parent,
 			{
 			  sprintf (err_msg, _MrmMMsg_0061,
 				   (String)(colorptr->desc.name)) ;
-			  result = Urm__UT_Error("Urm__CW_ConvertValue",err_msg,
-						 NULL, NULL, MrmNOT_FOUND) ;
+			  result = Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 			}
 		      break;
 		    case URMColorDescTypeRGB:
@@ -1357,14 +1342,12 @@ Urm__CW_CreateArglist (Widget			parent,
 				   colorptr->desc.rgb.red,
 				   colorptr->desc.rgb.green,
 				   colorptr->desc.rgb.blue) ;
-			  result = Urm__UT_Error("Urm__CW_ConvertValue",err_msg,
-						 NULL, NULL, MrmNOT_FOUND) ;
+			  result = Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 			}
 		      break;
 		    default:
 		      strcpy(err_msg, _MrmMMsg_0040);
-		      result = Urm__UT_Error ("Urm__CW_ConvertValue",
-					      err_msg, NULL, NULL, MrmFAILURE) ;
+		      result = Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 		    };
 		  val = (long) pix ;
 		}
@@ -1402,8 +1385,7 @@ Urm__CW_CreateArglist (Widget			parent,
 		    {
 		      sprintf (err_msg, _MrmMMsg_0062,
 			       argptr->tag_code) ;
-		      Urm__UT_Error ("Urm__CW_CreateArglist",
-				     err_msg, NULL, NULL, uncmp_res) ;
+		      Urm__UT_Error("Urm__CW_CreateArglist", err_msg, uncmp_res);
 		    }
 		}
 
@@ -1438,8 +1420,7 @@ Urm__CW_CreateArglist (Widget			parent,
 	      break ;
 
 	    default:
-	      Urm__UT_Error ("Urm__CW_CreateArglist", _MrmMMsg_0063,
-			     NULL, NULL, MrmFAILURE) ;
+	      Urm__UT_Error("Urm__CW_CreateArglist", _MrmMMsg_0063, MrmFAILURE);
 	      continue ;
 	    }
 	  break ;
@@ -1511,8 +1492,7 @@ Urm__CW_CreateArglist (Widget			parent,
 	  else
 	    {
 	      sprintf (err_msg, _MrmMMsg_0062, argptr->tag_code) ;
-	      Urm__UT_Error ("Urm__CW_CreateArglist", err_msg,
-			     NULL, NULL, uncmp_res) ;
+	      Urm__UT_Error("Urm__CW_CreateArglist", err_msg, uncmp_res);
 	    }
 	}
 
@@ -1560,8 +1540,7 @@ Urm__CW_CreateArglist (Widget			parent,
 	    else
 	      {
 		sprintf (err_msg, _MrmMMsg_0062, argptr->tag_code) ;
-		Urm__UT_Error ("Urm__CW_CreateArglist", err_msg,
-			       NULL, NULL, uncmp_res) ;
+		Urm__UT_Error("Urm__CW_CreateArglist", err_msg, uncmp_res);
 	      }
 	  }
 
@@ -1760,8 +1739,8 @@ Urm__CW_FixupValue (long			val,
       /* Convert, realloc, store */
       str_size = mbstowcs(wcstr_r, wcharentry->wchar_item.bytes, max_size);
       if (str_size == -1)
-	return(Urm__UT_Error("Urm__CW_FixupValue", _MrmMMsg_0110,
-			     NULL, NULL, MrmFAILURE));
+	return Urm__UT_Error("Urm__CW_FixupValue", _MrmMMsg_0110, MrmFAILURE);
+
       if (str_size != max_size)
 	wcstr_r = (wchar_t *)XtRealloc((char *)wcstr_r,
 				       sizeof(wchar_t) * (str_size + 1));
@@ -2047,8 +2026,7 @@ Urm__CW_ConvertValue (Widget			parent,
       if(reptype == MrmRtypeInteger)
 	{
 	  sprintf(err_msg, _MrmMMsg_0111, (*val)) ;
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, MrmFAILURE);
+	  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 	}
       break;
 
@@ -2069,8 +2047,7 @@ Urm__CW_ConvertValue (Widget			parent,
 	    if ( cstg == NULL )
 	      {
 		sprintf (err_msg, _MrmMMsg_0064, (String)(*val)) ;
-		return Urm__UT_Error ("Urm__CW_ConvertValue",
-				      err_msg, NULL, NULL, MrmFAILURE) ;
+		return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 	      }
 	    *val = (long) cstg;
 	    /* BEGIN OSF Fix CR 6189 */
@@ -2090,8 +2067,7 @@ Urm__CW_ConvertValue (Widget			parent,
 	    if ( trans == NULL )
 	      {
 		sprintf (err_msg, _MrmMMsg_0065, (String)(*val)) ;
-		return Urm__UT_Error ("Urm__CW_ConvertValue",
-				      err_msg, NULL, NULL, MrmFAILURE) ;
+		return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 	      }
 	    *val = (long) trans ;
 	    break ;
@@ -2102,7 +2078,7 @@ Urm__CW_ConvertValue (Widget			parent,
 		if (!cursor_str) {
 			return Urm__UT_Error("URM__CW_ConvertValue",
 			                     "Failed to create cursor lookup string",
-			                     NULL, NULL, MrmFAILURE);
+			                     MrmFAILURE);
 		}
 
 		result = Urm__WCI_LookupRegisteredName(cursor_str, (XtPointer *)&c);
@@ -2175,8 +2151,7 @@ Urm__CW_ConvertValue (Widget			parent,
       if ( result != MrmSUCCESS )
 	{
 	  sprintf (err_msg, _MrmMMsg_0066, (String)(*val)) ;
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, result) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, result);
 	}
       *val = (long) addr ;
       break ;
@@ -2185,8 +2160,7 @@ Urm__CW_ConvertValue (Widget			parent,
       result = UrmCreatePixmap((RGMIconImagePtr)(*val), screen, display,
 			       fgint, bgint, &pixmap, parent);
       if (result != MrmSUCCESS)
-	return (Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0112,
-			      NULL, NULL, MrmFAILURE));
+	return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0112, MrmFAILURE);
       *val = (long)pixmap;
       break;
 
@@ -2195,8 +2169,7 @@ Urm__CW_ConvertValue (Widget			parent,
       result = Urm__CW_ReadBitmapFile((char *)(*val), screen,
 				      fgint, bgint, &pixmap, parent);
       if (result != MrmSUCCESS)
-	return (Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0112,
-			      NULL, NULL, MrmFAILURE));
+	return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0112, MrmFAILURE);
       *val = (long)pixmap;
       break;
 
@@ -2208,8 +2181,7 @@ Urm__CW_ConvertValue (Widget			parent,
 					       fontstg, strlen(fontstg) + 1);
       if ( dpyandfontstr == NULL)
 	{
-	  return Urm__UT_Error ("Urm__CW_ConvertValue", _MrmMMsg_0069,
-				NULL, NULL, MrmFAILURE) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0069, MrmFAILURE);
 	}
       switch (reptype)
 	{
@@ -2223,8 +2195,7 @@ Urm__CW_ConvertValue (Widget			parent,
 	      if ( font == NULL )
 		{
 		  sprintf (err_msg, _MrmMMsg_0070, fontstg);
-		  return Urm__UT_Error ("Urm__CW_ConvertValue",
-					err_msg, NULL, NULL, MrmNOT_FOUND) ;
+		  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 		}
 	      Urm__WCI_RegisterNames (&dpyandfontstr, (XtPointer *)&font, 1);
 	      {
@@ -2247,8 +2218,7 @@ Urm__CW_ConvertValue (Widget			parent,
 	      if (fontset == NULL)
 		{
 		  sprintf(err_msg, _MrmMMsg_0071, fontstg);
-		  return Urm__UT_Error ("Urm__CW_ConvertValue",
-					err_msg, NULL, NULL, MrmNOT_FOUND) ;
+		  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 		}
 	      Urm__WCI_RegisterNames(&dpyandfontstr,
 				     (XtPointer *)&fontset, 1);
@@ -2303,8 +2273,7 @@ Urm__CW_ConvertValue (Widget			parent,
 						  strlen(fontstg) + 1);
 	  if ( dpyandfontstr == NULL)
 	    {
-	      return Urm__UT_Error ("Urm__CW_ConvertValue", _MrmMMsg_0069,
-				    NULL, NULL, MrmFAILURE) ;
+	      return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0069, MrmFAILURE);
 	    }
 
 	  switch (fontlist->item[ndx].type)
@@ -2318,8 +2287,7 @@ Urm__CW_ConvertValue (Widget			parent,
 		  if ( font == NULL )
 		    {
 		      sprintf (err_msg, _MrmMMsg_0070, fontstg);
-		      return Urm__UT_Error ("Urm__CW_ConvertValue",
-					    err_msg, NULL, NULL, MrmNOT_FOUND) ;
+		      return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 		    }
 		  Urm__WCI_RegisterNames(&dpyandfontstr, (XtPointer *)&font, 1);
 		  {
@@ -2341,8 +2309,7 @@ Urm__CW_ConvertValue (Widget			parent,
 		  if (fontset == NULL)
 		    {
 		      sprintf(err_msg, _MrmMMsg_0071, fontstg);
-		      return Urm__UT_Error ("Urm__CW_ConvertValue",
-					    err_msg, NULL, NULL, MrmNOT_FOUND) ;
+		      return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 		    }
 
 		  if (missing_csets != NULL)
@@ -2373,8 +2340,7 @@ Urm__CW_ConvertValue (Widget			parent,
 		{
 		  sprintf (err_msg, _MrmMMsg_0073,
 			   fontlist->item[ndx].font.font) ;
-		  return Urm__UT_Error ("Urm__CW_ConvertValue",
-					err_msg, NULL, NULL, MrmFAILURE) ;
+		  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 		}
 	      break;
 	    case MrmRtypeFontSet:
@@ -2391,8 +2357,7 @@ Urm__CW_ConvertValue (Widget			parent,
 		{
 		  sprintf (err_msg, _MrmMMsg_0074,
 			   fontlist->item[ndx].font.font) ;
-		  return Urm__UT_Error ("Urm__CW_ConvertValue",
-					err_msg, NULL, NULL, MrmFAILURE) ;
+		  return Urm__UT_Error ("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 		}
 	      break;
 	    }
@@ -2421,8 +2386,7 @@ Urm__CW_ConvertValue (Widget			parent,
 	    {
 	      if (result == MrmPARTIAL_SUCCESS) result = MrmSUCCESS;
 	      sprintf (err_msg, _MrmMMsg_0061, (String)(colorptr->desc.name)) ;
-	      return Urm__UT_Error ("Urm__CW_ConvertValue",
-				    err_msg, NULL, NULL, MrmNOT_FOUND) ;
+	      return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 	    }
 	  break;
 	case URMColorDescTypeRGB:
@@ -2436,14 +2400,11 @@ Urm__CW_ConvertValue (Widget			parent,
 		       colorptr->desc.rgb.red,
 		       colorptr->desc.rgb.green,
 		       colorptr->desc.rgb.blue) ;
-	      return Urm__UT_Error ("Urm__CW_ConvertValue",
-				    err_msg, NULL, NULL, MrmNOT_FOUND) ;
+	      return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 	    }
 	  break;
 	default:
-	  strcpy(err_msg, _MrmMMsg_0040);
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, MrmFAILURE) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0040, MrmFAILURE);
 	};
       *val = (long) pix ;
       break ;
@@ -2465,8 +2426,7 @@ Urm__CW_ConvertValue (Widget			parent,
       if ( trans == NULL )
 	{
 	  sprintf (err_msg, _MrmMMsg_0065, (String)(*val)) ;
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, MrmFAILURE) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmFAILURE);
 	}
       *val = (long) trans ;
       break ;
@@ -2475,8 +2435,7 @@ Urm__CW_ConvertValue (Widget			parent,
       if ( clrec == NULL )
 	{
 	  sprintf (err_msg, _MrmMMsg_0075, (String)(*val)) ;
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, MrmNOT_FOUND) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 	}
       *val = (long) clrec ;
       break ;
@@ -2485,8 +2444,7 @@ Urm__CW_ConvertValue (Widget			parent,
       if ( xkey == NoSymbol )
 	{
 	  sprintf (err_msg, _MrmMMsg_0076, (String)(*val)) ;
-	  return Urm__UT_Error ("Urm__CW_ConvertValue",
-				err_msg, NULL, NULL, MrmNOT_FOUND) ;
+	  return Urm__UT_Error("Urm__CW_ConvertValue", err_msg, MrmNOT_FOUND);
 	}
       *val = (long) xkey;
       break;
@@ -2507,8 +2465,7 @@ Urm__CW_ConvertValue (Widget			parent,
 				 unitsintvalue->value, XmPIXELS);
 	  if (*val == 0)
 	    {
-	      return Urm__UT_Error ("Urm__CW_ConvertValue",
-				    _MrmMMsg_0115, NULL, NULL, MrmNOT_FOUND) ;
+	      return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0115, MrmNOT_FOUND);
 	    }
 	}
       else *val = 0;
@@ -2536,15 +2493,13 @@ Urm__CW_ConvertValue (Widget			parent,
 					       &int_units, &int_value,
 					       XmPIXELS) == False)
 	      {
-		return Urm__UT_Error ("Urm__CW_ConvertValue", _MrmMMsg_0116,
-				      NULL, NULL, MrmFAILURE);
+		return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0116, MrmFAILURE);
 	      }
 	    *val = _XmConvertUnits(screen, orientation, int_units,
 				   MAKEINT(int_value), XmPIXELS);
 	    if (*val == 0)
 	      {
-		return Urm__UT_Error ("Urm__CW_ConvertValue", _MrmMMsg_0115,
-				      NULL, NULL, MrmFAILURE);
+		return Urm__UT_Error("Urm__CW_ConvertValue", _MrmMMsg_0115, MrmFAILURE);
 	      }
 	  }
 	else *val = 0;
@@ -2949,8 +2904,7 @@ Urm__CW_ReadLiteral (RGMResourceDescPtr		resptr ,
 	{
 	  UrmFreeResourceContext (context_id) ;
 	  sprintf (err_msg, _MrmMMsg_0077, resptr->key.index) ;
-	  return Urm__UT_Error ("Urm__CW_ReadLiteral", err_msg,
-				NULL, NULL, result) ;
+	  return Urm__UT_Error("Urm__CW_ReadLiteral", err_msg, result);
 	}
       break ;
     case URMrRID:
@@ -2960,16 +2914,14 @@ Urm__CW_ReadLiteral (RGMResourceDescPtr		resptr ,
 	{
 	  UrmFreeResourceContext (context_id) ;
 	  sprintf (err_msg, _MrmMMsg_0078, resptr->key.id) ;
-	  return Urm__UT_Error ("Urm__CW_ReadLiteral", err_msg,
-				NULL, NULL, result) ;
+	  return Urm__UT_Error("Urm__CW_ReadLiteral", err_msg, result);
 	}
       break ;
     default:
       result = MrmFAILURE ;
       UrmFreeResourceContext (context_id) ;
       sprintf ( err_msg, _MrmMMsg_0079, resptr->type) ;
-      return Urm__UT_Error ("Urm__CW_ReadLiteral", err_msg,
-			    NULL, NULL, result) ;
+      return Urm__UT_Error ("Urm__CW_ReadLiteral", err_msg, result);
     }
 
   /*
@@ -3085,8 +3037,7 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
         }
       else
         { /* CR9259 */
-          return Urm__UT_Error ("Urm__CW_LoadIconImage",
-			    _MrmMMsg_0028, NULL, NULL, MrmNOT_VALID) ;
+          return Urm__UT_Error("Urm__CW_LoadIconImage", _MrmMMsg_0028, MrmNOT_VALID);
         }
     }
   iconptr->pixel_data.pdptr = (char *) bufptr+iconptr->pixel_data.pdoff ;
@@ -3110,16 +3061,14 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
       if ( cttype != MrmRtypeColorTable )
 	{
 	  sprintf (err_msg, _MrmMMsg_0080, cttype) ;
-	  return Urm__UT_Error ("Urm__CW_LoadIconImage",
-				err_msg, NULL, NULL, MrmNOT_VALID) ;
+	  return Urm__UT_Error("Urm__CW_LoadIconImage", err_msg, MrmNOT_VALID);
 	}
       ctbufptr = (XtPointer) iconptr->color_table.ctptr ;
       break ;
     }
     default:
       sprintf (err_msg, _MrmMMsg_0081, iconptr->ct_type) ;
-      return Urm__UT_Error ("Urm__CW_LoadIconImage",
-			    err_msg, NULL, NULL, MrmNOT_VALID) ;
+      return Urm__UT_Error("Urm__CW_LoadIconImage", err_msg, MrmNOT_VALID);
     }
 
   /*
@@ -3135,8 +3084,7 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
       else
         {
             /* CR9259 */
-            return Urm__UT_Error ("Urm__CW_LoadIconImage",
-			    _MrmMMsg_0028, NULL, NULL, MrmNOT_VALID) ;
+            return Urm__UT_Error("Urm__CW_LoadIconImage", _MrmMMsg_0028, MrmNOT_VALID);
         }
     }
 
@@ -3169,19 +3117,16 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
 	  if ( ctype != MrmRtypeColor )
 	    {
 	      sprintf (err_msg, _MrmMMsg_0082, ctype) ;
-	      return Urm__UT_Error ("Urm__CW_LoadIconImage",
-				    err_msg, NULL, NULL, MrmNOT_VALID) ;
+	      return Urm__UT_Error("Urm__CW_LoadIconImage", err_msg, MrmNOT_VALID);
 	    }
 	  break ;
 	}
         default:
 	  sprintf ( err_msg, _MrmMMsg_0083, citem->type) ;
-	  return Urm__UT_Error ("Urm__CW_LoadIconImage",
-				err_msg, NULL, NULL, MrmNOT_VALID) ;
+	  return Urm__UT_Error("Urm__CW_LoadIconImage", err_msg, MrmNOT_VALID);
         }
     }
   return MrmSUCCESS ;
-
 }
 
 
@@ -3271,8 +3216,7 @@ Urm__CW_FixupCallback (Widget			parent ,
       if ( result != MrmSUCCESS )
         {
 	  sprintf (err_msg, _MrmMMsg_0084, rtn_name) ;
-	  return Urm__UT_Error ("Urm__CW_FixupCallback",
-				err_msg, NULL, NULL, result) ;
+	  return Urm__UT_Error("Urm__CW_FixupCallback", err_msg, result);
         }
 
       /*
@@ -3292,8 +3236,7 @@ Urm__CW_FixupCallback (Widget			parent ,
 	      /* Do we need to worry about subtree resources here? */
 	      if (resptr->type != URMrIndex)
 		{
-		  Urm__UT_Error("Urm__CW_FixupCallback", _MrmMMsg_0085,
-				NULL, NULL, MrmNOT_VALID);
+		  Urm__UT_Error("Urm__CW_FixupCallback", _MrmMMsg_0085, MrmNOT_VALID);
 		  continue;
 		}
 	      ref_name = (String) resptr->key.index;
@@ -3355,8 +3298,7 @@ Urm__CW_FixupCallback (Widget			parent ,
 	      itmptr->runtime.resolved = TRUE;
 	      break ;
 	    default:
-	      return Urm__UT_Error ("Urm__CW_FixupCallback", _MrmMMsg_0063,
-				    NULL, NULL, MrmFAILURE) ;
+	      return Urm__UT_Error("Urm__CW_FixupCallback", _MrmMMsg_0063, MrmFAILURE);
 	    }
 	  break ;
         default:
@@ -3477,8 +3419,7 @@ Urm__CW_LoadWidgetResource (Widget			parent ,
   if ( result != MrmSUCCESS )
     {
       UrmFreeResourceContext (context_id) ;
-      return Urm__UT_Error ("Urm__CW_LoadWidgetResource",
-			    err_msg, NULL, NULL, result) ;
+      return Urm__UT_Error("Urm__CW_LoadWidgetResource", err_msg, result);
     }
 
   /*
@@ -3490,14 +3431,10 @@ Urm__CW_LoadWidgetResource (Widget			parent ,
      resptr->type, resptr->key.index, resptr->key.id, MrmManageDefault,
      (URMPointerListPtr *)svlist, wref_id, (Widget *)val) ;
   if ( result != MrmSUCCESS )
-    Urm__UT_Error ("Urm__CW_LoadWidgetResource", _MrmMMsg_0089,
-		   NULL, NULL, result) ;
+    Urm__UT_Error("Urm__CW_LoadWidgetResource", _MrmMMsg_0089, result);
   UrmFreeResourceContext (context_id) ;
   return result ;
-
 }
-
-
 
 /*
  *++

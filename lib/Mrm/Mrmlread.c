@@ -122,7 +122,7 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
   if ( result != MrmSUCCESS )
     {
       sprintf (err_msg, _MrmMMsg_0042, index);
-      return Urm__UT_Error ("Urm__FetchLiteral", err_msg, NULL, NULL, result);
+      return Urm__UT_Error("Urm__FetchLiteral", err_msg, result);
     }
 
   swap_needed = UrmRCByteSwap(context_id) ;
@@ -635,8 +635,7 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
       break;
     default:
       strcpy(err_msg, _MrmMMsg_0040);
-      result = Urm__UT_Error ("MrmFetchColorLiteral",
-			      err_msg, NULL, NULL, MrmFAILURE) ;
+      result = Urm__UT_Error("MrmFetchColorLiteral", err_msg, MrmFAILURE);
       _XmProcessUnlock();
       return result;
     };
@@ -714,8 +713,7 @@ Cardinal UrmGetIndexedLiteral(IDBFile file_id,
    * Validate context, then attempt the read.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmGetIndexedLiteral", _MrmMMsg_0043,
-			  file_id, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmGetIndexedLiteral", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   lit_type = UrmRCType (context_id) ;
   return UrmIdbGetIndexedResource
@@ -767,8 +765,7 @@ UrmGetRIDLiteral (IDBFile			file_id ,
    * Validate context, then attempt the read.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmGetRIDLiteral", _MrmMMsg_0043,
-			  file_id, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmGetRIDLiteral", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   lit_type = UrmRCType (context_id) ;
   return UrmIdbGetRIDResource
@@ -817,14 +814,13 @@ Cardinal Urm__HGetIndexedLiteral(MrmHierarchy hierarchy_id,
    * Validate hierarchy and context, then attempt the read.
    */
   if ( hierarchy_id == NULL )
-    return Urm__UT_Error ("Urm__HGetIndexedLiteral", _MrmMMsg_0023,
-			  NULL, NULL, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error("Urm__HGetIndexedLiteral", _MrmMMsg_0023, MrmBAD_HIERARCHY);
+
   if ( ! MrmHierarchyValid(hierarchy_id) )
-    return Urm__UT_Error ("Urm__HGetIndexedLiteral", _MrmMMsg_0024,
-			  NULL, NULL, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error ("Urm__HGetIndexedLiteral", _MrmMMsg_0024, MrmBAD_HIERARCHY);
+
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("Urm__HGetIndexedLiteral", _MrmMMsg_0043,
-			  NULL, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error ("Urm__HGetIndexedLiteral", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   lit_type = UrmRCType (context_id) ;
   return UrmHGetIndexedResource

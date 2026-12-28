@@ -203,8 +203,7 @@ Urm__OpenHierarchy (MrmCount			num_files,
 
   if (display == NULL)
     {
-      return Urm__UT_Error ("Urm__OpenHierarchy", _MrmMMsg_0030,
-			    NULL, NULL, MrmDISPLAY_NOT_OPENED);
+      return Urm__UT_Error("Urm__OpenHierarchy", _MrmMMsg_0030, MrmDISPLAY_NOT_OPENED);
     };
 
   /*
@@ -364,11 +363,9 @@ Cardinal Urm__CloseHierarchy(MrmHierarchy hierarchy_id)
    * lists, and deallocate the descriptor
    */
   if ( hierarchy_id == NULL )
-    return Urm__UT_Error ("Urm__CloseHierarchy", _MrmMMsg_0023,
-			  NULL, NULL, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error("Urm__CloseHierarchy", _MrmMMsg_0023, MrmBAD_HIERARCHY);
   if ( ! MrmHierarchyValid(hierarchy_id) )
-    return Urm__UT_Error ("Urm__CloseHierarchy", _MrmMMsg_0024,
-			  NULL, NULL, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error("Urm__CloseHierarchy", _MrmMMsg_0024, MrmBAD_HIERARCHY);
 
   for ( ndx=0 ; ndx<hierarchy_id->num_file ; ndx++ )
     if (hierarchy_id->file_list[ndx]->in_memory == FALSE )
@@ -440,11 +437,9 @@ Cardinal UrmHGetIndexedResource(MrmHierarchy hierarchy_id,
    * searching for the desired resource.
    */
   if ( hierarchy_id == NULL )
-    return Urm__UT_Error ("UrmHGetIndexedResource", _MrmMMsg_0023,
-			  NULL, NULL, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error("UrmHGetIndexedResource", _MrmMMsg_0023, MrmBAD_HIERARCHY);
   if ( ! MrmHierarchyValid(hierarchy_id) )
-    return Urm__UT_Error ("UrmHGetIndexedResource", _MrmMMsg_0024,
-			  NULL, context_id, MrmBAD_HIERARCHY) ;
+    return Urm__UT_Error("UrmHGetIndexedResource", _MrmMMsg_0024, MrmBAD_HIERARCHY);
 
   if ( group_filter>=URMgMin && group_filter<=URMgMax)
     {
@@ -653,7 +648,7 @@ I18NOpenFile (Display			*display,
   if (resolvedname == 0)
     {
       sprintf (err_stg, _MrmMMsg_0031, name) ;
-      return Urm__UT_Error ("I18NOpenFile", err_stg, NULL, NULL, MrmNOT_FOUND);
+      return Urm__UT_Error("I18NOpenFile", err_stg, MrmNOT_FOUND);
     }
 
   result = UrmIdbOpenFileRead (resolvedname, os_ext, file_id_return, dummy) ;
@@ -675,6 +670,6 @@ I18NOpenFile (Display			*display,
   if (result == MrmSUCCESS)
     return result;
   else
-    return Urm__UT_Error ("I18NOpenFile", err_stg, NULL, NULL, result);
+    return Urm__UT_Error("I18NOpenFile", err_stg, result);
 }
 

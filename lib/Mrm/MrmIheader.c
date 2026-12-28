@@ -164,8 +164,7 @@ Idb__HDR_GetHeader (IDBFile		file_id)
   result = Idb__BM_GetRecord (file_id, IDBHeaderRecordNumber, &hdrbuf);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__HDR_ValidRecord(hdrbuf) )
-    return Urm__UT_Error ("Idb__HDR_GetHeader", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_GetHeader", _MrmMMsg_0010, MrmBAD_RECORD);
 
   /*
    * Read the header contents into memory, acquiring buffers as necessary
@@ -202,8 +201,7 @@ Idb__HDR_GetHeader (IDBFile		file_id)
   if (sscanf(hdrptr->db_version, "URM %d.%d", &file_major, &file_minor) != 2)
     {
       sprintf(errmsg, _MrmMMsg_0117, hdrptr->db_version);
-      return Urm__UT_Error ("Idb__HDR_GetHeader", errmsg,
-			    file_id, NULL, MrmNOT_VALID);
+      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
     }
 
   {
@@ -218,14 +216,12 @@ Idb__HDR_GetHeader (IDBFile		file_id)
       ((file_major == db_major) && (file_minor > db_minor)))
     {
       sprintf (errmsg, _MrmMMsg_0011, hdrptr->db_version, idb__database_version);
-      return Urm__UT_Error ("Idb__HDR_GetHeader", errmsg,
-			    file_id, NULL, MrmNOT_VALID);
+      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
     }
   else if (db_major > file_major)
     {
       sprintf(errmsg, _MrmMMsg_0118, idb__database_version, hdrptr->db_version);
-      return Urm__UT_Error ("Idb__HDR_GetHeader", errmsg,
-			    file_id, NULL, MrmNOT_VALID);
+      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
     }
   return MrmSUCCESS;
 }
@@ -454,8 +450,7 @@ Idb__HDR_UpdateHeader (IDBFile			file_id,
   result = Idb__BM_GetRecord (file_id, IDBHeaderRecordNumber, buffer);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__HDR_ValidRecord(*buffer) )
-    return Urm__UT_Error("Idb__HDR_PutHeader", _MrmMMsg_0010,
-			 file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_PutHeader", _MrmMMsg_0010, MrmBAD_RECORD);
 
   /*
    * Set up pointers into the record, then copy from the memory structure
@@ -540,14 +535,12 @@ Idb__HDR_EnterItem (IDBFile		file_id,
   recno = resid.internal_id.map_rec;
   resndx = resid.internal_id.res_index;
   if ( recno != IDBHeaderRecordNumber )
-    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0012,
-			 file_id, NULL, MrmOUT_OF_RANGE);
+    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0012, MrmOUT_OF_RANGE);
 
   result = Idb__BM_GetRecord (file_id, recno, &bufptr);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__HDR_ValidRecord(bufptr) )
-    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0010,
-			 file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0010, MrmBAD_RECORD);
 
   recptr = (IDBHeaderRecordPtr) bufptr->IDB_record;
 
@@ -555,8 +548,8 @@ Idb__HDR_EnterItem (IDBFile		file_id,
    * Set the data item.
    */
   if ( resndx >= IDBHeaderRIDMax )
-    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0013,
-			 file_id, NULL, MrmBAD_DATA_INDEX);
+    return Urm__UT_Error("Idb__HDR_EnterItem", _MrmMMsg_0013, MrmBAD_DATA_INDEX);
+
   recptr->RID_pointers[resndx].internal_id.rec_no = data_entry.rec_no;
   recptr->RID_pointers[resndx].internal_id.item_offs = data_entry.item_offs;
   Idb__BM_MarkActivity (bufptr);
@@ -628,14 +621,12 @@ Idb__HDR_ReturnItem (IDBFile		file_id,
   recno = resid.internal_id.map_rec;
   resndx = resid.internal_id.res_index;
   if ( recno != IDBHeaderRecordNumber )
-    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0012,
-			 file_id, NULL, MrmOUT_OF_RANGE);
+    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0012, MrmOUT_OF_RANGE);
 
   result = Idb__BM_GetRecord (file_id, recno, &bufptr);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__HDR_ValidRecord(bufptr) )
-    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0010,
-			 file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0010, MrmBAD_RECORD);
 
   recptr = (IDBHeaderRecordPtr) bufptr->IDB_record;
 
@@ -643,15 +634,14 @@ Idb__HDR_ReturnItem (IDBFile		file_id,
    * Retrieve the data item.
    */
   if ( resndx >= IDBHeaderRIDMax )
-    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0013,
-			 file_id, NULL, MrmBAD_DATA_INDEX);
+    return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0013, MrmBAD_DATA_INDEX);
+
   if (( recptr->RID_pointers[resndx].internal_id.rec_no == 0) &&
       ( recptr->RID_pointers[resndx].internal_id.item_offs == 0))
   {
     if ( signal_null )
     {
-      return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0014,
-			   file_id, NULL, MrmNULL_DATA);
+      return Urm__UT_Error("Idb__HDR_ReturnItem", _MrmMMsg_0014, MrmNULL_DATA);
     }
     else
     {
@@ -714,8 +704,8 @@ Idb__HDR_NextRID (IDBFile		file_id,
    */
   resndx = file_id->next_RID.internal_id.res_index;
   if ( file_id->next_RID.internal_id.map_rec != IDBHeaderRecordNumber )
-    return Urm__UT_Error("Idb__HDR_NextRID", _MrmMMsg_0012,
-			 file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_NextRID", _MrmMMsg_0012, MrmBAD_RECORD);
+
   if ( resndx >= IDBHeaderRIDMax )
     return MrmFAILURE;
 
@@ -780,16 +770,14 @@ Idb__HDR_GetDataEntry (IDBFile			file_id,
    * Check and see if the context is valid
    */
   if (! UrmRCValid (context_id))
-    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0006,
-			 NULL, NULL, MrmBAD_CONTEXT);
+    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0006, MrmBAD_CONTEXT);
 
   /*
    * Make the data entry accessible as a data pointer.
    */
   record_number = data_entry.rec_no;
   if ( record_number != IDBHeaderRecordNumber )
-    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0012,
-			 NULL, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0012, MrmBAD_RECORD);
 
   /*
    * Get the record that contains this data, get to the correct offset in
@@ -809,8 +797,7 @@ Idb__HDR_GetDataEntry (IDBFile			file_id,
   if ((datahdr->validation != IDBDataEntryValid) && ( file_id->byte_swapped ))
     SwapIDBDataEntryHdr(datahdr) ;
   if (datahdr->validation != IDBDataEntryValid)
-    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0007,
-			 NULL, context_id, MrmNOT_VALID);
+    return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
 
   if ( datahdr->entry_size > UrmRCSize(context_id) )
     {
@@ -838,17 +825,12 @@ Idb__HDR_GetDataEntry (IDBFile			file_id,
       return MrmSUCCESS;
 
     case IDBdrOverflow:
-      return Urm__UT_Error("Idb__HDR_GetDAtaEntry", _MrmMMsg_0015,
-			   file_id, NULL, MrmFAILURE);
+      return Urm__UT_Error("Idb__HDR_GetDAtaEntry", _MrmMMsg_0015, MrmFAILURE);
 
     default:
-      return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0009,
-			   NULL, context_id, MrmFAILURE);
+      return Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0009, MrmFAILURE);
     }
-
 }
-
-
 
 /*
  *++
@@ -899,8 +881,7 @@ Idb__HDR_PutDataEntry (IDBFile			file_id,
    * Consistency check
    */
   if (! UrmRCValid (context_id))
-    return Urm__UT_Error("Idb__HDR_PutDataEntry", _MrmMMsg_0006,
-			 NULL, NULL, MrmBAD_CONTEXT);
+    return Urm__UT_Error("Idb__HDR_PutDataEntry", _MrmMMsg_0006, MrmBAD_CONTEXT);
 
   /*
    * Acquire the header record and pointers to it
@@ -1011,8 +992,7 @@ Idb__HDR_MatchFilter (IDBFile		file_id,
   record_number = data_entry.rec_no;
   if ( record_number != IDBHeaderRecordNumber )
     {
-      Urm__UT_Error("Idb__HDR_MatchFilter", _MrmMMsg_0012,
-		    file_id, NULL, MrmBAD_RECORD);
+      Urm__UT_Error("Idb__HDR_MatchFilter", _MrmMMsg_0012, MrmBAD_RECORD);
       return FALSE;
     }
 
@@ -1028,8 +1008,7 @@ Idb__HDR_MatchFilter (IDBFile		file_id,
     (IDBDataEntryHdrPtr) &recptr->data[data_entry.item_offs];
   if (datahdr->validation != IDBDataEntryValid)
     {
-      Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0007,
-		    NULL, NULL, MrmNOT_VALID);
+      Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
       return FALSE;
     }
 
@@ -1039,6 +1018,5 @@ Idb__HDR_MatchFilter (IDBFile		file_id,
     return FALSE;
 
   return TRUE;
-
 }
 

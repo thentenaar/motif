@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,17 +20,16 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: Mrmwcrwr.c /main/14 1996/11/13 14:06:42 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -158,8 +157,7 @@ UrmCWRInit (URMResourceContextPtr	context_id,
    * Validate record
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmCWRInit", _MrmMMsg_0043,
-			  NULL, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmCWRInit", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   /*
    * Set validation code, and set record size to size of header
@@ -263,8 +261,8 @@ UrmCWRSetClass (URMResourceContextPtr	context_id,
   if ( type == UilMrmUnknownCode )
     {
       if ( strlen(class) <= 0 )
-	return Urm__UT_Error ("UrmCWRSetClass", _MrmMMsg_0090,
-			      NULL, context_id, MrmNO_CLASS_NAME) ;
+	return Urm__UT_Error("UrmCWRSetClass", _MrmMMsg_0090, MrmNO_CLASS_NAME);
+
       result = UrmCWR__AppendString (context_id, class, &offset) ;
       if ( result != MrmSUCCESS ) return result ;
       widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
@@ -276,8 +274,8 @@ UrmCWRSetClass (URMResourceContextPtr	context_id,
   else
     {
       if ( type < UilMrmMinValidCode )
-	return Urm__UT_Error ("UrmCWRSetClass", _MrmMMsg_0091,
-			      NULL, context_id, MrmBAD_CLASS_TYPE) ;
+	return Urm__UT_Error("UrmCWRSetClass", _MrmMMsg_0091, MrmBAD_CLASS_TYPE);
+
       widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer(context_id) ;
       widgetrec->type = type ;
       widgetrec->class_offs = 0 ;
@@ -343,8 +341,7 @@ UrmCWRInitArglist (URMResourceContextPtr	context_id,
    * Error check that the number of arguments is reasonable
    */
   if ( nargs > RGMListSizeMax )
-    return Urm__UT_Error ("UrmCWRInitArgList", _MrmMMsg_0092,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("UrmCWRInitArgList", _MrmMMsg_0092, MrmTOO_MANY);
 
   /*
    * compute the size required for the descriptor and the argument list,
@@ -439,8 +436,7 @@ UrmCWRSetCompressedArgTag (URMResourceContextPtr	context_id,
    * Validate the compressed code and set the argument.
    */
   if ( tag < UilMrmMinValidCode )
-    return Urm__UT_Error ("UrmCWRSetCompressedArgTag", _MrmMMsg_0093,
-			  NULL, context_id, MrmBAD_COMPRESS) ;
+    return Urm__UT_Error("UrmCWRSetCompressedArgTag", _MrmMMsg_0093, MrmBAD_COMPRESS);
 
   argptr->tag_code = tag ;
   argptr->stg_or_relcode.related_code = related_tag;
@@ -729,8 +725,7 @@ UrmCWRSetArgValue (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("UrmCWRSetArgValue", _MrmMMsg_0094,
-			    NULL, context_id, MrmBAD_ARG_TYPE) ;
+      return Urm__UT_Error("UrmCWRSetArgValue", _MrmMMsg_0094, MrmBAD_ARG_TYPE);
     }
 
 }
@@ -891,8 +886,7 @@ UrmCWRSetArgChar8Vec (URMResourceContextPtr	context_id,
    * Validate vector - make sure it doesn't contain too many elements
    */
   if ( num_stg > RGMListSizeMax )
-    return Urm__UT_Error ("DwUrmCWRSetArgChar8Vec", _MrmMMsg_0095,
-			  NULL, context_id, MrmVEC_TOO_BIG) ;
+    return Urm__UT_Error("DwUrmCWRSetArgChar8Vec", _MrmMMsg_0095, MrmVEC_TOO_BIG);
 
   /*
    * Allocate the text vector. Then loop and append each string in
@@ -1004,8 +998,7 @@ UrmCWRSetArgCStringVec (URMResourceContextPtr	context_id,
    * Validate vector - make sure it doesn't contain too many elements
    */
   if ( num_cstg > RGMListSizeMax )
-    return Urm__UT_Error ("DwUrmCWRSetArgCStringVec", _MrmMMsg_0095,
-			  NULL, context_id, MrmVEC_TOO_BIG) ;
+    return Urm__UT_Error("DwUrmCWRSetArgCStringVec", _MrmMMsg_0095, MrmVEC_TOO_BIG);
 
   /*
    * Allocate the text vector. Then loop and append each string in
@@ -1126,8 +1119,7 @@ UrmCWRSetArgCallback (URMResourceContextPtr	context_id ,
    * in-memory list.
    */
   if ( nitems > RGMListSizeMax )
-    return Urm__UT_Error ("UrmCWRSetArgCallback", _MrmMMsg_0109,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("UrmCWRSetArgCallback", _MrmMMsg_0109, MrmTOO_MANY);
 
   descsiz = sizeof(RGMCallbackDesc) + (nitems)*sizeof(RGMCallbackItem) ;
   result = UrmCWR__GuaranteeSpace (context_id, descsiz, &offset,
@@ -1237,8 +1229,7 @@ UrmCWRSetCallbackItem (URMResourceContextPtr	context_id,
    * Validate the routine (must be non-empty)
    */
   if ( strlen(routine) <= 0 )
-    return Urm__UT_Error ("UrmCWRSetCallbackItem", _MrmMMsg_0096,
-			  NULL, context_id, MrmNULL_ROUTINE) ;
+    return Urm__UT_Error("UrmCWRSetCallbackItem", _MrmMMsg_0096, MrmNULL_ROUTINE);
 
   /*
    * Append the routine string and set the item
@@ -1281,8 +1272,7 @@ UrmCWRSetCallbackItem (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     case MrmRtypeChar8Vector:
-      return Urm__UT_Error ("UrmCWRSetCallbackItem", _MrmMMsg_0097,
-			    NULL, context_id, MrmBAD_ARG_TYPE) ;
+      return Urm__UT_Error("UrmCWRSetCallbackItem", _MrmMMsg_0097, MrmBAD_ARG_TYPE);
 
     case MrmRtypeCString:
       result = UrmCWR__AppendCString
@@ -1303,8 +1293,7 @@ UrmCWRSetCallbackItem (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     case MrmRtypeCStringVector:
-      return Urm__UT_Error ("UrmCWRSetCallbackItem", _MrmMMsg_0098,
-			    NULL, context_id, MrmBAD_ARG_TYPE) ;
+      return Urm__UT_Error("UrmCWRSetCallbackItem", _MrmMMsg_0098, MrmBAD_ARG_TYPE);
 
     case MrmRtypeFloat:
     case MrmRtypeHorizontalFloat:
@@ -1324,8 +1313,7 @@ UrmCWRSetCallbackItem (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("UrmCWRSetCallbackItem", _MrmMMsg_0094,
-			    NULL, context_id, MrmBAD_ARG_TYPE) ;
+      return Urm__UT_Error("UrmCWRSetCallbackItem", _MrmMMsg_0094, MrmBAD_ARG_TYPE);
     }
 
 }
@@ -1409,8 +1397,7 @@ UrmCWRSetCallbackItemRes (URMResourceContextPtr		context_id,
    * Validate the routine (must be non-empty)
    */
   if ( strlen(routine) <= 0 )
-    return Urm__UT_Error ("UrmCWRSetCallbackItemRes", _MrmMMsg_0096,
-			  NULL, context_id, MrmNULL_ROUTINE) ;
+    return Urm__UT_Error("UrmCWRSetCallbackItemRes", _MrmMMsg_0096, MrmNULL_ROUTINE);
 
   /*
    * Append the routine string and set the item
@@ -1558,8 +1545,7 @@ UrmCWRInitChildren (URMResourceContextPtr	context_id ,
    * Error check that the number of children is reasonable
    */
   if ( nchildren > RGMListSizeMax )
-    return Urm__UT_Error ("UrmCWRInitChildren", _MrmMMsg_0099,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("UrmCWRInitChildren", _MrmMMsg_0099, MrmTOO_MANY);
 
   /*
    * compute the size required for the descriptor and the child list,
@@ -1659,13 +1645,13 @@ UrmCWRSetChild (URMResourceContextPtr	context_id,
 
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer(context_id) ;
   if ( widgetrec->children_offs == 0 )
-    return Urm__UT_Error ("UrmCWRSetChild", _MrmMMsg_0100,
-			  NULL, context_id, MrmNULL_DESC) ;
+    return Urm__UT_Error("UrmCWRSetChild", _MrmMMsg_0100, MrmNULL_DESC);
+
   listdesc = (RGMChildrenDescPtr) ((char*)widgetrec + widgetrec->children_offs);
 
   if ( child_ndx >= listdesc->count )
-    return Urm__UT_Error ("UrmCWRSetChild", _MrmMMsg_0101,
-			  NULL, context_id, MrmOUT_OF_BOUNDS) ;
+    return Urm__UT_Error ("UrmCWRSetChild", _MrmMMsg_0101, MrmOUT_OF_BOUNDS);
+
   childptr = &listdesc->child[child_ndx] ;
 
   /*
@@ -1678,8 +1664,8 @@ UrmCWRSetChild (URMResourceContextPtr	context_id,
     {
     case URMrIndex:
       if ( strlen(index) <= 0 )
-	return Urm__UT_Error ("UrmCWRSetChild", _MrmMMsg_0102,
-			      NULL, context_id, MrmNULL_INDEX) ;
+	return Urm__UT_Error("UrmCWRSetChild", _MrmMMsg_0102, MrmNULL_INDEX);
+
       result = UrmCWR__AppendString (context_id, index, &offset) ;
       if ( result != MrmSUCCESS ) return result ;
       widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
@@ -1694,8 +1680,7 @@ UrmCWRSetChild (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("UrmCWRSetChild", _MrmMMsg_0103,
-			    NULL, context_id, MrmBAD_KEY_TYPE) ;
+      return Urm__UT_Error("UrmCWRSetChild", _MrmMMsg_0103, MrmBAD_KEY_TYPE);
     }
 
 }
@@ -1832,8 +1817,7 @@ UrmCWRSetCreationCallback (URMResourceContextPtr	context_id ,
    * an extra item is added for runtime use.
    */
   if ( nitems > RGMListSizeMax )
-    return Urm__UT_Error ("UrmCWRSetCreationCallback", _MrmMMsg_0109,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("UrmCWRSetCreationCallback", _MrmMMsg_0109, MrmTOO_MANY);
 
   descsiz = sizeof(RGMCallbackDesc) + (nitems)*sizeof(RGMCallbackItem) ;
   result = UrmCWR__GuaranteeSpace (context_id, descsiz, &offset,
@@ -2109,8 +2093,7 @@ UrmCWR__GuaranteeSpace (URMResourceContextPtr	context_id,
 
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer(context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmCWR__GuaranteeSpace", _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_RECORD) ;
+    return Urm__UT_Error("UrmCWR__GuaranteeSpace", _MrmMMsg_0026, MrmBAD_RECORD);
 
   delta = _FULLWORD (delta) ;
   result = UrmResizeResourceContext (context_id, widgetrec->size+delta) ;
@@ -2193,8 +2176,8 @@ UrmCWR__AppendResource (URMResourceContextPtr	context_id,
     {
     case URMrIndex:
       if ( strlen(index) <= 0 )
-	return Urm__UT_Error ("UrmCWR__AppendResource", _MrmMMsg_0102,
-			      NULL, context_id, MrmNULL_INDEX) ;
+	return Urm__UT_Error("UrmCWR__AppendResource", _MrmMMsg_0102, MrmNULL_INDEX);
+
       descsiz = sizeof(RGMResourceDesc) + strlen(index) ;
       result = UrmCWR__GuaranteeSpace
 	(context_id, descsiz, offset, (char **)&resdesc) ;
@@ -2224,8 +2207,7 @@ UrmCWR__AppendResource (URMResourceContextPtr	context_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("UrmCWR__AppendResource", _MrmMMsg_0103,
-			    NULL, context_id, MrmBAD_KEY_TYPE) ;
+      return Urm__UT_Error("UrmCWR__AppendResource", _MrmMMsg_0103, MrmBAD_KEY_TYPE);
     }
 
 }
@@ -2272,14 +2254,12 @@ UrmCWR__ValidateContext (URMResourceContextPtr	context_id ,
 
 
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error (routine, _MrmMMsg_0043,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer(context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error (routine, _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0026, MrmBAD_WIDGET_REC);
   return MrmSUCCESS ;
-
 }
 
 
@@ -2338,19 +2318,16 @@ UrmCWR__BindArgPtrs (URMResourceContextPtr	context_id ,
   if ( UrmWRValid(widgetrec) )
     *descptr = (RGMArgListDescPtr) ((char *)widgetrec+widgetrec->arglist_offs) ;
   else
-    return Urm__UT_Error (routine, _MrmMMsg_0026,
-			  NULL, context_id, MrmBAD_RECORD) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0026, MrmBAD_RECORD);
 
   /*
    * Validate argument index and set pointer
    */
   if ( argndx >= (*descptr)->count )
-    return Urm__UT_Error (routine, _MrmMMsg_0104,
-			  NULL, context_id, MrmOUT_OF_BOUNDS) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0104, MrmOUT_OF_BOUNDS);
+
   *argptr = &(*descptr)->args[argndx] ;
-
   return MrmSUCCESS ;
-
 }
 
 
@@ -2411,21 +2388,18 @@ UrmCWR__BindCallbackPtrs (URMResourceContextPtr		context_id,
   if ( UrmWRValid(widgetrec) )
     *descptr = (RGMCallbackDescPtr) ((char *)widgetrec+descoffs) ;
   else
-    return Urm__UT_Error (routine, _MrmMMsg_0105,
-			  NULL, context_id, MrmBAD_RECORD) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0105, MrmBAD_RECORD);
 
   if ( (*descptr)->validation != URMCallbackDescriptorValid )
-    return Urm__UT_Error (routine, _MrmMMsg_0106,
-			  NULL, context_id, MrmBAD_CALLBACK) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0106, MrmBAD_CALLBACK);
 
   /*
    * validate item index and compute item pointer
    */
   if ( itemndx >= (*descptr)->count )
-    return Urm__UT_Error (routine, _MrmMMsg_0107,
-			  NULL, context_id, MrmOUT_OF_BOUNDS) ;
+    return Urm__UT_Error(routine, _MrmMMsg_0107, MrmOUT_OF_BOUNDS);
+
   *itmptr = &(*descptr)->item[itemndx] ;
   return MrmSUCCESS ;
-
 }
 

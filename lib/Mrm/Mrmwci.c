@@ -263,7 +263,7 @@ Cardinal Urm__WCI_LookupClassDescriptor(String class_name,
 		sz = snprintf(NULL, 0, _MrmMMsg_0051, class_name);
 		msg = XtMalloc(sz + 1);
 		snprintf(msg, sz + 1, _MrmMMsg_0051, class_name);
-		err = Urm__UT_Error("Urm__WCI_LookupClassDescriptor", msg, NULL, NULL, MrmNOT_FOUND);
+		err = Urm__UT_Error("Urm__WCI_LookupClassDescriptor", msg, MrmNOT_FOUND);
 		XtFree(msg);
 		return err;
 	}

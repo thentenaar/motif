@@ -439,16 +439,16 @@ Cardinal Idb__INX_EnterNodeIndex(IDBFile file_id,
     {
       prvndx = entndx - 1 ;
       if ( itemvec[prvndx].GT_record != gt_record )
-        return Urm__UT_Error ("Idb__INX_EnterNodeIndex", _MrmMMsg_0016,
-			      file_id, NULL, MrmBAD_BTREE) ;
+        return Urm__UT_Error("Idb__INX_EnterNodeIndex", _MrmMMsg_0016, MrmBAD_BTREE);
+
       itemvec[prvndx].GT_record = lt_record ;
     }
   if ( entndx < (itemcnt-1) )
     {
       nxtndx = entndx + 1 ;
       if ( itemvec[nxtndx].LT_record != gt_record )
-        return Urm__UT_Error ("Idb__INX_EnterNodeIndex", _MrmMMsg_0017,
-			      file_id, NULL, MrmBAD_BTREE) ;
+        return Urm__UT_Error("Idb__INX_EnterNodeIndex", _MrmMMsg_0017, MrmBAD_BTREE);
+
       itemvec[nxtndx].LT_record = gt_record ;
     }
 
@@ -547,8 +547,7 @@ Idb__INX_SplitLeafRecord (IDBFile		file_id,
    * will become the GT leaf record
    */
   if ( ! Idb__INX_ValidLeaf(gt_buffer) )
-    return Urm__UT_Error ("Idb__INX_SplitLeafRecord", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_SplitLeafRecord", _MrmMMsg_0010, MrmBAD_RECORD);
 
   gt_recptr = (IDBIndexLeafRecordPtr) gt_buffer->IDB_record ;
   gt_hdrptr = (IDBIndexLeafHdrPtr) &gt_recptr->leaf_header ;
@@ -564,8 +563,8 @@ Idb__INX_SplitLeafRecord (IDBFile		file_id,
       result = Idb__BM_GetRecord (file_id, gt_hdrptr->parent, &p_buffer) ;
       if ( result != MrmSUCCESS ) return result ;
       if ( ! Idb__INX_ValidNode(p_buffer) )
-        return Urm__UT_Error ("Idb__INX_SplitLeafRecord", _MrmMMsg_0018,
-			      file_id, NULL, MrmBAD_RECORD) ;
+        return Urm__UT_Error("Idb__INX_SplitLeafRecord", _MrmMMsg_0018, MrmBAD_RECORD);
+
       result = Idb__INX_ConfirmNodeSpace (file_id, p_buffer) ;
       if ( result != MrmSUCCESS ) return result ;
     }
@@ -715,8 +714,7 @@ Idb__INX_SplitNodeRecord (IDBFile		file_id,
    * will become the GT node record
    */
   if ( ! Idb__INX_ValidNode(gt_buffer) )
-    return Urm__UT_Error ("Idb__INX_SplitNodeRecord", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_SplitNodeRecord", _MrmMMsg_0010, MrmBAD_RECORD);
 
   gt_recptr = (IDBIndexNodeRecordPtr) gt_buffer->IDB_record ;
   gt_hdrptr = (IDBIndexNodeHdrPtr) &gt_recptr->node_header ;
@@ -732,8 +730,8 @@ Idb__INX_SplitNodeRecord (IDBFile		file_id,
       result = Idb__BM_GetRecord (file_id, p_recno, &p_buffer) ;
       if ( result != MrmSUCCESS ) return result ;
       if ( ! Idb__INX_ValidNode(p_buffer) )
-        return Urm__UT_Error ("Idb__INX_SplitNodeRecord", _MrmMMsg_0018,
-			      file_id, NULL, MrmBAD_RECORD) ;
+        return Urm__UT_Error("Idb__INX_SplitNodeRecord", _MrmMMsg_0018, MrmBAD_RECORD);
+
       result = Idb__INX_ConfirmNodeSpace (file_id, p_buffer) ;
       if ( result != MrmSUCCESS ) return result ;
     }
@@ -1413,8 +1411,7 @@ Idb__INX_SetParent (IDBFile		file_id,
   result = Idb__BM_GetRecord (file_id, child_record, &buffer) ;
   if ( result != MrmSUCCESS ) return result ;
   if ( ! Idb__INX_ValidRecord(buffer) )
-    return Urm__UT_Error ("Idb__INX_SetParent", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_SetParent", _MrmMMsg_0010, MrmBAD_RECORD);
 
   /*
    * Set up pointers and set parent based on record type
@@ -1493,8 +1490,7 @@ Idb__INX_FixNodeChildren (IDBFile		file_id,
   result = Idb__BM_GetRecord (file_id, p_record, &buffer) ;
   if ( result != MrmSUCCESS ) return result ;
   if ( ! Idb__INX_ValidNode(buffer) )
-    return Urm__UT_Error ("Idb__INX_FixNodeChildren", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_FixNodeChildren", _MrmMMsg_0010, MrmBAD_RECORD);
 
   /*
    * Bind pointers into the record, and set each child's parent pointer

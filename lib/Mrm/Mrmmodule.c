@@ -90,8 +90,7 @@ static char rcsid[] = "$XConsortium: Mrmmodule.c /main/12 1996/11/13 14:03:12 dr
 #define	_validate_context(ctx_ptr,routine,recptr)		\
  {								\
   if ( ! UrmRCValid(ctx_ptr) )					\
-    return Urm__UT_Error (routine, _MrmMMsg_0043,		\
-			  NULL, ctx_ptr, MrmBAD_CONTEXT) ;	\
+    return Urm__UT_Error(routine, _MrmMMsg_0043, MrmBAD_CONTEXT) ;	\
   recptr = (RGMModuleDescPtr) UrmRCBuffer (ctx_ptr) ;		\
  }
 
@@ -154,8 +153,7 @@ UrmIFMInitModule (URMResourceContextPtr		context_id,
    */
   _validate_context (context_id, "UrmIFMInitModule", ifmodptr) ;
   if ( num_widget >= RGMListSizeMax )
-    return Urm__UT_Error ("UrmIFMInitModule", _MrmMMsg_0044,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("UrmIFMInitModule", _MrmMMsg_0044, MrmTOO_MANY);
 
   /*
    * compute descriptor size and guarantee space. Null all the widgets.
@@ -239,12 +237,10 @@ UrmIFMSetTopmost (URMResourceContextPtr		context_id ,
    */
   _validate_context (context_id, "UrmIFMSetTopmost", ifmodptr) ;
   if ( ifmodptr->validation != URMInterfaceModuleValid )
-    return Urm__UT_Error ("UrmIFMSetTopmost", _MrmMMsg_0025,
-			  NULL, context_id, MrmBAD_IF_MODULE) ;
+    return Urm__UT_Error("UrmIFMSetTopmost", _MrmMMsg_0025, MrmBAD_IF_MODULE);
 
   if ( topmost_ndx >= ifmodptr->count )
-    return Urm__UT_Error ("UrmIFMSetTopmost", _MrmMMsg_0045,
-			  NULL, context_id, MrmOUT_OF_BOUNDS) ;
+    return Urm__UT_Error("UrmIFMSetTopmost", _MrmMMsg_0045, MrmOUT_OF_BOUNDS);
 
   /*
    * Copy in index, and return
@@ -298,8 +294,7 @@ Cardinal UrmIFMPutModule(IDBFile file_id, const char *index,
    */
   _validate_context (context_id, "UrmIFMPutModule", ifmodptr) ;
   if ( ifmodptr->validation != URMInterfaceModuleValid )
-    return Urm__UT_Error ("UrmIFMPutModule", _MrmMMsg_0025,
-			  NULL, context_id, MrmBAD_IF_MODULE) ;
+    return Urm__UT_Error("UrmIFMPutModule", _MrmMMsg_0025, MrmBAD_IF_MODULE);
 
   /*
    * Make sure the context is properly set, then put the module in the file
@@ -392,8 +387,7 @@ Cardinal UrmIFMGetModule(IDBFile file_id, const char *index,
    * Validate context, then attempt the read
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmIFMGetModule", _MrmMMsg_0043,
-			  file_id, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmIFMGetModule", _MrmMMsg_0043, MrmBAD_CONTEXT);
 
   result = UrmIdbGetIndexedResource (file_id, index, URMgResourceSet,
 				     URMrsInterfaceModule, context_id) ;
@@ -404,8 +398,7 @@ Cardinal UrmIFMGetModule(IDBFile file_id, const char *index,
    */
   ifmodptr = (RGMModuleDescPtr) UrmRCBuffer(context_id) ;
   if ( ifmodptr->validation != URMInterfaceModuleValid )
-    return Urm__UT_Error ("UrmIFMPutModule", _MrmMMsg_0025,
-			  NULL, context_id, MrmBAD_IF_MODULE) ;
+    return Urm__UT_Error("UrmIFMPutModule", _MrmMMsg_0025, MrmBAD_IF_MODULE);
 
   /*
    * Successfully retrieved

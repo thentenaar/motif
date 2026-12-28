@@ -327,8 +327,7 @@ Urm__CW_AppendSVWidgetRef (IDBFile		file_id,
 	{
 	  sprintf (errmsg, _MrmMMsg_0108, argtag);
 	  XtFree ((char *)svdesc);
-	  Urm__UT_Error ("Urm__CW_AppendSVWidgetRef", errmsg,
-			 NULL, NULL, MrmNOT_FOUND);
+	  Urm__UT_Error("Urm__CW_AppendSVWidgetRef", errmsg, MrmNOT_FOUND);
 	  return;
 	}
     }
@@ -413,8 +412,7 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
 	{
 	  sprintf (errmsg, _MrmMMsg_0108, argtag);
 	  XtFree ((char *)svdesc);
-	  Urm__UT_Error ("Urm__CW_AppendCBSVWidgetRef", errmsg,
-			 NULL, NULL, MrmNOT_FOUND);
+	  Urm__UT_Error("Urm__CW_AppendCBSVWidgetRef", errmsg, MrmNOT_FOUND);
 	  return;
 	}
     }

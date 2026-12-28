@@ -124,8 +124,7 @@ Idb__DB_GetDataEntry (IDBFile			file_id,
    * Check and see if the context is valid
    */
   if (! UrmRCValid (context_id))
-    return Urm__UT_Error ("Idb__DB_GetDataEntry", _MrmMMsg_0006,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0006, MrmBAD_CONTEXT);
 
   /*
    * Make the data entry accessible as a data pointer. Let the header
@@ -154,8 +153,7 @@ Idb__DB_GetDataEntry (IDBFile			file_id,
   if ((datahdr->validation != IDBDataEntryValid) && ( file_id->byte_swapped ))
     SwapIDBDataEntryHdr(datahdr) ;
   if (datahdr->validation != IDBDataEntryValid)
-    return Urm__UT_Error ("Idb__DB_GetDataEntry", _MrmMMsg_0007,
-			  NULL, context_id, MrmNOT_VALID) ;
+    return Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
 
   if ( datahdr->entry_size > UrmRCSize(context_id) )
     {
@@ -205,8 +203,8 @@ Idb__DB_GetDataEntry (IDBFile			file_id,
 		&data_rec->data[data_entry.item_offs] ;
 	      if ( file_id->byte_swapped ) SwapIDBDataEntryHdr(datahdr) ;
 	      if (datahdr->validation != IDBDataEntryValid)
-		return Urm__UT_Error ("Idb__DB_GetDataEntry", _MrmMMsg_0008,
-				      NULL, context_id, MrmNOT_VALID) ;
+		return Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0008, MrmNOT_VALID);
+
 	      ofl_data = (IDBOverflowDataPtr) datahdr ;
 	      if ( file_id->byte_swapped ) SwapIDBOverflowData(ofl_data);
 	    }
@@ -214,13 +212,9 @@ Idb__DB_GetDataEntry (IDBFile			file_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("Idb__DB_GetDataEntry", _MrmMMsg_0009,
-			    NULL, context_id, MrmFAILURE) ;
+      return Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0009, MrmFAILURE);
     }
-
 }
-
-
 
 /*
  *++
@@ -279,8 +273,7 @@ Idb__DB_PutDataEntry (IDBFile			file_id,
    * Consistency check
    */
   if (! UrmRCValid (context_id))
-    return Urm__UT_Error ("Idb__DB_PutDataEntry", _MrmMMsg_0006,
-			  NULL, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("Idb__DB_PutDataEntry", _MrmMMsg_0006, MrmBAD_CONTEXT);
 
   /*
    * Try to put this entry in the header record.
@@ -542,8 +535,7 @@ Idb__DB_MatchFilter (IDBFile 		file_id,
   datahdr = (IDBDataEntryHdrPtr) &data_rec->data[data_entry.item_offs] ;
   if (datahdr->validation != IDBDataEntryValid)
     {
-      Urm__UT_Error ("Idb__DB_GetDataEntry", _MrmMMsg_0007,
-		     NULL, NULL, MrmNOT_VALID) ;
+      Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
       return FALSE ;
     }
 

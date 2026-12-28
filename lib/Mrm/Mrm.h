@@ -1203,11 +1203,7 @@ extern Cardinal UrmResizeResourceContext(URMResourceContextPtr context_id , int 
 extern Cardinal UrmFreeResourceContext(URMResourceContextPtr context_id);
 
 /* mrmerror.c */
-extern Cardinal Urm__UT_Error(const char *module,
-                              const char *error,
-                              IDBFile file_id,
-                              URMResourceContextPtr context_id,
-                              Cardinal status);
+extern Cardinal Urm__UT_Error(const char *module, const char *error, Cardinal status);
 extern Cardinal Urm__UT_SetErrorReport(MrmCode report_type);
 extern MrmCode Urm__UT_LatestErrorCode(void);
 extern String Urm__UT_LatestErrorMessage(void);

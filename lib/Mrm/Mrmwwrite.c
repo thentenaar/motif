@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,11 +19,11 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/ 
+ */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
@@ -69,7 +69,7 @@ static char rcsid[] = "$XConsortium: Mrmwwrite.c /main/11 1996/11/13 14:08:21 dr
  */
 
 
-
+
 /*
  *++
  *
@@ -103,7 +103,7 @@ static char rcsid[] = "$XConsortium: Mrmwwrite.c /main/11 1996/11/13 14:08:21 dr
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPutIndexedWidget (IDBFile			file_id ,
 		     String			index ,
 		     URMResourceContextPtr	context_id )
@@ -117,12 +117,11 @@ UrmPutIndexedWidget (IDBFile			file_id ,
    * IDB file.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmPutIndexedWidget", _MrmMMsg_0043,
-			  file_id, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmPutIndexedWidget", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmPutIndexedWidget", _MrmMMsg_0026,
-			  file_id, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error("UrmPutIndexedWidget", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   UrmRCSetSize (context_id, widgetrec->size) ;
   UrmRCSetGroup (context_id, URMgWidget) ;
@@ -136,7 +135,6 @@ UrmPutIndexedWidget (IDBFile			file_id ,
 }
 
 
-
 /*
  *++
  *
@@ -171,7 +169,7 @@ UrmPutIndexedWidget (IDBFile			file_id ,
  *--
  */
 
-Cardinal 
+Cardinal
 UrmPutRIDWidget (IDBFile		file_id ,
 		 MrmResource_id		resource_id ,
 		 URMResourceContextPtr	context_id )
@@ -185,12 +183,11 @@ UrmPutRIDWidget (IDBFile		file_id ,
    * IDB file.
    */
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmPutRIDWidget", _MrmMMsg_0043,
-			  file_id, NULL, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmPutRIDWidget", _MrmMMsg_0043, MrmBAD_CONTEXT);
+
   widgetrec = (RGMWidgetRecordPtr) UrmRCBuffer (context_id) ;
   if ( ! UrmWRValid(widgetrec) )
-    return Urm__UT_Error ("UrmPutRIDWidget", _MrmMMsg_0026,
-			  file_id, context_id, MrmBAD_WIDGET_REC) ;
+    return Urm__UT_Error("UrmPutRIDWidget", _MrmMMsg_0026, MrmBAD_WIDGET_REC);
 
   UrmRCSetSize (context_id, widgetrec->size) ;
   UrmRCSetGroup (context_id, URMgWidget) ;

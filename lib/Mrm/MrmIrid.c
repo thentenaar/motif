@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,18 +19,17 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- */ 
+ */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
-
 
 #ifdef REV_INFO
 #ifndef lint
 static char rcsid[] = "$XConsortium: MrmIrid.c /main/13 1996/11/13 13:58:17 drk $"
 #endif
 #endif
-
 
 /*
  *++
@@ -87,7 +86,7 @@ static char rcsid[] = "$XConsortium: MrmIrid.c /main/13 1996/11/13 13:58:17 drk 
 #define	Idb__RID_ValidRecord(buffer) \
 	(_IdbBufferRecordType(buffer)==IDBrtRIDMap)
 
-
+
 /*
  *++
  *
@@ -119,7 +118,7 @@ static char rcsid[] = "$XConsortium: MrmIrid.c /main/13 1996/11/13 13:58:17 drk 
  *--
  */
 
-Cardinal 
+Cardinal
 Idb__RID_EnterItem (IDBFile			file_id,
 		    IDBResource			resource_id,
 		    IDBDataHandle		data_entry)
@@ -147,13 +146,12 @@ Idb__RID_EnterItem (IDBFile			file_id,
 
   resndx = resid.internal_id.res_index;
   if ( recno > file_id->last_record )
-    return Urm__UT_Error ("Idb__RID_EnterItem", _MrmMMsg_0019,
-			  file_id, NULL, MrmOUT_OF_RANGE);
+    return Urm__UT_Error("Idb__RID_EnterItem", _MrmMMsg_0019, MrmOUT_OF_RANGE);
+
   result = Idb__BM_GetRecord (file_id, recno, &bufptr);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__RID_ValidRecord(bufptr) )
-    return Urm__UT_Error ("Idb__RID_EnterItem", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__RID_EnterItem", _MrmMMsg_0010, MrmBAD_RECORD);
 
   recptr = (IDBridMapRecordPtr) bufptr->IDB_record;
 
@@ -161,8 +159,7 @@ Idb__RID_EnterItem (IDBFile			file_id,
    * Set the data item.
    */
   if ( resndx >= IDBridPtrVecMax )
-    return Urm__UT_Error ("Idb__RID_EnterItem", _MrmMMsg_0013,
-			  file_id, NULL, MrmBAD_DATA_INDEX);
+    return Urm__UT_Error("Idb__RID_EnterItem", _MrmMMsg_0013, MrmBAD_DATA_INDEX);
   recptr->pointers[resndx].internal_id.rec_no = data_entry.rec_no;
   recptr->pointers[resndx].internal_id.item_offs = data_entry.item_offs;
   Idb__BM_MarkActivity (bufptr);
@@ -176,7 +173,7 @@ Idb__RID_EnterItem (IDBFile			file_id,
 }
 
 
-
+
 /*
  *++
  *
@@ -212,7 +209,7 @@ Idb__RID_EnterItem (IDBFile			file_id,
  *--
  */
 
-Cardinal 
+Cardinal
 Idb__RID_ReturnItem (IDBFile			file_id,
 		     IDBResource		resource_id,
 		     Boolean			signal_null,
@@ -241,13 +238,12 @@ Idb__RID_ReturnItem (IDBFile			file_id,
       (file_id, resource_id, signal_null, entry_return);
   resndx = resid.internal_id.res_index;
   if ( recno > file_id->last_record )
-    return Urm__UT_Error ("Idb__RID_ReturnItem", _MrmMMsg_0019,
-			  file_id, NULL, MrmOUT_OF_RANGE);
+    return Urm__UT_Error("Idb__RID_ReturnItem", _MrmMMsg_0019, MrmOUT_OF_RANGE);
+
   result = Idb__BM_GetRecord (file_id, recno, &bufptr);
   if ( result != MrmSUCCESS ) return result;
   if ( ! Idb__RID_ValidRecord(bufptr) )
-    return Urm__UT_Error ("Idb__RID_ReturnItem", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD);
+    return Urm__UT_Error("Idb__RID_ReturnItem", _MrmMMsg_0010, MrmBAD_RECORD);
 
   recptr = (IDBridMapRecordPtr) bufptr->IDB_record;
 
@@ -255,14 +251,13 @@ Idb__RID_ReturnItem (IDBFile			file_id,
    * Retrieve the data item.
    */
   if ( resndx >= IDBridPtrVecMax )
-    return Urm__UT_Error ("Idb__RID_ReturnItem", _MrmMMsg_0013,
-			  file_id, NULL, MrmBAD_DATA_INDEX);
+    return Urm__UT_Error("Idb__RID_ReturnItem", _MrmMMsg_0013, MrmBAD_DATA_INDEX);
+
   if ((recptr->pointers[resndx].internal_id.rec_no == 0) &&
       (recptr->pointers[resndx].internal_id.item_offs == 0))
     { if ( signal_null )
-        return Urm__UT_Error ("Idb__RID_ReturnItem", _MrmMMsg_0014,
-			    file_id, NULL, MrmNULL_DATA);
-      else 
+        return Urm__UT_Error("Idb__RID_ReturnItem", _MrmMMsg_0014, MrmNULL_DATA);
+      else
         return MrmNULL_DATA;
     }
   entry_return->rec_no = recptr->pointers[resndx].internal_id.rec_no;
@@ -273,11 +268,8 @@ Idb__RID_ReturnItem (IDBFile			file_id,
    */
   Idb__BM_MarkActivity (bufptr);
   return MrmSUCCESS;
-
 }
 
-
-
 /*
  *++
  *
@@ -309,7 +301,7 @@ Idb__RID_ReturnItem (IDBFile			file_id,
  *--
  */
 
-Cardinal 
+Cardinal
 Idb__RID_NextRID (IDBFile		file_id,
 		  IDBResource		*res_id_return)
 
@@ -355,8 +347,6 @@ Idb__RID_NextRID (IDBFile		file_id,
 
 }
 
-
-
 /*
  *++
  *
@@ -383,7 +373,7 @@ Idb__RID_NextRID (IDBFile		file_id,
  *--
  */
 
-Cardinal 
+Cardinal
 Idb__RID_AddRecord (IDBFile		file_id)
 {
 

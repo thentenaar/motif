@@ -125,8 +125,7 @@ Cardinal UrmGetResourceContext(char *(*alloc_func)(Cardinal),
   *context_id_return =
     (URMResourceContextPtr) (*alloc_func) (sizeof(URMResourceContext)) ;
   if ( *context_id_return == NULL )
-    return Urm__UT_Error ("UrmGetResourceContext", _MrmMMsg_0027,
-			  NULL, *context_id_return, MrmFAILURE) ;
+    return Urm__UT_Error("UrmGetResourceContext", _MrmMMsg_0027, MrmFAILURE);
 
   (*context_id_return)->validation = URMResourceContextValid ;
   (*context_id_return)->data_buffer = NULL ;
@@ -137,8 +136,7 @@ Cardinal UrmGetResourceContext(char *(*alloc_func)(Cardinal),
       if ( (*context_id_return)->data_buffer == NULL )
         {
 	  (*free_func) (*context_id_return) ;
-	  return Urm__UT_Error ("UrmGetResourceContext", _MrmMMsg_0001,
-				NULL, *context_id_return, MrmFAILURE) ;
+	  return Urm__UT_Error ("UrmGetResourceContext", _MrmMMsg_0001, MrmFAILURE);
         }
     }
 
@@ -206,12 +204,10 @@ UrmResizeResourceContext (URMResourceContextPtr	context_id,
 
 
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmResizeResourceContext", _MrmMMsg_0028,
-			  NULL, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmResizeResourceContext", _MrmMMsg_0028, MrmBAD_CONTEXT);
 
   if ( size > MrmMaxResourceSize)
-    return Urm__UT_Error ("MrmResizeResourceContext", _MrmMMsg_0029,
-			  NULL, context_id, MrmTOO_MANY) ;
+    return Urm__UT_Error("MrmResizeResourceContext", _MrmMMsg_0029, MrmTOO_MANY);
 
   /*
    * CR 8391: buffer will eventually be passed to
@@ -240,8 +236,8 @@ UrmResizeResourceContext (URMResourceContextPtr	context_id,
     {
       newbuf = (char *) (*(context_id->alloc_func)) (size) ;
       if ( newbuf == NULL )
-        return Urm__UT_Error ("UrmResizeResourceContext", _MrmMMsg_0001,
-			      NULL, context_id, MrmFAILURE) ;
+        return Urm__UT_Error("UrmResizeResourceContext", _MrmMMsg_0001, MrmFAILURE);
+
       if ( context_id->data_buffer != NULL )
         {
 	  memmove(newbuf, context_id->data_buffer, context_id->buffer_size);
@@ -291,8 +287,7 @@ UrmFreeResourceContext (URMResourceContextPtr	context_id)
 {
 
   if ( ! UrmRCValid(context_id) )
-    return Urm__UT_Error ("UrmFreeResourceContext", _MrmMMsg_0028,
-			  NULL, context_id, MrmBAD_CONTEXT) ;
+    return Urm__UT_Error("UrmFreeResourceContext", _MrmMMsg_0028, MrmBAD_CONTEXT);
 
   context_id->validation = 0 ;
   if ( context_id->data_buffer != NULL )

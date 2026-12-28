@@ -148,8 +148,6 @@ static const char * const urm_codes_invalidcode = "Invalid URM code" ;
  *
  *	module		Identifies the module (routine) detecting the error
  *	error		Brief description of the error
- *	file_id		if not NULL, the IDB file implicated in the error
- *	context_id	if not NULL, the URM resource implicated in the error
  *	status		the return code associated with the error.
  *
  *  IMPLICIT INPUTS:
@@ -162,17 +160,10 @@ static const char * const urm_codes_invalidcode = "Invalid URM code" ;
  *
  *--
  */
-Cardinal Urm__UT_Error(const char *module,
-                       const char *error,
-                       IDBFile file_id,
-                       URMResourceContextPtr context_id,
-                       Cardinal status)
+Cardinal Urm__UT_Error(const char *module, const char *error, Cardinal status)
 {
 	int sz;
 	char *msg;
-
-	(void)file_id;
-	(void)context_id;
 
 	sz = snprintf(NULL, 0, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status));
 	msg = XtMalloc(sz + 1);

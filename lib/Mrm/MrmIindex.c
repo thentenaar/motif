@@ -161,8 +161,7 @@ Cardinal Idb__INX_ReturnItem(IDBFile file_id,
 	noderec->index[entndx].data.internal_id.item_offs ;
       return MrmSUCCESS ;
     default:
-      return Urm__UT_Error ("Idb__INX_ReturnItem", _MrmMMsg_0010,
-			    file_id, NULL, MrmBAD_RECORD) ;
+      return Urm__UT_Error("Idb__INX_ReturnItem", _MrmMMsg_0010, MrmBAD_RECORD);
     }
 
 }
@@ -226,8 +225,7 @@ Cardinal Idb__INX_FindIndex(IDBFile file_id,
   result = Idb__BM_GetRecord (file_id, file_id->index_root, buffer_return) ;
   if ( result != MrmSUCCESS ) return result ;
   if ( ! Idb__INX_ValidRecord(*buffer_return) )
-    return Urm__UT_Error ("Idb__INX_FindIndex", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_FindIndex", _MrmMMsg_0010, MrmBAD_RECORD);
 
   do  {
     result =
@@ -335,8 +333,7 @@ Cardinal Idb__INX_SearchIndex(IDBFile file_id,
       stgbase = (char *) noderec->index ;
       break ;
     default:
-      return Urm__UT_Error ("Idb__INX_SearchIndex", _MrmMMsg_0010,
-			    file_id, NULL, MrmBAD_RECORD) ;
+      return Urm__UT_Error("Idb__INX_SearchIndex", _MrmMMsg_0010, MrmBAD_RECORD);
     }
 
   /*
@@ -428,8 +425,7 @@ Idb__INX_GetBtreeRecord ( IDBFile		file_id,
       recno = recptr->index[entry_index].LT_record ;
       break ;
     default:
-      return Urm__UT_Error ("Idb__INX_GetBTreeRecord", _MrmMMsg_0010,
-			    file_id, NULL, MrmBAD_ORDER) ;
+      return Urm__UT_Error("Idb__INX_GetBTreeRecord", _MrmMMsg_0010, MrmBAD_ORDER);
     }
 
   /*
@@ -438,8 +434,7 @@ Idb__INX_GetBtreeRecord ( IDBFile		file_id,
   result = Idb__BM_GetRecord (file_id, recno, buffer_return) ;
   if ( result != MrmSUCCESS ) return result ;
   if ( ! Idb__INX_ValidRecord(*buffer_return) )
-    return Urm__UT_Error ("Idb__INX_GetBTreeRecord", _MrmMMsg_0010,
-			  file_id, NULL, MrmBAD_RECORD) ;
+    return Urm__UT_Error("Idb__INX_GetBTreeRecord", _MrmMMsg_0010, MrmBAD_RECORD);
 
   /*
    * Record successfully retrieved
@@ -587,9 +582,7 @@ Idb__INX_FindResources (IDBFile			file_id,
       return MrmSUCCESS ;
 
     default:
-      return Urm__UT_Error ("Idb__INX_FindResources", _MrmMMsg_0010,
-			    file_id, NULL, MrmBAD_RECORD) ;
+      return Urm__UT_Error("Idb__INX_FindResources", _MrmMMsg_0010, MrmBAD_RECORD);
     }
-
 }
 

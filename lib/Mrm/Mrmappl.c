@@ -493,16 +493,14 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
    */
   if ( hierarchy_id == NULL )
     {
-      result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0023,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error("MrmFetchInterfaceModule", _MrmMMsg_0023, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
 
   if ( ! MrmHierarchyValid(hierarchy_id) )
     {
-      result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0024,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error("MrmFetchInterfaceModule", _MrmMMsg_0024, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
@@ -530,8 +528,7 @@ Cardinal MrmFetchInterfaceModule(MrmHierarchy hierarchy_id,
   if ( ! UrmInterfaceModuleValid(modptr) )
     {
       UrmFreeResourceContext (mod_context);
-      result = Urm__UT_Error ("MrmFetchInterfaceModule", _MrmMMsg_0025,
-			      NULL, mod_context, MrmBAD_IF_MODULE);
+      result = Urm__UT_Error("MrmFetchInterfaceModule", _MrmMMsg_0025, MrmBAD_IF_MODULE);
       _XmProcessUnlock();
       return result;
     }
@@ -711,16 +708,14 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
    */
   if ( hierarchy_id == NULL )
     {
-      result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0023,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error("MrmFetchWidgetOverride", _MrmMMsg_0023, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
 
   if ( ! MrmHierarchyValid(hierarchy_id) )
     {
-      result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0024,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0024, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
@@ -748,8 +743,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
   if ( ! UrmWRValid(widgetrec) )
     {
       UrmFreeResourceContext (w_context);
-      result = Urm__UT_Error ("MrmFetchWidgetOverride", _MrmMMsg_0026,
-			      NULL, w_context, MrmFAILURE);
+      result = Urm__UT_Error("MrmFetchWidgetOverride", _MrmMMsg_0026, MrmFAILURE);
       _XmProcessUnlock();
       return result;
     }
@@ -761,8 +755,7 @@ Cardinal MrmFetchWidgetOverride(MrmHierarchy hierarchy_id,
    *     {
    *       UrmFreeResourceContext (w_context);
    *       sprintf(errmsg, _MrmMMsg_0119, index);
-   *       result = Urm__UT_Error("MrmFetchWidgetOverride", errmsg,
-   * 			     NULL, w_context, MrmFAILURE);
+   *       result = Urm__UT_Error("MrmFetchWidgetOverride", errmsg, MrmFAILURE);
    *       _MrmProcessUnlock();
    *       _MrmAppUnlock(app);
    *       return result;
@@ -873,16 +866,14 @@ MrmFetchSetValues (MrmHierarchy                hierarchy_id,
    */
   if ( hierarchy_id == NULL )
     {
-      result = Urm__UT_Error ("MrmFetchSetValues", _MrmMMsg_0023,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error("MrmFetchSetValues", _MrmMMsg_0023, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
 
   if ( ! MrmHierarchyValid(hierarchy_id) )
     {
-      result = Urm__UT_Error ("MrmFetchSetValues", _MrmMMsg_0024,
-			      NULL, NULL, MrmBAD_HIERARCHY);
+      result = Urm__UT_Error("MrmFetchSetValues", _MrmMMsg_0024, MrmBAD_HIERARCHY);
       _XmProcessUnlock();
       return result;
     }
