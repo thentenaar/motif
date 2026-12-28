@@ -61,14 +61,8 @@ static char rcsid[] = "$TOG: Mrmwci.c /main/16 1999/05/19 15:25:58 mgreess $"
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
 #include <Xm/XmI.h>
+#include <Xm/HashI.h>
 #include "MrmMsgI.h"
-
-/*
- *
- *  TABLE OF CONTENTS
- *
- */
-static int hash_function(int l_length , char *c_value);
 
 /*
  *
@@ -88,10 +82,7 @@ externaldef(urm__wci) WCIClassDescPtr	wci_cldesc_list = NULL;
  */
 
 /*  The hash tables are initialized to NULL by default. */
-static Boolean			hash_hash_inited = FALSE;
-static URMHashTableEntryPtr	hash_az_hash_table [k_hash_table_size];
-static Boolean			cldesc_hash_inited = FALSE;
-static URMHashTableEntryPtr	cldesc_hash_table [k_hash_table_size];
+static XmHashTable cldesc_hash_table = NULL, az_hash_table = NULL;
 
 /*
  *++
@@ -150,28 +141,28 @@ Cardinal MrmRegisterClassWithCleanup(MrmType class_code,
                                      WidgetClass class_record,
                                      MrmWidgetCleanupProc cleanup)
 {
+	size_t cn_len;
 	WCIClassDescPtr cldesc; /* creator descriptor being written */
-	URMHashTableEntryPtr hash_entry;
 
 	(void)class_code;
 	(void)class_name;
 	_XmProcessLock();
 
 	/* Allocate and fill in a new descriptor */
-	if (!create_name) {
+	if (!create_name || !*create_name) {
 		_XmProcessUnlock();
 		return MrmFAILURE;
 	}
 
-	cldesc = (WCIClassDescPtr)XtMalloc(sizeof(WCIClassDesc) +
-	                                   strlen(create_name) + 1);
+	cn_len = strlen(create_name);
+	cldesc = (WCIClassDescPtr)XtMalloc(sizeof(WCIClassDesc) + cn_len + 1);
 	if (!cldesc) {
 		_XmProcessUnlock();
 		return MrmFAILURE;
 	}
 
 	cldesc->creator_name = (String)cldesc + sizeof(WCIClassDesc);
-	strcpy(cldesc->creator_name, create_name);
+	memcpy(cldesc->creator_name, create_name, cn_len + 1);
 	cldesc->validation   = URMWCIClassDescValid;
 	cldesc->next_desc    = wci_cldesc_list;
 	wci_cldesc_list      = cldesc;
@@ -180,31 +171,18 @@ Cardinal MrmRegisterClassWithCleanup(MrmType class_code,
 	cldesc->cleanup      = cleanup;
 
 	/* Enter the descriptor in the descriptor hash table */
-	hash_initialize(cldesc_hash_table, &cldesc_hash_inited);
-	hash_entry = (URMHashTableEntryPtr)hash_insert_name(cldesc_hash_table,
-	                                                    cldesc->creator_name);
-
-	if (hash_entry->az_value)
-		XtFree((XtPointer)hash_entry->az_value);
-	hash_entry->az_value = (XtPointer)cldesc;
-
+	if (!cldesc_hash_table)
+		cldesc_hash_table = _XmAllocHashTable(k_hash_table_size, XmHashCompareString, XmHashString);
+	_XmAddHashEntry(cldesc_hash_table, cldesc->creator_name, cldesc);
 	_XmProcessUnlock();
 	return MrmSUCCESS;
 }
 
-
-Cardinal
-Urm__WCI_UnregisterName (String			name)
+Cardinal Urm__WCI_UnregisterName(String	name)
 {
-  /*
-   * Make sure the hash table is initialized
-   */
-  hash_initialize (hash_az_hash_table, &hash_hash_inited);
-  hash_delete_name (hash_az_hash_table, name);
-
-  return MrmSUCCESS;	/* in any case */
+	_XmRemoveHashEntry(az_hash_table, name);
+	return MrmSUCCESS;
 }
-
 
 /*
  *++
@@ -233,48 +211,25 @@ Urm__WCI_UnregisterName (String			name)
  *
  *--
  */
-
-Cardinal
-Urm__WCI_RegisterNames (String			*names,
-			XtPointer		*values,
-			MrmCount		num_cb)
+Cardinal Urm__WCI_RegisterNames(String *names, XtPointer *values,
+                                MrmCount num_cb)
 {
+	MrmCount i;
 
-  int			ndx;
-  URMHashTableEntryPtr	hash_entry;
-  char			*current_name;
-  char			*current_value;
+	if (!az_hash_table)
+		az_hash_table = _XmAllocHashTable(k_hash_table_size, XmHashCompareString, XmHashString);
 
-
-  /*
-   * Make sure the hash table is initialized
-   */
-  hash_initialize (hash_az_hash_table, &hash_hash_inited);
-
-  /*
-   * Store each name-value pair in the hash table.
-   */
-  for (ndx = 0 ; ndx < num_cb ; ndx++)
-    {
-      current_name = names [ndx];
-      current_value = values [ndx];
-      hash_entry = (URMHashTableEntryPtr)
-	hash_insert_name (hash_az_hash_table, current_name);
-      hash_entry -> az_value = current_value;
-    }
-
-  return MrmSUCCESS;
-
+	for (i = 0 ; i < num_cb ; i++)
+		_XmAddHashEntry(az_hash_table, names[i], values[i]);
+	return MrmSUCCESS;
 }
-
-
 
 /*
  *++
  *
  *  PROCEDURE DESCRIPTION:
  *
- *	This routin returns a pointer to the class descriptor for a class.
+ *	This routine returns a pointer to the class descriptor for a class.
  *	The descriptor hash table is used to look up descriptors.
  *
  *  FORMAL PARAMETERS:
@@ -295,36 +250,27 @@ Urm__WCI_RegisterNames (String			*names,
  *
  *--
  */
-
-Cardinal
-Urm__WCI_LookupClassDescriptor (String		class_name,
-				WCIClassDescPtr	*class_return)
+Cardinal Urm__WCI_LookupClassDescriptor(String class_name,
+                                        WCIClassDescPtr *class_return)
 {
-  /*
-   *  Local variables
-   */
-  URMHashTableEntryPtr	hash_entry;	/* hash entry found */
-  char			err_msg[300];
+	int sz;
+	char *msg;
+	Cardinal err;
+	XtPointer val;
 
+	if (!(val = _XmGetHashEntryIterate(cldesc_hash_table, class_name, NULL))) {
+		if (class_return) *class_return = NULL;
+		sz = snprintf(NULL, 0, _MrmMMsg_0051, class_name);
+		msg = XtMalloc(sz + 1);
+		snprintf(msg, sz + 1, _MrmMMsg_0051, class_name);
+		err = Urm__UT_Error("Urm__WCI_LookupClassDescriptor", msg, NULL, NULL, MrmNOT_FOUND);
+		XtFree(msg);
+		return err;
+	}
 
-  /*
-   * Find a hash entry, and return the value.
-   */
-  hash_entry = (URMHashTableEntryPtr)
-    hash_find_name (cldesc_hash_table, class_name);
-  if ( hash_entry == NULL )
-    {
-      *class_return = NULL;
-      sprintf (err_msg, _MrmMMsg_0051, class_name);
-      return Urm__UT_Error ("Urm__WCI_LookupClassDescriptor",
-			    err_msg, NULL, NULL, MrmNOT_FOUND);
-    }
-  *class_return = (WCIClassDescPtr) hash_entry->az_value;
-  return MrmSUCCESS;
-
+	if (class_return) *class_return = val;
+	return MrmSUCCESS;
 }
-
-
 
 /*
  *++
@@ -352,9 +298,7 @@ Urm__WCI_LookupClassDescriptor (String		class_name,
  *
  *--
  */
-
-WidgetClass
-Urm__WCI_GetClRecOfName (String		clname)
+WidgetClass Urm__WCI_GetClRecOfName(String clname)
 {
   /*
    *  Local variables
@@ -376,8 +320,6 @@ Urm__WCI_GetClRecOfName (String		clname)
   return NULL;
 
 }
-
-
 
 /*
  *++
@@ -405,438 +347,16 @@ Urm__WCI_GetClRecOfName (String		clname)
  *
  *--
  */
-
-Cardinal
-Urm__WCI_LookupRegisteredName (String		name,
-			       XtPointer	*value_return)
+Cardinal Urm__WCI_LookupRegisteredName(String name, XtPointer *value_return)
 {
+	XtPointer val;
 
-  URMHashTableEntryPtr	hash_entry;
-
-
-  hash_entry = (URMHashTableEntryPtr)
-    hash_find_name (hash_az_hash_table, name);
-
-  if (hash_entry == NULL)
-    {
-      *value_return = NULL;
-      return MrmNOT_FOUND;
-    }
-  else
-    {
-      *value_return = hash_entry->az_value;
-      return MrmSUCCESS;
-    }
-
-}
-
-
-
-/*
-**++
-**  FUNCTIONAL DESCRIPTION:
-**
-**  This routine initializes a hash table.
-**
-**  FORMAL PARAMETERS:
-**
-**	htable		the hash table to initialize
-**	initflag	if TRUE, the table is already initialized
-**
-**  IMPLICIT INPUTS:
-**
-**  IMPLICIT OUTPUTS:
-**
-**      none
-**
-**  FUNCTION VALUE:
-**
-**  SIDE EFFECTS:
-**
-**      none
-**
-**--
-**/
-
-void
-hash_initialize (URMHashTableEntryPtr	*htable,
-		 Boolean		*initflag)
-{
-  int			ndx;	/* loop index */
-
-
-  /*
-   * Initialize only once
-   */
-  if ( *initflag )
-    return;
-  for ( ndx=0 ; ndx<k_hash_table_size ; ndx++ )
-    htable[ndx] = NULL;
-  *initflag = TRUE;
-
-}
-
-
-
-/*
-**++
-**  FUNCTIONAL DESCRIPTION:
-**
-**  This routine searches for a hash table entry of the same name
-**  as its parameters.  If the entry is found, a pointer to the
-**  found hash table entry is returned as the value of the function.
-**  If no entry is found, a NULL pointer is returned.
-**
-**  FORMAL PARAMETERS:
-**
-**	htable		the hash table to search
-**	c_text		pointer to a null terminated string for name
-**
-**  IMPLICIT INPUTS:
-**
-**  IMPLICIT OUTPUTS:
-**
-**      none
-**
-**  FUNCTION VALUE:
-**
-**      a pointer to a hash table entry, or NULL
-**
-**  SIDE EFFECTS:
-**
-**      none
-**
-**--
-**/
-
-URMHashTableEntryPtr
-hash_find_name (URMHashTableEntryPtr	*htable,
-		char			*c_text)
-{
-  int				l_length;
-  URMHashTableEntryPtr	az_current_name;
-  int				l_hash_code;
-  int				l_compare_result;
-
-  if (c_text == NULL) return(NULL);
-
-  /* obtain the hash code for the name */
-
-  l_length = strlen (c_text);
-  l_hash_code = hash_function( l_length, c_text );
-
-  /*
-  **  chain along hash chain looking for symbol - exit loop under 3 condition
-  **        1) come to the end of the chain: name not found
-  **        2) find symbol: return this symbol
-  **        3) find node > symbol: name not found
-  */
-
-  for (az_current_name = htable[ l_hash_code ];
-       az_current_name != NULL;
-       az_current_name = az_current_name->az_next_entry)
-    {
-      l_compare_result = strcmp (c_text, az_current_name->c_text);
-
-      if (l_compare_result == 0)	/* c_text = current name */
-	{
-	  /* found the entry we are looking for */
-
-	  return az_current_name;
+	if (!(val = _XmGetHashEntryIterate(az_hash_table, name, NULL))) {
+		if (value_return) *value_return = NULL;
+		return MrmNOT_FOUND;
 	}
 
-      if (l_compare_result > 0)	/* c_text > current name */
-	{
-	  /* return NULL - name should be before this spot in list */
-
-	  return (URMHashTableEntryPtr) NULL;
-	}
-
-    }
-
-  /* came to end of the list without finding the name */
-
-  return (URMHashTableEntryPtr) NULL;
-}
-
-
-
-/*
-**++
-**  FUNCTIONAL DESCRIPTION:
-**
-**  This routine searches for a name entry of the same name as its parameters.
-**  If the entry is found, a pointer to that entry node is
-**  returned as the value of the function.  If no entry is found, one is
-**  allocated and inserted.  In this case the value of the function is
-**  a pointer to the name entry created.
-**
-**  Name entries are linked off of a hash table.  Those
-**  entries that have the same hash code, are sorted according to the
-**  collating sequence.  Thus the algorithm involves hashing the symbol and
-**  then following the chain for that hash code until one of the following
-**  conditions is met.  1) the identifier is found, then return a pointer
-**  to that entry.  2) come to the end of the chain or a hash table
-**  entry that comes later in the collating sequence than the symbol being
-**  searched for.  In this case the name is inserted just prior to this
-**  point in the chain.
-**
-**  FORMAL PARAMETERS:
-**
-**	htable		the hash table to update
-**	c_text		pointer to a null terminated string for name
-**
-**  IMPLICIT INPUTS:
-**
-**  IMPLICIT OUTPUTS:
-**
-**      htable   may be updated with an additional name
-**
-**  FUNCTION VALUE:
-**
-**      a pointer to a hash table entry
-**
-**  SIDE EFFECTS:
-**
-**      may create a new entry and update the hash table
-**
-**--
-**/
-
-URMHashTableEntryPtr
-hash_insert_name (URMHashTableEntryPtr	*htable,
-		  char			*c_text)
-{
-  int				l_length;
-  URMHashTableEntryPtr	az_previous_name;
-  URMHashTableEntryPtr	az_current_name;
-  URMHashTableEntryPtr	az_new_name;
-  int				l_hash_code;
-  int				l_compare_result;
-
-  /*
-  **  algorithm keeps 2 pointers, one for the previous name and one
-  **  for the current name.  This permits easy insertion of a new name
-  */
-
-
-  /* obtain the hash code of for the name */
-
-  l_length = strlen (c_text);
-  l_hash_code = hash_function( l_length, c_text );
-
-  /*
-  **  chain along hash chain looking for symbol - exit loop under 3 condition
-  **        1) come to the end of the chain: insert new node on end
-  **        2) find symbol: return this symbol
-  **        3) find node > symbol: insert new node prior to current node
-  */
-
-  for (az_current_name = htable[ l_hash_code ],
-	 az_previous_name = (URMHashTableEntryPtr) NULL;
-
-       az_current_name != (URMHashTableEntryPtr) NULL;
-
-       az_previous_name = az_current_name,
-	 az_current_name = az_current_name->az_next_entry)
-    {
-      l_compare_result = strcmp (c_text, az_current_name->c_text);
-
-      if (l_compare_result == 0)	/* c_text = current name */
-	{
-	  /* found the name we are looking for */
-
-	  return az_current_name;
-	}
-
-      if (l_compare_result > 0)	/* c_text > current name */
-	{
-	  /* exit the loop to insert just prior to current name */
-
-	  goto insert_name;
-	}
-
-    }
-
-insert_name:
-
-  /*
-  **	name is not in the table so it must be inserted between the
-  **  az_previous_name and az_current_name entries.
-  */
-
-  /* allocate and initialize the name entry, including the null */
-  az_new_name = (URMHashTableEntryPtr)
-    XtMalloc (sizeof(URMHashTableEntry)+l_length+1);
-
-  az_new_name -> az_value = NULL;
-  memmove(az_new_name->c_text, c_text, l_length + 1);
-
-  /*
-  **  link the name entry into the hash table
-  */
-
-  az_new_name->az_next_entry = az_current_name;
-
-  if (az_previous_name == (URMHashTableEntryPtr) NULL)
-    htable[ l_hash_code ] = az_new_name;
-  else
-    az_previous_name->az_next_entry = az_new_name;
-
-  return az_new_name;
-
-}
-
-
-
-
-/*
-**++
-**  FUNCTIONAL DESCRIPTION:
-**
-**  just like hash_insert_name but removes the item instead
-**--
-*/
-
-URMHashTableEntryPtr
-hash_delete_name (URMHashTableEntryPtr	*htable,
-		  char			*c_text)
-{
-  int				l_length;
-  URMHashTableEntryPtr	az_previous_name;
-  URMHashTableEntryPtr	az_current_name;
-  int				l_hash_code;
-  int				l_compare_result;
-
-  /*
-  **  algorithm keeps 2 pointers, one for the previous name and one
-  **  for the current name.  This permits easy deletion of a name
-  */
-
-
-  /* obtain the hash code of for the name */
-
-  l_length = strlen (c_text);
-  l_hash_code = hash_function( l_length, c_text );
-
-  /*
-  **  chain along hash chain looking for symbol - exit loop under 3 condition
-  **        1) come to the end of the chain: too far; return
-  **        2) find symbol: delete
-  **        3) find node > symbol: too far; return
-  */
-
-  for (az_current_name = htable[ l_hash_code ],
-	 az_previous_name = (URMHashTableEntryPtr) NULL;
-
-       az_current_name != (URMHashTableEntryPtr) NULL;
-
-       az_previous_name = az_current_name,
-	 az_current_name = az_current_name->az_next_entry)
-    {
-      l_compare_result = strcmp (c_text, az_current_name->c_text);
-
-      if (l_compare_result == 0)	/* c_text = current name */
-	{
-	  /* found the name we are looking for */
-	  goto delete_name;
-	}
-
-      if (l_compare_result > 0)	/* c_text > current name */
-	{
-	  /* return NULL - name should be before this spot in list */
-	  return (URMHashTableEntryPtr) NULL;
-	}
-
-    }
-  /* came to end of the list without finding the name */
-  return (URMHashTableEntryPtr) NULL;
-
-delete_name:
-
-  /*
-  **  remove the name entry from the hash table
-  */
-
-  if (az_previous_name == (URMHashTableEntryPtr) NULL)
-    htable[ l_hash_code ] = az_current_name->az_next_entry;
-  else
-    az_previous_name->az_next_entry = az_current_name->az_next_entry;
-
-  XtFree((char*)az_current_name);
-
-  return (URMHashTableEntryPtr) NULL;
-}
-
-/*
-**++
-**  FUNCTIONAL DESCRIPTION:
-**
-**      This procedure is a hashing function.  It takes a length and a
-**	pointer to a value.  Using this value as a string, the function
-**	returns an integer in the range of 0 to sym_k_hash_table_limit-1.
-**
-**  FORMAL PARAMETERS:
-**
-**      l_length	    length of the value in bytes not including null
-**	c_value		    a null terminated string
-**
-**  IMPLICIT INPUTS:
-**
-**      sym_k_hash_table_limit
-**
-**  IMPLICIT OUTPUTS:
-**
-**      none
-**
-**  FUNCTION VALUE:
-**
-**      integer (the hash code) in range 0 to sym_k_hash_table_limit-1
-**
-**  SIDE EFFECTS:
-**
-**      none
-**
-**--
-**/
-
-static int
-hash_function(int	l_length,
-	      char	*c_value)
-{
-#ifdef WORD64
-#define _shift 3
-  static const unsigned int mask[ 8 ] =
-  { 0x00000000000000FF, 0x000000000000FFFF,
-    0x0000000000FFFFFF, 0x00000000FFFFFFFF,
-    0x00000000FFFFFFFF, 0x0000FFFFFFFFFFFF,
-    0x00FFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFFFF, };
-#else
-#define _shift 2
-  static const unsigned int mask[ 4 ] =
-  { 0x000000FF, 0x0000FFFF, 0x00FFFFFF, 0xFFFFFFFF };
-#endif
-  unsigned int    	l_hash_code;
-  unsigned int 	al_value[20];
-  int	 	   	l_limit;
-  int	  	  	l_extra;
-  int	   	 	i;
-
-  /* Don't go past array bounds */
-  if (l_length > (sizeof al_value)) l_length = sizeof(al_value) - 1;
-  l_limit = (l_length-1) >> _shift;	/* divide by wordsize */
-  l_extra = (l_length-1) & _shift;	/* remainder from divide by wordsize */
-
-  memset(al_value, 0, sizeof al_value);
-  strncpy((char *)al_value, c_value, l_length);
-  l_hash_code = 0;
-
-  for (i = 0 ; i < l_limit ; i++)
-    l_hash_code = l_hash_code ^ al_value[ i ];
-
-  l_hash_code = l_hash_code ^ (al_value[ i ] & mask[ l_extra ]);
-
-  /* Make sure result isn't negative */
-  return abs((int)(l_hash_code % k_hash_table_size));
+	if (value_return) *value_return = val;
+	return MrmSUCCESS;
 }
 

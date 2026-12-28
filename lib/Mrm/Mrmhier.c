@@ -355,16 +355,9 @@ Urm__OpenHierarchy (MrmCount			num_files,
  *
  *--
  */
-
-Cardinal
-Urm__CloseHierarchy (MrmHierarchy	hierarchy_id)
+Cardinal Urm__CloseHierarchy(MrmHierarchy hierarchy_id)
 {
-
-  /*
-   *  Local variables
-   */
-  int			ndx ;		/* loop index */
-  URMHashTableEntryPtr	cp, np;         /* for fixing 7303 */
+  MrmCount ndx;
 
   /*
    * validity check the hierarchy, then close all files, deallocate all
@@ -381,28 +374,15 @@ Urm__CloseHierarchy (MrmHierarchy	hierarchy_id)
     if (hierarchy_id->file_list[ndx]->in_memory == FALSE )
       UrmIdbCloseFile (hierarchy_id->file_list[ndx], FALSE) ;
 
-  /* Begin fixing DTS 7303 */
-  if(hierarchy_id->name_registry){
-    for ( ndx=0 ; ndx<k_hash_table_size; ndx++ )
-      if((cp = hierarchy_id->name_registry[ndx]) != NULL)
-	while(cp){
-	  np = cp->az_next_entry;
-	  XtFree((char*)cp);
-	  cp = np;
-	};
-    XtFree ((char*)hierarchy_id->name_registry);
-  }
-  /* End fixing DTS 7303 */
-
-  XtFree ((char*)hierarchy_id->file_list);
+  _XmFreeHashTable(hierarchy_id->name_registry);
+  XtFree((XtPointer)hierarchy_id->file_list);
 
   for ( ndx=URMgMin ; ndx<=URMgMax ; ndx++ )
-    XtFree ((char*)hierarchy_id->grp_ids[ndx]) ;
+    XtFree((XtPointer)hierarchy_id->grp_ids[ndx]);
 
   hierarchy_id->validation = 0;
-  XtFree ((char*)hierarchy_id) ;
-  return MrmSUCCESS ;
-
+  XtFree((XtPointer)hierarchy_id);
+  return MrmSUCCESS;
 }
 
 /*
@@ -518,54 +498,20 @@ Cardinal UrmHGetIndexedResource(MrmHierarchy hierarchy_id,
  *
  *--
  */
-
-Cardinal
-Urm__RegisterNamesInHierarchy (MrmHierarchy		hierarchy_id,
-			       String			*names,
-			       XtPointer			*values,
-			       MrmCount			num_cb)
+Cardinal Urm__RegisterNamesInHierarchy(MrmHierarchy hierarchy_id,
+                                       String *names,
+                                       XtPointer *values,
+                                       MrmCount num_cb)
 {
+	MrmCount i;
 
-  URMHashTableEntryPtr	*name_table;
-  Boolean		inited = FALSE;
-  int			ndx;
-  URMHashTableEntryPtr	hash_entry;
-  char			*current_name;
-  char			*current_value;
+	if (!(hierarchy_id->name_registry))
+		hierarchy_id->name_registry = _XmAllocHashTable(k_hash_table_size, XmHashCompareString, XmHashString);
 
-
-  /*
-   * Make sure the hash table is initialized
-   */
-  name_table = hierarchy_id->name_registry;
-  if ( name_table == NULL )
-    {
-      name_table = (URMHashTableEntryPtr *)
-	XtMalloc(sizeof(URMHashTableEntryPtr)*k_hash_table_size);
-      /* Begin fixing DTS 7303 */
-      for ( ndx=0 ; ndx<k_hash_table_size; ndx++ )
-	name_table[ndx] = NULL;
-      /* End fixing DTS 7303 */
-      hierarchy_id->name_registry = name_table;
-      hash_initialize (name_table, &inited);
-    }
-
-  /*
-   * Store each name-value pair in the hash table.
-   */
-  for (ndx = 0 ; ndx < num_cb ; ndx++)
-    {
-      current_name = names [ndx];
-      current_value = values [ndx];
-      hash_entry = (URMHashTableEntryPtr)
-	hash_insert_name (name_table, current_name);
-      hash_entry->az_value = current_value;
-    }
-
-  return MrmSUCCESS;
-
+	for (i = 0; i < num_cb; i++)
+		_XmAddHashEntry(hierarchy_id->name_registry, names[i], values[i]);
+	return MrmSUCCESS;
 }
-
 
 /*
  *++
@@ -596,39 +542,20 @@ Urm__RegisterNamesInHierarchy (MrmHierarchy		hierarchy_id,
  *
  *--
  */
-
-Cardinal
-Urm__LookupNameInHierarchy (MrmHierarchy	hierarchy_id,
-			    String		name,
-			    XtPointer		*value_return)
+Cardinal Urm__LookupNameInHierarchy(MrmHierarchy hierarchy_id,
+                                    String name,
+                                    XtPointer *value_return)
 
 {
+	XtPointer val;
 
-  URMHashTableEntryPtr	*name_table;
-  URMHashTableEntryPtr	hash_entry;
+	/* If we don't have it, defer to the global table */
+	if (!hierarchy_id || !(val = _XmGetHashEntryIterate(hierarchy_id->name_registry, name, NULL)))
+		return Urm__WCI_LookupRegisteredName(name, value_return);
 
-
-  /*
-   * Look up in hierarchy first (if there is a registry)
-   */
-  name_table = hierarchy_id->name_registry;
-  if ( name_table != NULL )
-    {
-      hash_entry = (URMHashTableEntryPtr) hash_find_name (name_table, name);
-      if (hash_entry != NULL)
-	{
-	  *value_return = hash_entry->az_value;
-	  return MrmSUCCESS;
-	}
-    }
-
-  /*
-   * Fall back on global table
-   */
-  return Urm__WCI_LookupRegisteredName (name, value_return);
-
+	if (value_return) *value_return = val;
+	return MrmSUCCESS;
 }
-
 
 /*
  *++

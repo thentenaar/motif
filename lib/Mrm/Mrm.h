@@ -27,6 +27,7 @@
 #include <Mrm/MrmPublic.h>
 #include <Xm/Xm.h>			/* XmString definition */
 #include <Xm/XmosP.h>
+#include <Xm/HashI.h>
 
 /*
  * This is the internal file used throughout URM for literal and
@@ -415,14 +416,6 @@ typedef struct
  */
 #define k_hash_table_size	(127)
 
-typedef struct _URMHashTableEntry
-{
-    char		*az_value;	/* value associated with this name */
-    struct _URMHashTableEntry
-			*az_next_entry;	/* next entry on hash chain */
-    char		c_text[1];	/* text of the name */
-} URMHashTableEntry, *URMHashTableEntryPtr;
-
 /*
  * Low level file information.
  *
@@ -510,8 +503,7 @@ typedef struct MrmHierarchyDescStruct {
 						   resource group */
 	IDBFile		*grp_ids[URMgVecSize] ;	/* vectors of file ids by
 						   resource group */
-	URMHashTableEntryPtr
-			*name_registry;		/* to register names */
+	XmHashTable name_registry; /* to register names */
 } MrmHierarchyDesc;
 
 
@@ -1574,10 +1566,6 @@ extern Cardinal Urm__WCI_UnregisterName(String name);
 extern Cardinal Urm__WCI_LookupClassDescriptor(String class_name, WCIClassDescPtr *class_return);
 extern WidgetClass Urm__WCI_GetClRecOfName(String clname);
 extern Cardinal Urm__WCI_LookupRegisteredName(String name, XtPointer *value_return);
-extern void hash_initialize(URMHashTableEntryPtr *htable, Boolean *initflag);
-extern URMHashTableEntryPtr hash_find_name(URMHashTableEntryPtr *htable, char *c_text);
-extern URMHashTableEntryPtr hash_insert_name(URMHashTableEntryPtr *htable , char *c_text);
-extern URMHashTableEntryPtr hash_delete_name(URMHashTableEntryPtr *htable, char *c_text);
 
 /* mrmwcrw.c */
 extern Cardinal UrmCreateWidgetTree(URMResourceContextPtr context_id,
