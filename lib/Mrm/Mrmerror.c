@@ -168,37 +168,31 @@ Cardinal Urm__UT_Error(const char *module,
                        URMResourceContextPtr context_id,
                        Cardinal status)
 {
-  char msg[1024];	/* error message */
+	int sz;
+	char *msg;
 
+	(void)file_id;
+	(void)context_id;
 
-  /*
-   * construct error message
-   */
+	sz = snprintf(NULL, 0, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status));
+	msg = XtMalloc(sz + 1);
+	snprintf(msg, sz + 1, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status));
 
-  /* Old form
-   * sprintf (msg, "%s detected error %s - %s", module, error,
-   *	      Urm__UT_UrmCodeString(status)) ;
-   */
-  sprintf (msg, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status)) ;
+	/* Print or save the message depending on the reporting style */
+	urm__latest_error_code = status;
 
-  /*
-   * Print or save the message depending on the reporting style
-   */
-  urm__latest_error_code = status ;
+	switch (urm__err_out) {
+	case URMErrOutMemory:
+		if (urm__latest_error_msg) XtFree(urm__latest_error_msg);
+		urm__latest_error_msg = msg;
+		break;
+	case URMErrOutStdout:
+	default:
+		XtWarning(msg);
+		XtFree(msg);
+	}
 
-  switch ( urm__err_out )
-    {
-    case URMErrOutMemory:
-      if ( urm__latest_error_msg != NULL )
-	XtFree (urm__latest_error_msg) ;
-      urm__latest_error_msg = (String) XtMalloc (strlen(msg)+1) ;
-      strcpy (urm__latest_error_msg, msg) ;
-      return status ;
-    case URMErrOutStdout:
-    default:
-      XtWarning (msg) ;
-      return status ;
-    }
+	return status;
 }
 
 /*
@@ -249,7 +243,7 @@ Urm__UT_SetErrorReport (MrmCode report_type)
 }
 
 
-
+
 /*
  *++
  *
@@ -279,7 +273,7 @@ Urm__UT_LatestErrorCode (void)
 }
 
 
-
+
 /*
  *++
  *
@@ -310,7 +304,7 @@ Urm__UT_LatestErrorMessage (void)
 }
 
 
-
+
 /*
  *++
  *
