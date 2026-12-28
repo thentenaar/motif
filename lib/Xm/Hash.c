@@ -1,5 +1,4 @@
-/* $XConsortium: Hash.c /main/6 1995/10/25 20:06:11 cde-sun $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,9 +20,9 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $XConsortium: Hash.c /main/6 1995/10/25 20:06:11 cde-sun $ */
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -34,8 +33,6 @@
 #endif
 
 #include <string.h>
-#include <assert.h>
-
 #include <Xm/Ext.h>
 #include "XmI.h"
 #include "HashI.h"
@@ -203,11 +200,13 @@ _XmAllocHashTable(Cardinal size_hint, XmHashCompareProc cproc,
   return(table);
 }
 
-void
-_XmFreeHashTable(XmHashTable table)
+void _XmFreeHashTable(XmHashTable table)
 {
-  int i;
+  Cardinal i;
   XmHashBucket bucket, next;
+
+  if (!table)
+    return;
 
   for(i = 0; i < table -> size; i++) {
     bucket = table -> buckets[i];
@@ -222,14 +221,14 @@ _XmFreeHashTable(XmHashTable table)
   XtFree((char*) table);
 }
 
-void
-_XmResizeHashTable(XmHashTable table, Cardinal new_size)
+void _XmResizeHashTable(XmHashTable table, Cardinal new_size)
 {
-  int i, index;
-  int oldsize;
+  Cardinal i = 0, index;
+  Cardinal oldsize;
   XmHashBucket current, last, next, new_h;
 
-  i = 0;
+  if (!table)
+    return;
 
   /* Search size_table for size which is bigger than size_hint */
   while(size_table[i] != 0 &&
@@ -313,14 +312,13 @@ _XmGetHashEntryIterate(XmHashTable table, XmHashKey key, XtPointer *iterator)
   return(NULL);
 }
 
-void
-_XmAddHashEntry(XmHashTable table, XmHashKey key, XtPointer value)
+void _XmAddHashEntry(XmHashTable table, XmHashKey key, XtPointer value)
 {
   int hash;
   XmHashValue index;
   XmHashBucket entry;
 
-  if (!key) return;
+  if (!table || !key) return;
   hash = table -> hasher(key);
   index = hash % table -> size;
 
@@ -333,13 +331,12 @@ _XmAddHashEntry(XmHashTable table, XmHashKey key, XtPointer value)
   table -> count++;
 }
 
-XtPointer
-_XmRemoveHashEntry(XmHashTable table, XmHashKey key)
+XtPointer _XmRemoveHashEntry(XmHashTable table, XmHashKey key)
 {
   XmHashValue index;
   XmHashBucket entry, last = NULL;
 
-  if (!key) return NULL;
+  if (!table || !key) return NULL;
   index = (table -> hasher(key)) % table -> size;
 
   entry = table -> buckets[index];
@@ -362,13 +359,12 @@ _XmRemoveHashEntry(XmHashTable table, XmHashKey key)
   return(NULL);
 }
 
-XtPointer
-_XmRemoveHashIterator(XmHashTable table, XtPointer *iterator)
+XtPointer _XmRemoveHashIterator(XmHashTable table, XtPointer *iterator)
 {
   XmHashValue index;
   XmHashBucket entry, current, last = NULL;
 
-  if (! iterator) return(NULL);
+  if (!table || !iterator) return NULL;
 
   entry = (XmHashBucket) *iterator;
 
@@ -395,16 +391,14 @@ _XmRemoveHashIterator(XmHashTable table, XtPointer *iterator)
   return(NULL);
 }
 
-Cardinal
-_XmHashTableCount(XmHashTable table)
+Cardinal _XmHashTableCount(XmHashTable table)
 {
-  return(table -> count);
+	return table->count;
 }
 
-Cardinal
-_XmHashTableSize(XmHashTable table)
+Cardinal _XmHashTableSize(XmHashTable table)
 {
-  return(table -> size);
+	return table->size;
 }
 
 /****************************************************************/
@@ -413,11 +407,13 @@ _XmHashTableSize(XmHashTable table)
 /* code using hash tables.					*/
 /****************************************************************/
 
-void
-_XmMapHashTable(XmHashTable table, XmHashMapProc proc, XtPointer client_data)
+void _XmMapHashTable(XmHashTable table, XmHashMapProc proc, XtPointer client_data)
 {
-  int i;
+  Cardinal i;
   XmHashBucket entry, next;
+
+  if (!table)
+    return;
 
   for(i = 0; i < table -> size; i++) {
     entry = table -> buckets[i];
@@ -452,7 +448,7 @@ NewBucket(void)
     for(i = 0; i < NUMBUCKETS; i++) buckets[i].next = &buckets[i+1];
 
     /* The last points to nothing */
-    buckets[NUMBUCKETS - 1].next = (XmHashBucket) NULL;
+    buckets[NUMBUCKETS - 1].next = NULL;
 
     FreeBucketList = buckets;
   }
@@ -476,17 +472,10 @@ FreeBucket(XmHashBucket b)
 void
 _XmPrintHashTable(XmHashTable table)
 {
-  int i, max, total_in_use;
-  int count;
+  Cardinal i, max = 0, total_in_use = 0, count;
   XmHashBucket entry;
 
-  max = 0;
-  total_in_use = 0;
-
-  printf("size %d hash function %lx compare function %lx\n",
-	 table->size, (unsigned long) table->hasher,
-	 (unsigned long) table->compare);
-
+  printf("size %u\n", table->size);
   for (i = 0; i < table -> size; i++) {
     entry = table -> buckets[i];
     count = 0;
@@ -498,11 +487,11 @@ _XmPrintHashTable(XmHashTable table)
     if (count > max) max = count;
   }
 
-  printf("total entries %d\n", table -> count);
-  printf("total bucket chains in use %d or %d percent\n", total_in_use,
-	 (total_in_use * 100)/table -> size);
-  printf("bucket chain length %d average / %d max\n",
-	 table -> count / total_in_use, max);
+  printf("total entries %u\n", table->count);
+  printf("total bucket chains in use %u or %u percent\n", total_in_use,
+	 (total_in_use * 100) / MAX(1, table->size));
+  printf("bucket chain length %u average / %u max\n",
+	 table -> count / MAX(1, total_in_use), max);
 }
 
 #endif
