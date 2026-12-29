@@ -1938,6 +1938,20 @@ static unsigned int ones(unsigned long n) {
 #endif
 }
 
+#if HAVE_SYS_SHM_H
+static volatile int have_shm = 1;
+
+/**
+ * Catch X errors around XShmAttach and cease trying shm if we have
+ * a failure.
+ */
+static int shm_handler(Display *dpy, XErrorEvent *event)
+{
+	have_shm = 0;
+	return 0;
+}
+#endif
+
 /**
  * Simple scaling / rendering to a Drawable (most likely a Pixmap.)
  */
@@ -1955,6 +1969,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 	int psz, x, y, ox, oy, r, g, b, a;
 
 #if HAVE_SYS_SHM_H
+	XErrorHandler old_handler;
 	XShmSegmentInfo shminfo;
 #endif
 
@@ -1973,7 +1988,7 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 
 #if HAVE_SYS_SHM_H
 	/* If we have the shared memory extention, use it */
-	if (XShmQueryExtension(display)) {
+	if (XShmQueryExtension(display) && have_shm) {
 		dest_image = XShmCreateImage(display, vis, depth, ZPixmap, NULL,
 		                             &shminfo, dw, dh);
 		shminfo.readOnly = False;
@@ -1982,9 +1997,13 @@ static void render_image(Screen *screen, Display *display, Drawable d,
 		if (shminfo.shmid != -1) {
 			if ((shminfo.shmaddr = shmat(shminfo.shmid, NULL, 0)) != (char *)-1) {
 				dest_image->data = shminfo.shmaddr;
+				XSync(display, False);
+				old_handler = XSetErrorHandler(shm_handler);
 				XShmAttach(display, &shminfo);
 				XSync(display, False);
-				is_shared = True;
+				XSetErrorHandler(old_handler);
+				if (!(is_shared = !!have_shm))
+					XDestroyImage(dest_image);
 			}
 
 			/* The shared segment will be removed when everyone detaches */
