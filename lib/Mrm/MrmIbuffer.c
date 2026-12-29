@@ -174,7 +174,7 @@ Idb__BM_InitBufferVector (void)
       bufptr->activity = 0 ;
       bufptr->access = 0 ;
       bufptr->cur_file = NULL ;
-      bufptr->modified = FALSE ;
+      bufptr->modified = False;
       bufptr->IDB_record = NULL ;
     }
 
@@ -372,20 +372,15 @@ Idb__BM_MarkActivity (IDBRecordBufferPtr	buffer)
  *
  *--
  */
-
-Cardinal
-Idb__BM_MarkModified (IDBRecordBufferPtr	buffer)
-
+Cardinal Idb__BM_MarkModified(IDBRecordBufferPtr buffer)
 {
   if ( ! Idb__BM_Valid(buffer) )
     return Urm__UT_Error("Idb__BM_MarkModified", _MrmMMsg_0002, MrmNOT_VALID);
 
   buffer->activity = idb__buffer_activity_count++ ;
-  buffer->modified = TRUE ;
+  buffer->modified = True;
   return MrmSUCCESS ;
 }
-
-
 
 /*
  *++
@@ -493,7 +488,7 @@ Idb__BM_GetRecord (IDBFile                     file_id,
     if ((*buffer_return)->IDB_record->header.validation == IDBRecordHeaderValid)
       {
 	/* must be a file needing byte swapping */
-	file_id->byte_swapped = TRUE;
+	file_id->byte_swapped = True;
 	Idb__BM_SwapRecordBytes (*buffer_return);
 	Idb__BM_MarkActivity (*buffer_return);
 	return MrmSUCCESS ;
@@ -575,9 +570,9 @@ Idb__BM_InitRecord (IDBFile                     file_id,
   (*buffer_return)->IDB_record->header.record_num = record ;
   (*buffer_return)->IDB_record->header.record_type = type ;
 
-  (*buffer_return)->access	= file_id->access ;
-  (*buffer_return)->cur_file	= file_id ;
-  (*buffer_return)->modified	= TRUE ;
+  (*buffer_return)->access   = file_id->access;
+  (*buffer_return)->cur_file = file_id;
+  (*buffer_return)->modified = True;
 
   Idb__BM_MarkActivity (*buffer_return) ;
 
@@ -589,10 +584,8 @@ Idb__BM_InitRecord (IDBFile                     file_id,
   /*
    * Successfully initialized
    */
-  return MrmSUCCESS ;
-
+  return MrmSUCCESS;
 }
-
 
 /*
  *++
@@ -712,7 +705,7 @@ Idb__BM_Decommit (IDBRecordBufferPtr		buffer)
   if ( ! Idb__BM_Valid(buffer) )
     return Urm__UT_Error("Idb__BM_Decommit", _MrmMMsg_0002, MrmNOT_VALID);
 
-  if ((buffer->access == URMWriteAccess) && (buffer->modified == TRUE))
+  if ((buffer->access == URMWriteAccess) && buffer->modified)
     {
       result = Idb__FU_PutBlock (buffer->cur_file->lowlevel_id,
 				 buffer->IDB_record->header.record_num,
@@ -722,13 +715,11 @@ Idb__BM_Decommit (IDBRecordBufferPtr		buffer)
 
       buffer->cur_file->put_count++ ;
       buffer->activity = 0;
-      buffer->modified = FALSE;
+      buffer->modified = False;
     }
 
   return MrmSUCCESS;
-
 }
-
 
 /*
  *++

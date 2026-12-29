@@ -1,4 +1,4 @@
-/* 
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,10 +19,12 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/ 
+ */
 
 #ifndef idb_h
 #define	idb_h	1
+
+#include <X11/Intrinsic.h>
 
 /*
  * This file defines the constants and structs required by the URM
@@ -38,12 +40,12 @@
  * IDB literals
  */
 
-
+
 /*
  * Primitive typedefs
  */
 
-
+
 /*
  * A data pointer. Consists of a record number (of a data record) and an
  * offset in the record to the data entry.
@@ -154,7 +156,7 @@ typedef struct {
 #define	IDBOverflowDataHdrSize	(sizeof(IDBOverflowData) - sizeof(char))
 
 
-
+
 /*
  * File record definitions
  *
@@ -206,7 +208,7 @@ typedef struct {
 } IDBDummyRecord, *IDBDummyRecordPtr ;
 
 
-
+
 /*
  * IDB header record definition
  *
@@ -294,7 +296,7 @@ typedef struct {
 #define	IDBHeaderRecordNumber	1
 
 
-
+
 /*
  * Index leaf record definition
  *
@@ -317,7 +319,7 @@ typedef struct {
  * contains fixed-length entries, with the key strings being allocated
  * at the bottom of the record. The vector grows down from the top and
  * the string heap up from the bottom as entries are added, until the
- * record fills. 
+ * record fills.
  */
 
 /*
@@ -373,7 +375,7 @@ typedef struct {
 #define	IDBIndexLeafFreeMax	(IDBRecordSize - sizeof(IDBIndexLeafHdr))
 
 
-
+
 /*
  * Index B-tree node record definition
  *
@@ -440,7 +442,7 @@ typedef struct {
 				+ sizeof(IDBRecordNumber))
 
 
-
+
 /*
  * Resource ID record
  *
@@ -480,7 +482,7 @@ typedef struct {
 #define	IDBridPtrVecMax		(IDBridFreeMax / sizeof(IDBDataPointer))
 
 
-
+
 /*
  * Data record
  *
@@ -533,8 +535,6 @@ typedef struct {
 #define	IDBDataSimpleMax	(IDBDataFreeMax - IDBSimpleDataHdrSize)
 #define	IDBDataOverflowMax	(IDBDataFreeMax - IDBOverflowDataHdrSize)
 
-
-
 /*
  * In-memory definitions
  *
@@ -566,7 +566,7 @@ typedef struct {
 					   moldiest buffer */
 	IDBFile		cur_file ;	/* file which currently owns buffer */
 	MrmCode		access ;	/* URMReadAccess or URMWriteAccess */
-	MrmCode		modified ;	/* t if buffer has been modified */
+	Boolean		modified ;	/* t if buffer has been modified */
 	IDBDummyRecord	*IDB_record ;	/* record in buffer */
 } IDBRecordBuffer, *IDBRecordBufferPtr ;
 
@@ -583,4 +583,3 @@ typedef struct {
 #define _IdbBufferRecordNumber(bufptr) ((bufptr)->IDB_record->header.record_num)
 
 #endif /* idb_h */
-/* DON'T ADD STUFF AFTER THIS #endif */
