@@ -286,28 +286,22 @@ Urm__CW_ReadBitmapFile (String			filename,
 			Pixmap			*pixmap,
 			Widget			parent)
 {
-  int		depth;
-  char		err_msg[300];
+  int depth;
 
   /*
   **  Create a pixmap from a X bitmap file specification
   */
   depth = parent ? parent->core.depth : DefaultDepthOfScreen(screen);
-
   *pixmap = XmGetPixmapByDepth(screen, filename, fgint, bgint, depth);
 
   if (*pixmap == XmUNSPECIFIED_PIXMAP)
     {
       pixmap = 0;
-      sprintf (err_msg, _MrmMMsg_0033, filename);
-      return Urm__UT_Error("UrmReadBitmapFile", err_msg, MrmFAILURE);
+      return Urm__UT_Errorf("UrmReadBitmapFile", MrmFAILURE, _MrmMMsg_0033, filename);
     }
 
   return MrmSUCCESS;
 }
-
-
-
 
 /*
  *++
@@ -1080,8 +1074,6 @@ Urm__RealizeColorTable (Screen			*screen,
   RGMColorTableEntryPtr	citem;		/* color table entry */
   Colormap		cmap;		/* default color map */
   int			depth;		/* # planes in screen */
-  char			err_msg[300];
-
 
   /*
    * Load the foreground and background pixel values.
@@ -1117,15 +1109,10 @@ Urm__RealizeColorTable (Screen			*screen,
 		     the color allocation failed and we've
 		     substituted the fallback color. We still
 		     want a warning, though */
-		  if (result == MrmPARTIAL_SUCCESS) {
-		    sprintf (err_msg, _MrmMMsg_0038,
-			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
-		  } else {
-		    sprintf (err_msg, _MrmMMsg_0038,
-			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
-		  }
+		  if (result == MrmPARTIAL_SUCCESS)
+		    result = MrmSUCCESS;
+		  return Urm__UT_Errorf("Urm__RealizeColorTable", result,
+		                        _MrmMMsg_0038, citem->color_item.cptr->desc.name);
 		}
 		break;
 	      case URMColorDescTypeRGB:
@@ -1137,22 +1124,17 @@ Urm__RealizeColorTable (Screen			*screen,
 		     the color allocation failed and we've
 		     substituted the fallback color. We still
 		     want a warning, though */
-		  if (result == MrmPARTIAL_SUCCESS) {
-		    sprintf (err_msg, _MrmMMsg_0038,
-			     citem->color_item.cptr->desc.name);
-		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
-		  } else {
-		    sprintf (err_msg, _MrmMMsg_0039,
-			     citem->color_item.cptr->desc.rgb.red,
-			     citem->color_item.cptr->desc.rgb.green,
-			     citem->color_item.cptr->desc.rgb.blue) ;
-		    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
-		  }
+		  if (result == MrmPARTIAL_SUCCESS)
+		    return Urm__UT_Errorf("Urm__RealizeColorTable", MrmSUCCESS, _MrmMMsg_0038, citem->color_item.cptr->desc.name);
+
+		  return Urm__UT_Errorf("Urm__RealizeColorTable", result, _MrmMMsg_0039,
+		                        citem->color_item.cptr->desc.rgb.red,
+		                        citem->color_item.cptr->desc.rgb.green,
+		                        citem->color_item.cptr->desc.rgb.blue);
 		}
 		break;
 	      default:
-		strcpy(err_msg, _MrmMMsg_0040);
-		return Urm__UT_Error("Urm__RelizeColorTable", err_msg, MrmFAILURE);
+		return Urm__UT_Error("Urm__RelizeColorTable", _MrmMMsg_0040, MrmFAILURE);
 	      }
 	    break;
 	  case URMColorMonochromeForeground:
@@ -1164,9 +1146,8 @@ Urm__RealizeColorTable (Screen			*screen,
 	      ctable->item[URMColorTableBG].color_pixel;
 	    break;
 	  default:
-	    sprintf (err_msg, _MrmMMsg_0041,
-		     citem->color_item.cptr->mono_state);
-	    return Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
+	    return Urm__UT_Errorf("Urm__RealizeColorTable", result,
+	                          _MrmMMsg_0041, citem->color_item.cptr->mono_state);
 	  }
       else
         {
@@ -1184,15 +1165,11 @@ Urm__RealizeColorTable (Screen			*screen,
 		   the color allocation failed and we've
 		   substituted the fallback color. We still
 		   want a warning, though */
-		if (result == MrmPARTIAL_SUCCESS) {
-		  sprintf (err_msg, _MrmMMsg_0038,
-			   citem->color_item.cptr->desc.name);
-		  return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
-		} else {
-		  sprintf (err_msg, _MrmMMsg_0038,
-			   citem->color_item.cptr->desc.name);
-		  Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
-		}
+		if (result == MrmPARTIAL_SUCCESS)
+		  return Urm__UT_Errorf("Urm__RealizeColorTable", MrmSUCCESS,
+		                        _MrmMMsg_0038, citem->color_item.cptr->desc.name);
+		Urm__UT_Errorf("Urm__RealizeColorTable", result, _MrmMMsg_0038,
+		               citem->color_item.cptr->desc.name);
 	      }
 	      break;
 	    case URMColorDescTypeRGB:
@@ -1204,23 +1181,18 @@ Urm__RealizeColorTable (Screen			*screen,
 		   the color allocation failed and we've
 		   substituted the fallback color. We still
 		   want a warning, though */
-		if (result == MrmPARTIAL_SUCCESS) {
-		  sprintf (err_msg, _MrmMMsg_0038,
-			   citem->color_item.cptr->desc.name);
-		  return Urm__UT_Error("Urm__RealizeColorTable", err_msg, MrmSUCCESS);
-		} else {
-		  sprintf (err_msg, _MrmMMsg_0039,
-			   citem->color_item.cptr->desc.rgb.red,
-			   citem->color_item.cptr->desc.rgb.green,
-			   citem->color_item.cptr->desc.rgb.blue) ;
-		  Urm__UT_Error("Urm__RealizeColorTable", err_msg, result);
-		}
+		if (result == MrmPARTIAL_SUCCESS)
+		  return Urm__UT_Errorf("Urm__RealizeColorTable", MrmSUCCESS,
+		                        _MrmMMsg_0038, citem->color_item.cptr->desc.name);
+		Urm__UT_Errorf("Urm__RealizeColorTable", result, _MrmMMsg_0039,
+		               citem->color_item.cptr->desc.rgb.red,
+		               citem->color_item.cptr->desc.rgb.green,
+		               citem->color_item.cptr->desc.rgb.blue);
 	      }
 	      break;
 	    default:
 	      result = MrmFAILURE;
-	      strcpy(err_msg, _MrmMMsg_0040);
-	      Urm__UT_Error("Urm__RelizeColorTable", err_msg, MrmFAILURE);
+	      Urm__UT_Error("Urm__RelizeColorTable", _MrmMMsg_0040, MrmFAILURE);
 	    }
 	  if ( result != MrmSUCCESS )
             {

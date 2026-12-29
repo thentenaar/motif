@@ -24,6 +24,8 @@
 #define Mrm_H
 
 #define	urm_h	1
+
+#include <stdarg.h>
 #include <Mrm/MrmPublic.h>
 #include <Xm/Xm.h>			/* XmString definition */
 #include <Xm/XmosP.h>
@@ -1204,6 +1206,7 @@ extern Cardinal UrmFreeResourceContext(URMResourceContextPtr context_id);
 
 /* mrmerror.c */
 extern Cardinal Urm__UT_Error(const char *module, const char *error, Cardinal status);
+extern Cardinal Urm__UT_Errorf(const char *module, Cardinal status, const char *fmt, ...);
 extern Cardinal Urm__UT_SetErrorReport(MrmCode report_type);
 extern MrmCode Urm__UT_LatestErrorCode(void);
 extern String Urm__UT_LatestErrorMessage(void);

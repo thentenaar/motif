@@ -111,7 +111,6 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
   IDBFile		file_id = NULL;	/* file containing literal */
   long			val;		/* literal value */
   MrmType		type;		/* literal type */
-  char			err_msg[300];	/* for error messages */
   Boolean		swap_needed = False;
 
   /*
@@ -119,10 +118,7 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
    */
   result = Urm__HGetIndexedLiteral (hierarchy_id, index, context_id, &file_id);
   if ( result != MrmSUCCESS )
-    {
-      sprintf (err_msg, _MrmMMsg_0042, index);
-      return Urm__UT_Error("Urm__FetchLiteral", err_msg, result);
-    }
+    return Urm__UT_Errorf("Urm__FetchLiteral", result, _MrmMMsg_0042, index);
 
   swap_needed = UrmRCByteSwap(context_id) ;
 
@@ -589,7 +585,6 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
   URMPointerListPtr	ctxlist = NULL;	/* save added contexts */
   Cardinal		ndx;		/* loop index */
   RGMColorDescPtr	colorptr;
-  char			err_msg[300] ;
 
   _XmProcessLock();
 
@@ -633,8 +628,7 @@ Cardinal MrmFetchColorLiteral(MrmHierarchy hierarchy_id,
 	 XBlackPixelOfScreen(XDefaultScreenOfDisplay(display)));
       break;
     default:
-      strcpy(err_msg, _MrmMMsg_0040);
-      result = Urm__UT_Error("MrmFetchColorLiteral", err_msg, MrmFAILURE);
+      result = Urm__UT_Error("MrmFetchColorLiteral", _MrmMMsg_0040, MrmFAILURE);
       _XmProcessUnlock();
       return result;
     };

@@ -157,7 +157,6 @@ Urm__OpenHierarchy (MrmCount			num_files,
   URMResourceContextPtr	class_ctx;	/* for class compression table */
   URMResourceContextPtr	resource_ctx;	/* for resource compression table */
   Display		*display;	/* display for XtResolvePathNames */
-  char                 	err_stg[300];
 
 #if XM_MSGCAT
   static Boolean first = True;
@@ -248,17 +247,6 @@ Urm__OpenHierarchy (MrmCount			num_files,
       if ( in_memory == True )
 	{
 	  result = UrmIdbOpenBuffer(uid_buffer, &cur_file) ;
-	  switch ( result )
-	    {
-	    case MrmSUCCESS:
-	      break;
-	    case MrmNOT_VALID:
-	      strcpy(err_stg, _MrmMMsg_0113);
-	      break;
-	    default:
-	      strcpy(err_stg, _MrmMMsg_0114);
-	      break;
-	    }
 	}
       else if ( os_ext_list == NULL )
 	result = I18NOpenFile (display, name_list[file_ndx], NULL, &cur_file) ;
@@ -596,7 +584,6 @@ I18NOpenFile (Display			*display,
    */
   Cardinal		result;		/* function results */
   char			dummy[300];	/* file name (unused) */
-  char			err_stg[300];
 
   /*
    * Use XtResolvePathName.  If the last 4 characters of the file name
@@ -646,10 +633,7 @@ I18NOpenFile (Display			*display,
 				      (XtFilePredicate)NULL);
 
   if (resolvedname == 0)
-    {
-      sprintf (err_stg, _MrmMMsg_0031, name) ;
-      return Urm__UT_Error("I18NOpenFile", err_stg, MrmNOT_FOUND);
-    }
+    return Urm__UT_Errorf("I18NOpenFile", MrmNOT_FOUND, _MrmMMsg_0031, name);
 
   result = UrmIdbOpenFileRead (resolvedname, os_ext, file_id_return, dummy) ;
   switch ( result )
@@ -657,19 +641,13 @@ I18NOpenFile (Display			*display,
     case MrmSUCCESS:
       break;
     case MrmNOT_VALID:
-      sprintf (err_stg, _MrmMMsg_0032, resolvedname) ;
-      break;
+      return Urm__UT_Errorf("I18NOpenFile", MrmNOT_VALID, _MrmMMsg_0032, resolvedname);
     case MrmNOT_FOUND:
     default:
-      sprintf (err_stg, _MrmMMsg_0031, resolvedname) ;
-      break;
+      return Urm__UT_Errorf("I18NOpenFile", result, _MrmMMsg_0031, resolvedname);
     }
 
   XtFree(resolvedname); /* allocated in XtResolvePathName() */
-
-  if (result == MrmSUCCESS)
-    return result;
-  else
-    return Urm__UT_Error("I18NOpenFile", err_stg, result);
+  return result;
 }
 

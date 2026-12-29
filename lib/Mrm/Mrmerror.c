@@ -51,6 +51,7 @@ static char rcsid[] = "$XConsortium: Mrmerror.c /main/13 1996/11/13 14:00:43 drk
  *
  */
 #include <stdio.h>
+#include <stdarg.h>
 #include <Mrm/Mrm.h>
 
 /*
@@ -168,6 +169,7 @@ Cardinal Urm__UT_Error(const char *module, const char *error, Cardinal status)
 	sz = snprintf(NULL, 0, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status));
 	msg = XtMalloc(sz + 1);
 	snprintf(msg, sz + 1, "%s: %s - %s", module, error, Urm__UT_UrmCodeString(status));
+	msg[sz] = '\0';
 
 	/* Print or save the message depending on the reporting style */
 	urm__latest_error_code = status;
@@ -183,6 +185,30 @@ Cardinal Urm__UT_Error(const char *module, const char *error, Cardinal status)
 		XtFree(msg);
 	}
 
+	return status;
+}
+
+/**
+ * Formatted UT_Error routine
+ */
+Cardinal Urm__UT_Errorf(const char *module, Cardinal status, const char *fmt, ...)
+{
+	size_t sz;
+	XtPointer msg;
+	va_list list;
+
+	va_start(list, fmt);
+	sz = vsnprintf(NULL, 0, fmt, list);
+	va_end(list);
+
+	msg = XtMalloc(sz + 1);
+	va_start(list, fmt);
+	vsnprintf(msg, sz + 1, fmt, list);
+	va_end(list);
+
+	*((char *)msg + sz) = '\0';
+	status = Urm__UT_Error(module, msg, status);
+	XtFree(msg);
 	return status;
 }
 

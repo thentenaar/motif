@@ -98,7 +98,6 @@ Idb__BM_SwapRecordBytes (IDBRecordBufferPtr		buffer)
   IDBIndexNodeRecordPtr node_rec;   /* pointer to record type IDBrtIndexNode */
   IDBridMapRecordPtr	ridmap_rec; /* pointer to record type IDBrtRIDMap */
   IDBDataRecordPtr	data_rec;   /* pointer to record type IDBrtData */
-  char			err_msg[300] ;
 
   if ( ! Idb__BM_Valid(buffer) )
     return Urm__UT_Error("Idb__BM_MarkActivity", _MrmMMsg_0002, MrmNOT_VALID);
@@ -206,9 +205,7 @@ Idb__BM_SwapRecordBytes (IDBRecordBufferPtr		buffer)
       break;
 
     default:
-      sprintf(err_msg, _MrmMMsg_0020, idb_header->record_num,
-	      idb_header->record_type);
-      return Urm__UT_Error("Idb__BM_SwapRecordBytes", err_msg, MrmFAILURE);
+      return Urm__UT_Errorf("Idb__BM_SwapRecordBytes", MrmFAILURE, _MrmMMsg_0020, idb_header->record_num, idb_header->record_type);
     }
   return MrmSUCCESS ;
 }
@@ -249,7 +246,6 @@ Urm__SwapRGMCallbackDesc (RGMCallbackDescPtr	callb_desc,
 {
   Cardinal		ndx;	    /* inner loop index */
   RGMResourceDescPtr	res_desc;   /* resource description literal */
-  char			err_msg[300];
 
   swapbytes( callb_desc->validation );
   swapbytes( callb_desc->count );
@@ -286,9 +282,7 @@ Urm__SwapRGMCallbackDesc (RGMCallbackDescPtr	callb_desc,
 	  break;
 	default:
 	  swapbytes( callb_desc->item[ndx].cb_item.datum.offset );
-	  sprintf(err_msg, _MrmMMsg_0021,
-		  callb_desc->item[ndx].cb_item.rep_type, ndx);
-	  return Urm__UT_Error("Urm__SwapRGMCallbackDesc", err_msg, MrmFAILURE);
+	  return Urm__UT_Errorf("Urm__SwapRGMCallbackDesc", MrmFAILURE, _MrmMMsg_0021, callb_desc->item[ndx].cb_item.rep_type, ndx);
 	  break;
 	}
     }
@@ -333,7 +327,6 @@ Urm__SwapRGMWidgetRecord(RGMWidgetRecordPtr	widget_rec)
   Cardinal		ndx;	   	/* loop index */
   IDBridDesc	  	*idb_rid_ptr;
   void			*offset;     	/* generic offset pointer */
-  char			err_msg[300];
 
   /* Swap the main part of the widget record */
 
@@ -427,9 +420,7 @@ Urm__SwapRGMWidgetRecord(RGMWidgetRecordPtr	widget_rec)
 	    case MrmRtypeKeysym:
 	    case MrmRtypeWideCharacter:
 	    case MrmRtypeFontSet:
-	      sprintf(err_msg,_MrmMMsg_0022,
-		      arg_list->args[ndx].arg_val.rep_type);
-	      return Urm__UT_Error("Urm__SwapRGMWidgetRecord", err_msg, MrmFAILURE);
+	      return Urm__UT_Errorf("Urm__SwapRGMWidgetRecord", MrmFAILURE, _MrmMMsg_0022, arg_list->args[ndx].arg_val.rep_type);
 	      break;
 	    }
 	}

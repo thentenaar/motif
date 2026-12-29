@@ -296,8 +296,6 @@ Urm__CW_AppendSVWidgetRef (IDBFile		file_id,
    */
   URMSetValuesDescPtr	svdesc ;	/* new descriptor */
   Cardinal		uncmp_res;	/* function result */
-  char			errmsg[300];
-
 
   /*
    * Initialize the pointer list if required
@@ -325,19 +323,15 @@ Urm__CW_AppendSVWidgetRef (IDBFile		file_id,
       uncmp_res = Urm__UncompressCode (file_id, argtag, &svdesc->tagname);
       if ( uncmp_res != MrmSUCCESS )
 	{
-	  sprintf (errmsg, _MrmMMsg_0108, argtag);
-	  XtFree ((char *)svdesc);
-	  Urm__UT_Error("Urm__CW_AppendSVWidgetRef", errmsg, MrmNOT_FOUND);
+	  XtFree((XtPointer)svdesc);
+	  Urm__UT_Errorf("Urm__CW_AppendSVWidgetRef", MrmNOT_FOUND, _MrmMMsg_0108, argtag);
 	  return;
 	}
     }
   svdesc->done = False;
   svdesc->sv.wname = Urm__UT_AllocString (w_name) ;
   UrmPlistAppendPointer (( URMPointerListPtr)*svlist, (XtPointer) svdesc) ;
-
 }
-
-
 
 /*
  *++
@@ -381,8 +375,6 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
   RGMCallbackDescPtr	cbdesc;		/* Copy of descriptor */
   MrmSize		descsize;	/* Size of descriptor to be copied */
   Cardinal		uncmp_res;	/* function result */
-  char			errmsg[300];
-
 
   /*
    * Initialize the pointer list if required
@@ -410,9 +402,8 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
       uncmp_res = Urm__UncompressCode (file_id, argtag, &svdesc->tagname);
       if ( uncmp_res != MrmSUCCESS )
 	{
-	  sprintf (errmsg, _MrmMMsg_0108, argtag);
-	  XtFree ((char *)svdesc);
-	  Urm__UT_Error("Urm__CW_AppendCBSVWidgetRef", errmsg, MrmNOT_FOUND);
+	  XtFree((XtPointer)svdesc);
+	  Urm__UT_Errorf("Urm__CW_AppendCBSVWidgetRef", MrmNOT_FOUND, _MrmMMsg_0108, argtag);
 	  return;
 	}
     }
@@ -424,8 +415,6 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
   svdesc->sv.callbacks = cbdesc ;
   UrmPlistAppendPointer (( URMPointerListPtr)*svlist, (XtPointer) svdesc) ;
 }
-
-
 
 /*
  *++

@@ -154,7 +154,6 @@ Idb__HDR_GetHeader (IDBFile		file_id)
   IDBHeaderRecordPtr	recptr;		/* header record in buffer */
   IDBHeaderHdrPtr	hdrptr;		/* record header */
   int			ndx;		/* loop index */
-  char			errmsg[300];
   int			file_major, file_minor;	  /* version numbers of file */
   int			db_major, db_minor;	  /* version nums of database */
 
@@ -199,10 +198,7 @@ Idb__HDR_GetHeader (IDBFile		file_id)
    * mismatch if found.
    */
   if (sscanf(hdrptr->db_version, "URM %d.%d", &file_major, &file_minor) != 2)
-    {
-      sprintf(errmsg, _MrmMMsg_0117, hdrptr->db_version);
-      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
-    }
+    return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID, _MrmMMsg_0117, hdrptr->db_version);
 
   {
     /* sscanf() may call ungetc(), which would write the const string. */
@@ -215,18 +211,16 @@ Idb__HDR_GetHeader (IDBFile		file_id)
   if ((file_major > db_major) ||
       ((file_major == db_major) && (file_minor > db_minor)))
     {
-      sprintf (errmsg, _MrmMMsg_0011, hdrptr->db_version, idb__database_version);
-      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
+      return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID, _MrmMMsg_0011,
+                            hdrptr->db_version, idb__database_version);
     }
   else if (db_major > file_major)
     {
-      sprintf(errmsg, _MrmMMsg_0118, idb__database_version, hdrptr->db_version);
-      return Urm__UT_Error("Idb__HDR_GetHeader", errmsg, MrmNOT_VALID);
+      return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID,
+                            _MrmMMsg_0118, idb__database_version, hdrptr->db_version);
     }
   return MrmSUCCESS;
 }
-
-
 
 /*
  *++
