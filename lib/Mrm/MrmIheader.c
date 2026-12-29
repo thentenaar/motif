@@ -60,6 +60,7 @@ static char rcsid[] = "$XConsortium: MrmIheader.c /main/16 1996/11/13 13:56:56 d
  */
 #include <stdio.h>
 #include <string.h>
+#include <Xm/version.h>
 #include <Mrm/MrmAppl.h>
 #include <Mrm/Mrm.h>
 #include <Mrm/IDB.h>
@@ -103,10 +104,7 @@ static char rcsid[] = "$XConsortium: MrmIheader.c /main/16 1996/11/13 13:56:56 d
  * The following defines the database version written into all
  * header records.
  */
-
-static const	char *idb__database_version = URMversion;
-
-
+static const char *idb__database_version = "URM " PACKAGE_VERSION;
 
 /*
  *++
@@ -141,21 +139,14 @@ static const	char *idb__database_version = URMversion;
  *
  *--
  */
-
-Cardinal
-Idb__HDR_GetHeader (IDBFile		file_id)
+Cardinal Idb__HDR_GetHeader(IDBFile file_id)
 {
-
-  /*
-   *  Local variables
-   */
   Cardinal		result;		/* function results */
   IDBRecordBufferPtr	hdrbuf;		/* header record buffer */
   IDBHeaderRecordPtr	recptr;		/* header record in buffer */
   IDBHeaderHdrPtr	hdrptr;		/* record header */
   int			ndx;		/* loop index */
-  int			file_major, file_minor;	  /* version numbers of file */
-  int			db_major, db_minor;	  /* version nums of database */
+  int			file_major, file_minor; /* version numbers of file */
 
   /*
    * Get the header record
@@ -197,27 +188,22 @@ Idb__HDR_GetHeader (IDBFile		file_id)
    * Compare version in header against compiled-in version, flagging
    * mismatch if found.
    */
-  if (sscanf(hdrptr->db_version, "URM %d.%d", &file_major, &file_minor) != 2)
+  if (sscanf(hdrptr->db_version, "URM %d.%d", &file_major, &file_minor) < 2)
     return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID, _MrmMMsg_0117, hdrptr->db_version);
 
-  {
-    /* sscanf() may call ungetc(), which would write the const string. */
-    char *buf = XtMalloc(strlen(idb__database_version) + 1);
-    strcpy(buf, idb__database_version);
-    sscanf(buf, "URM %d.%d", &db_major, &db_minor);
-    XtFree(buf);
-  }
+  /* Old hard-coded values, assume compatibility. */
+  if (file_major == 1 && (file_minor == 1 || file_minor == 2))
+    return MrmSUCCESS;
 
-  if ((file_major > db_major) ||
-      ((file_major == db_major) && (file_minor > db_minor)))
+  /**
+   * If we're older than the database's creator, assume nothing.
+   *
+   * In the inverse case, assume backward compatibility.
+   */
+  if ((file_major > XmVERSION) || ((file_major == XmVERSION) && (file_minor > XmREVISION)))
     {
       return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID, _MrmMMsg_0011,
                             hdrptr->db_version, idb__database_version);
-    }
-  else if (db_major > file_major)
-    {
-      return Urm__UT_Errorf("Idb__HDR_GetHeader", MrmNOT_VALID,
-                            _MrmMMsg_0118, idb__database_version, hdrptr->db_version);
     }
   return MrmSUCCESS;
 }

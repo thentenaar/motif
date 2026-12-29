@@ -98,13 +98,10 @@
  */
 #define MrmResourceUnswapped (unsigned char)128
 
-
 /*
  * URM-wide constants
  */
-
-#define	URMversion		"URM 1.2"
-#define URM1_1version		"URM 1.1"
+#define URM1_1version "URM 1.1"
 
 /*
  * The indexes of the self-encoding compression tables in a UID file. They
@@ -112,7 +109,6 @@
  */
 #define	UilMrmClassTableIndex		">ClassTable"
 #define UilMrmResourceTableIndex	">ResourceTable"
-
 
 /*
  * Resource classes and types
