@@ -1126,7 +1126,7 @@ Urm__CW_CreateArglist (Widget			parent,
     {
       argptr = &argdesc->args[ndx] ;
       reptype = argptr->arg_val.rep_type ;
-      swap_needed = FALSE ;
+      swap_needed = False;
 
       /*
        * Create the value. Some representation types and arguments require
@@ -1187,7 +1187,7 @@ Urm__CW_CreateArglist (Widget			parent,
 	  if (resptr->cvt_type & MrmResourceUnswapped)
 	    {
 	      resptr->cvt_type &= ~MrmResourceUnswapped;
-	      swap_needed = TRUE;
+	      swap_needed = True;
 	    }
 
 	  switch ( resptr->res_group )
@@ -1249,7 +1249,7 @@ Urm__CW_CreateArglist (Widget			parent,
 		  if ( swap_needed )
 		    {
 		      swapbytes( val );
-		      swap_needed = FALSE ;
+		      swap_needed = False;
 		    }
 		  break;
 		case MrmRtypeFontList:
@@ -1273,7 +1273,7 @@ Urm__CW_CreateArglist (Widget			parent,
 		  if ( swap_needed )
 		    {
 		      swapbytes( val );
-		      swap_needed = FALSE ;
+		      swap_needed = False;
 		    }
 		  _MrmOSIEEEFloatToHost( (float *) &val );
 		  break;
@@ -1281,7 +1281,7 @@ Urm__CW_CreateArglist (Widget			parent,
 		  if ( swap_needed )
 		    {
 		      swapdouble( *(double *)val );
-		      swap_needed = FALSE ;
+		      swap_needed = False;
 		    }
 		  _MrmOSIEEEDoubleToHost( (double *) val );
 		  break;
@@ -1724,7 +1724,7 @@ Urm__CW_FixupValue (long			val,
 	      XmStringUnserialize((unsigned char *)bufptr +
 					vecptr->item[fixndx].text_item.offset);
 	}
-      *swap_needed = FALSE;
+      *swap_needed = False;
       break ;
 
       /* BEGIN OSF Fix CR 4859 */
@@ -1747,7 +1747,7 @@ Urm__CW_FixupValue (long			val,
       else
 	wcstr_r[str_size] = (wchar_t)0L;
       wcharentry->pointer = (XtPointer)wcstr_r;
-      *swap_needed = FALSE;
+      *swap_needed = False;
       break;
 
       /* END OSF Fix CR 4859 */
@@ -1763,7 +1763,7 @@ Urm__CW_FixupValue (long			val,
 	bufptr+fontitem->cset.cs_offs;
       fontitem->font.font = (String)
 	bufptr+fontitem->font.font_offs;
-      *swap_needed = FALSE;
+      *swap_needed = False;
       break;
     case MrmRtypeFontList:
       if (strcmp(file_id->db_version, URM1_1version) <= 0)
@@ -1812,7 +1812,7 @@ Urm__CW_FixupValue (long			val,
 		bufptr+fontitem->font.font_offs;
 	    }
 	}
-      *swap_needed = FALSE;
+      *swap_needed = False;
       break ;
     case MrmRtypeHorizontalInteger:
     case MrmRtypeVerticalInteger:
@@ -1824,7 +1824,7 @@ Urm__CW_FixupValue (long			val,
 	  {
 	    swapbytes( unitsvalue->value );
 	    swapbytes( unitsvalue->units );
-	    *swap_needed = FALSE;
+	    *swap_needed = False;
 	  }
       }
     break ;
@@ -3015,7 +3015,7 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
   IDBFile		act_file ;	/* file from which literals read */
   char			err_msg[300] ;
   int			vec_size ;
-  Boolean		swap_needed = FALSE ;
+  Boolean		swap_needed = False;
 
   /*
    * Fixup pointers as required. Read the color table if it is a resource.
@@ -3033,7 +3033,7 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
          swapbytes( iconptr->annex1 );
          swapbytes( iconptr->color_table.ctoff );
          swapbytes( iconptr->pixel_data.pdoff );
-         swap_needed = TRUE;
+         swap_needed = True;
         }
       else
         { /* CR9259 */
@@ -3079,7 +3079,7 @@ Urm__CW_LoadIconImage (RGMIconImagePtr		iconptr ,
     { if ( Urm__SwapValidation(ctable->validation) == URMColorTableValid )
         {	swapbytes( ctable->validation );
             swapbytes( ctable->count );
-            swap_needed = TRUE;
+            swap_needed = True;
         }
       else
         {
@@ -3198,7 +3198,7 @@ Urm__CW_FixupCallback (Widget			parent ,
   Widget		ref_id ;	/* referenced widget id */
   int			vec_size ;
   RGMFontListPtr	fontlist;	/* for converting old style fontlist */
-  Boolean		swap_needed = FALSE;
+  Boolean		swap_needed = False;
 
   /*
    * Loop through all the items in the callback list
@@ -3244,7 +3244,7 @@ Urm__CW_FixupCallback (Widget			parent ,
 	      result = Urm__CW_FindWRef(wref_id, ref_name, &ref_id) ;
 	      if ( result == MrmSUCCESS ) tag_val = (long)ref_id;
 	      else {	/* Save to resolve later */
-		itmptr->runtime.resolved = FALSE;
+		itmptr->runtime.resolved = False;
 		itmptr->runtime.wname = Urm__UT_AllocString(ref_name);
 		tag_val = 0L;
 		unres_ref_count++;
@@ -3295,7 +3295,7 @@ Urm__CW_FixupCallback (Widget			parent ,
 
 	      Urm__CW_SafeCopyValue (&tag_val, reptype, cblist,
 				     vec_count, vec_size) ;
-	      itmptr->runtime.resolved = TRUE;
+	      itmptr->runtime.resolved = True;
 	      break ;
 	    default:
 	      return Urm__UT_Error("Urm__CW_FixupCallback", _MrmMMsg_0063, MrmFAILURE);
@@ -3309,7 +3309,7 @@ Urm__CW_FixupCallback (Widget			parent ,
 	    (parent, &tag_val, reptype, (MrmType)0, XtDisplay(parent),
 	     hierarchy_id, NULL) ;
 	  Urm__CW_SafeCopyValue (&tag_val, reptype, cblist, 0, 0) ;
-	  itmptr->runtime.resolved = TRUE;
+	  itmptr->runtime.resolved = True;
 	  break ;
         }
 

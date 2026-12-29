@@ -188,7 +188,7 @@ Idb__RID_EnterItem (IDBFile			file_id,
  *
  *	file_id		Open IDB file in which to write entry
  *	resource_id	Entry's resource id
- *	signal_null	if TRUE, signal error on null data entry
+ *	signal_null	if True, signal error on null data entry
  *	entry_return	To return data pointer for data
  *
  *  IMPLICIT INPUTS:

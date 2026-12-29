@@ -331,7 +331,7 @@ Urm__CW_AppendSVWidgetRef (IDBFile		file_id,
 	  return;
 	}
     }
-  svdesc->done = FALSE ;
+  svdesc->done = False;
   svdesc->sv.wname = Urm__UT_AllocString (w_name) ;
   UrmPlistAppendPointer (( URMPointerListPtr)*svlist, (XtPointer) svdesc) ;
 
@@ -416,7 +416,7 @@ Urm__CW_AppendCBSVWidgetRef (IDBFile			file_id,
 	  return;
 	}
     }
-  svdesc->done = FALSE ;
+  svdesc->done = False;
   /* Copy callback descriptor */
   descsize = sizeof(RGMCallbackDesc) + (cbptr->count)*sizeof(RGMCallbackItem);
   cbdesc = (RGMCallbackDescPtr)XtMalloc(descsize);
@@ -542,7 +542,7 @@ Urm__CW_ResolveSVWidgetRef (URMPointerListPtr		*svlist,
 	      args[0].name = svdesc->tagname ;
 	      args[0].value = (XtArgVal) cur_id ;
 	      XtSetValues (svdesc->setw, args, 1) ;
-	      svdesc->done = TRUE ;
+	      svdesc->done = True;
 	      if ( svdesc->tagcode == UilMrmUnknownCode )
 		{
 		  XtFree ((char *)svdesc->tagname);
@@ -567,7 +567,7 @@ Urm__CW_ResolveSVWidgetRef (URMPointerListPtr		*svlist,
 		/* Finish resolving the callback item. */
 		{
 		  items[cbndx].runtime.callback.closure = (XtPointer)cur_id;
-		  items[cbndx].runtime.resolved = TRUE;
+		  items[cbndx].runtime.resolved = True;
 		  cbdesc->unres_ref_count--;
 		  /* Free the widget name. */
 		  XtFree(items[cbndx].runtime.wname);
@@ -593,7 +593,7 @@ Urm__CW_ResolveSVWidgetRef (URMPointerListPtr		*svlist,
 	      args[0].name = svdesc->tagname;
 	      args[0].value = (XtArgVal)items;
 	      XtSetValues(svdesc->setw, args, 1);
-	      svdesc->done = TRUE;
+	      svdesc->done = True;
 
 	      /* Free memory. */
 	      if ( svdesc->tagcode == UilMrmUnknownCode )

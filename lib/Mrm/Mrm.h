@@ -241,7 +241,7 @@ typedef struct {
 
 
 /*
- * Validation macro, returns TRUE/FALSE
+ * Validation macro, returns True/False
  */
 #define	UrmRCValid(context) ((context)->validation==URMResourceContextValid)
 
@@ -1133,7 +1133,7 @@ typedef struct {
 	String		tagname ;	/* string name of argument. If
 					   the tag code is UilMrmUnknownCode,
 					   this must be freed. */
-	MrmFlag		done ;		/* set TRUE when SetValues done */
+	MrmFlag		done ;		/* set True when SetValues done */
 	union {
 	    String		wname ;		/* arg widget index */
 	    RGMIconImagePtr	icon ;		/* icon pointer only */

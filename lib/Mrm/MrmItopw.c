@@ -130,7 +130,7 @@ UrmIdbOpenFileWrite (String			name ,
   MrmOsOpenParam	osext ;		/* to delete file on open */
 
   osext.version = MrmOsOpenParamVersion ;
-  osext.nam_flg.clobber_flg = TRUE ;
+  osext.nam_flg.clobber_flg = True;
   if ( os_ext == NULL ) os_ext = &osext ;
 
 
@@ -153,8 +153,8 @@ UrmIdbOpenFileWrite (String			name ,
   filedesc->last_data_record = 0 ;
   filedesc->get_count = 0 ;
   filedesc->put_count = 0 ;
-  filedesc->byte_swapped = FALSE ;
-  filedesc->in_memory = FALSE ;
+  filedesc->byte_swapped = False;
+  filedesc->in_memory = False;
   filedesc->uid_buffer = NULL ;
   for ( ndx=IDBrtMin ; ndx<=IDBrtMax ; ndx++ )
     filedesc->rt_counts[ndx] = 0 ;
@@ -189,7 +189,7 @@ UrmIdbOpenFileWrite (String			name ,
 				module, module_version) ;
   if ( result != MrmSUCCESS )
     {
-      UrmIdbCloseFile (filedesc, TRUE) ;
+      UrmIdbCloseFile (filedesc, True);
       return result ;
     }
 
@@ -338,7 +338,7 @@ UrmIdbPutRIDResource (IDBFile			file_id ,
    */
   if ( UrmRCGroup(context_id) == URMgNul ) return MrmNUL_GROUP ;
   if ( UrmRCType(context_id) == URMtNul) return MrmNUL_TYPE ;
-  result = Idb__RID_ReturnItem (file_id, resource_id, FALSE, &data_entry) ;
+  result = Idb__RID_ReturnItem (file_id, resource_id, False, &data_entry) ;
   if ( result == MrmSUCCESS) return MrmEXISTS ;
 
   /*

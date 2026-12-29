@@ -247,8 +247,7 @@ Cardinal Idb__INX_FindIndex(IDBFile file_id,
       default:
 	return result ;
       }
-  } while ( TRUE ) ;
-
+  } while (1);
 }
 
 /*

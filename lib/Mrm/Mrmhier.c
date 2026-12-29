@@ -245,7 +245,7 @@ Urm__OpenHierarchy (MrmCount			num_files,
    */
   for ( file_ndx=0 ; file_ndx<num_files ; file_ndx++ )
     {
-      if ( in_memory == TRUE )
+      if ( in_memory == True )
 	{
 	  result = UrmIdbOpenBuffer(uid_buffer, &cur_file) ;
 	  switch ( result )
@@ -308,13 +308,13 @@ Urm__OpenHierarchy (MrmCount			num_files,
 	UrmRCBuffer (class_ctx);
       UrmRCSetBuffer (class_ctx, NULL);
       UrmFreeResourceContext (class_ctx);
-      Urm__FixupCompressionTable (cur_file->class_ctable, TRUE,
+      Urm__FixupCompressionTable (cur_file->class_ctable, True,
 				  cur_file->byte_swapped);
       cur_file->resource_ctable = (UidCompressionTablePtr)
 	UrmRCBuffer (resource_ctx);
       UrmRCSetBuffer (resource_ctx, NULL);
       UrmFreeResourceContext (resource_ctx);
-      Urm__FixupCompressionTable (cur_file->resource_ctable, FALSE,
+      Urm__FixupCompressionTable (cur_file->resource_ctable, False,
 				  cur_file->byte_swapped);
     }
 
@@ -368,8 +368,8 @@ Cardinal Urm__CloseHierarchy(MrmHierarchy hierarchy_id)
     return Urm__UT_Error("Urm__CloseHierarchy", _MrmMMsg_0024, MrmBAD_HIERARCHY);
 
   for ( ndx=0 ; ndx<hierarchy_id->num_file ; ndx++ )
-    if (hierarchy_id->file_list[ndx]->in_memory == FALSE )
-      UrmIdbCloseFile (hierarchy_id->file_list[ndx], FALSE) ;
+    if (hierarchy_id->file_list[ndx]->in_memory == False )
+      UrmIdbCloseFile (hierarchy_id->file_list[ndx], False) ;
 
   _XmFreeHashTable(hierarchy_id->name_registry);
   XtFree((XtPointer)hierarchy_id->file_list);

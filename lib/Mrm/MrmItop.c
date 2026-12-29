@@ -141,7 +141,7 @@ UrmIdbOpenFileRead (String			name,
   filedesc = (IDBFile) XtMalloc (sizeof(IDBOpenFile)) ;
   if ( filedesc == NULL )
     {
-      Idb__FU_CloseFile (fileid, FALSE);
+      Idb__FU_CloseFile(fileid, False);
       return MrmFAILURE ;
     }
 
@@ -154,8 +154,8 @@ UrmIdbOpenFileRead (String			name,
   filedesc->put_count = 0 ;
   filedesc->class_ctable = NULL;
   filedesc->resource_ctable = NULL;
-  filedesc->byte_swapped = FALSE ;
-  filedesc->in_memory = FALSE ;
+  filedesc->byte_swapped = False;
+  filedesc->in_memory = False;
   filedesc->uid_buffer = NULL ;
   for ( ndx=IDBrtMin ; ndx<=IDBrtMax ; ndx++ )
     filedesc->rt_counts[ndx] = 0 ;
@@ -166,7 +166,7 @@ UrmIdbOpenFileRead (String			name,
   result = Idb__HDR_GetHeader (filedesc) ;
   if ( result != MrmSUCCESS )
     {
-      UrmIdbCloseFile (filedesc, TRUE) ;
+      UrmIdbCloseFile(filedesc, True);
       return result ;
     }
 
@@ -233,8 +233,8 @@ UrmIdbOpenBuffer (unsigned char 		*uid_buffer,
   filedesc->put_count = 0 ;
   filedesc->class_ctable = NULL;
   filedesc->resource_ctable = NULL;
-  filedesc->byte_swapped = FALSE ;
-  filedesc->in_memory = TRUE ;
+  filedesc->byte_swapped = False;
+  filedesc->in_memory = True;
   filedesc->uid_buffer = uid_buffer ;
   for ( ndx=IDBrtMin ; ndx<=IDBrtMax ; ndx++ )
     filedesc->rt_counts[ndx] = 0 ;
@@ -305,7 +305,7 @@ UrmIdbCloseFile (IDBFile		file_id,
    */
 #define	_error_close()					\
   {							\
-    Idb__FU_CloseFile(file_id->lowlevel_id,TRUE) ;	\
+    Idb__FU_CloseFile(file_id->lowlevel_id,True) ;	\
     file_id->validation = 0 ;				\
     XtFree((char*)file_id) ;				\
     return MrmFAILURE ;					\
@@ -341,7 +341,7 @@ UrmIdbCloseFile (IDBFile		file_id,
   /*
    * Close the file and deallocate the file descriptor
    */
-  result = Idb__FU_CloseFile (file_id->lowlevel_id, FALSE) ;
+  result = Idb__FU_CloseFile (file_id->lowlevel_id, False) ;
   file_id->validation = 0 ;
   XtFree ((char*)file_id) ;
 
@@ -550,7 +550,7 @@ UrmIdbGetRIDResource (IDBFile			file_id,
   /*
    * Attempt to find the item.
    */
-  result = Idb__RID_ReturnItem (file_id, resource_id, TRUE, &data_entry) ;
+  result = Idb__RID_ReturnItem (file_id, resource_id, True, &data_entry) ;
   if ( result != MrmSUCCESS ) return result ;
   result = Idb__DB_GetDataEntry (file_id, data_entry, context_id) ;
   if ( result != MrmSUCCESS ) return result ;

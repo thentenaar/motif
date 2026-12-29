@@ -128,7 +128,7 @@ MrmOpenHierarchy (
 
   _XmProcessLock();
   result = Urm__OpenHierarchy
-    (num_files, name_list, os_ext_list, hierarchy_id_return, FALSE, NULL);
+    (num_files, name_list, os_ext_list, hierarchy_id_return, False, NULL);
   _XmProcessUnlock();
   return result;
 }
@@ -191,7 +191,7 @@ MrmOpenHierarchyPerDisplay (Display		*display,
   (*os_ext_list)->display = display;
 
   result = Urm__OpenHierarchy(num_files, name_list, os_ext_list,
-			      hierarchy_id_return, FALSE, NULL);
+			      hierarchy_id_return, False, NULL);
   _XmProcessUnlock();
   return result;
 }
@@ -237,7 +237,7 @@ MrmOpenHierarchyFromBuffer (unsigned char	*uid_buffer,
 
   _XmProcessLock();
   result = Urm__OpenHierarchy((MrmCount) 1, NULL, NULL,
-			      hierarchy_id_return, TRUE, uid_buffer);
+			      hierarchy_id_return, True, uid_buffer);
   _XmProcessUnlock();
   return result;
 }

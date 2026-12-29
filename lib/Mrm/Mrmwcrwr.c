@@ -123,7 +123,7 @@ static char rcsid[] = "$XConsortium: Mrmwcrwr.c /main/14 1996/11/13 14:06:42 drk
  *			be already allocated with UrmGetResourceContext
  *	name		name of widget
  *	access		URMaPublic or URMaPrivate
- *	lock		TRUE if widget is to be write-protected
+ *	lock		True if widget is to be write-protected
  *
  *  IMPLICIT INPUTS:
  *

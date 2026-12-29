@@ -575,7 +575,7 @@ Idb__HDR_EnterItem (IDBFile		file_id,
  *
  *	file_id		Open IDB file in which to write entry
  *	resource_id	Entry's resource id
- *	signal_null	if TRUE, signal error on null data entry
+ *	signal_null	if True, signal error on null data entry
  *	entry_return	To return data pointer for data
  *
  *  IMPLICIT INPUTS:
@@ -960,8 +960,8 @@ Idb__HDR_PutDataEntry (IDBFile			file_id,
  *
  *  FUNCTION VALUE:
  *
- *	TRUE		Match is good
- *	FALSE		match not good.
+ *	True		Match is good
+ *	False		match not good.
  *
  *  SIDE EFFECTS:
  *
@@ -993,11 +993,11 @@ Idb__HDR_MatchFilter (IDBFile		file_id,
   if ( record_number != IDBHeaderRecordNumber )
     {
       Urm__UT_Error("Idb__HDR_MatchFilter", _MrmMMsg_0012, MrmBAD_RECORD);
-      return FALSE;
+      return False;
     }
 
   result = Idb__BM_GetRecord (file_id, record_number, &bufptr);
-  if ( result != MrmSUCCESS ) return FALSE;
+  if ( result != MrmSUCCESS ) return False;
   Idb__BM_Decommit (bufptr);
 
   /*
@@ -1009,14 +1009,14 @@ Idb__HDR_MatchFilter (IDBFile		file_id,
   if (datahdr->validation != IDBDataEntryValid)
     {
       Urm__UT_Error("Idb__HDR_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
-      return FALSE;
+      return False;
     }
 
   if ( group_filter!=URMgNul && group_filter!=datahdr->resource_group )
-    return FALSE;
+    return False;
   if ( type_filter!=URMtNul && type_filter!=datahdr->resource_type )
-    return FALSE;
+    return False;
 
-  return TRUE;
+  return True;
 }
 

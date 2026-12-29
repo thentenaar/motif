@@ -84,7 +84,7 @@ static char rcsid[] = "$XConsortium: Mrmtable.c /main/13 1996/11/13 14:04:22 drk
  *  FORMAL PARAMETERS:
  *
  *	ctable		the compression table to fix up
- *	qfindcldesc	if TRUE, attempt to look up the strings as
+ *	qfindcldesc	if True, attempt to look up the strings as
  *			indexes of class descriptors
  *
  *  IMPLICIT INPUTS:
@@ -295,8 +295,8 @@ Urm__UncompressCode (IDBFile			cfile,
  *
  *  FUNCTION VALUE:
  *
- *	TRUE		if subtree value is required
- *	FALSE		otherwise
+ *	True		if subtree value is required
+ *	False		otherwise
  *
  * SIDE EFFECTS:
  *
@@ -314,13 +314,13 @@ Urm__IsSubtreeResource (IDBFile			cfile,
    * Do a string comparison for for the subtree resources.
    */
   if ( code < UilMrmMinValidCode )
-    return FALSE;
+    return False;
   if ( code >= cfile->resource_ctable->num_entries )
-    return FALSE;
+    return False;
 
   if ( strcmp(cfile->resource_ctable->entry[code].cstring,XmNsubMenuId) == 0 )
-    return TRUE;
-  return FALSE;
+    return True;
+  return False;
 
 }
 

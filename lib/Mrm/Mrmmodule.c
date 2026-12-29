@@ -114,7 +114,7 @@ static char rcsid[] = "$XConsortium: Mrmmodule.c /main/12 1996/11/13 14:03:12 dr
  *	num_widget	number of topmost widgets to allocate in module
  *	access		The module's access attribute, URMaPublic or
  *			URMaPrivate
- *	lock		The module's locking attribute, TRUE to lock the
+ *	lock		The module's locking attribute, True to lock the
  *			module
  *
  *  IMPLICIT INPUTS:

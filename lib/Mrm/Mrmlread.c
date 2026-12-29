@@ -112,8 +112,7 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
   long			val;		/* literal value */
   MrmType		type;		/* literal type */
   char			err_msg[300];	/* for error messages */
-  Boolean		swap_needed = FALSE ;
-
+  Boolean		swap_needed = False;
 
   /*
    * read the literal into the context
@@ -139,7 +138,7 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
       result = Urm__CW_LoadIconImage ((RGMIconImagePtr)val, (XtPointer)val,
 				      hierarchy_id, file_id, *ctxlist);
       /* LoadIconImage checks validations and handle swapping */
-      swap_needed = FALSE ;
+      swap_needed = False;
       break;
     case MrmRtypeFontList:
       /* Check for old style font list, allocate new value if necessary. */
@@ -161,14 +160,14 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
       if ( swap_needed )
 	{
 	  swapbytes( (*(int *)UrmRCBuffer (context_id)) );
-	  swap_needed = FALSE ;
+	  swap_needed = False;
 	}
       break;
     case MrmRtypeSingleFloat:
       if ( swap_needed )
 	{
 	  swapbytes( (*(int *)UrmRCBuffer (context_id)) );
-	  swap_needed = FALSE ;
+	  swap_needed = False;
 	}
       _MrmOSIEEEFloatToHost( (float *)UrmRCBuffer (context_id));
       break;
@@ -176,7 +175,7 @@ Cardinal Urm__FetchLiteral(MrmHierarchy hierarchy_id,
       if ( swap_needed )
 	{
 	  swapdouble( (*(double *)UrmRCBuffer (context_id)) );
-	  swap_needed = FALSE ;
+	  swap_needed = False;
 	}
       _MrmOSIEEEDoubleToHost( (double *)UrmRCBuffer (context_id));
       break;

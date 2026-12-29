@@ -490,14 +490,13 @@ Idb__DB_PutDataEntry (IDBFile			file_id,
  *
  *  FUNCTION VALUE:
  *
- *	TRUE		Match is good
- *	FALSE		match not good.
+ *	True		Match is good
+ *	False		match not good.
  *
  *  SIDE EFFECTS:
  *
  *--
  */
-
 Boolean
 Idb__DB_MatchFilter (IDBFile 		file_id,
 		     IDBDataHandle	data_entry,
@@ -525,7 +524,7 @@ Idb__DB_MatchFilter (IDBFile 		file_id,
       (file_id, data_entry, group_filter, type_filter);
 
   result = Idb__BM_GetRecord (file_id, record_number, &bufptr) ;
-  if ( result != MrmSUCCESS ) return FALSE ;
+  if ( result != MrmSUCCESS ) return False;
   Idb__BM_Decommit (bufptr) ;
 
   /*
@@ -536,15 +535,14 @@ Idb__DB_MatchFilter (IDBFile 		file_id,
   if (datahdr->validation != IDBDataEntryValid)
     {
       Urm__UT_Error("Idb__DB_GetDataEntry", _MrmMMsg_0007, MrmNOT_VALID);
-      return FALSE ;
+      return False;
     }
 
   if ( group_filter!=URMgNul && group_filter!=datahdr->resource_group )
-    return FALSE ;
+    return False;
   if ( type_filter!=URMtNul && type_filter!=datahdr->resource_type )
-    return FALSE ;
+    return False;
 
-  return TRUE ;
-
+  return True;
 }
 
