@@ -639,14 +639,10 @@ DeleteWindowHandler(
 	  break;
 
 	case XmDESTROY:
-	  if (XtIsApplicationShell((Widget) w))
-	    {
-		XtDestroyApplicationContext
-		  (XtWidgetToApplicationContext((Widget) w));
-		exit(0);
-	    }
+	  if (XtIsApplicationShell(wid))
+	    XtAppSetExitFlag(XtWidgetToApplicationContext(wid));
 	  else
-	    XtDestroyWidget((Widget) w);
+	    XtDestroyWidget(wid);
 	  break;
 
 	case XmDO_NOTHING:
