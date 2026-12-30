@@ -41,9 +41,6 @@ static char rcsid[] = "$TOG: CutPaste.c /main/27 1999/05/26 17:42:48 samborn $"
 #include "CutPasteI.h"
 #include <X11/Xmd.h>		/* for CARD32 */
 
-#define XMERROR(key, message)                                            \
-    XtErrorMsg (key, "xmClipboardError", "XmToolkitError", message, NULL, NULL)
-
 #define XMRETRY 3
 #define XM_APPEND 0
 #define XM_REPLACE 1
@@ -297,9 +294,7 @@ static int RegisterFormat(
                         Display *display,
                         char *format_name,
                         int format_length) ;
-static void ClipboardError(
-                        char *key,
-                        char *message) ;
+static void ClipboardError(Display *d, const char *key, const char *message);
 static void ClipboardEventHandler(
                         Widget widget,
                         XtPointer closure,
@@ -873,18 +868,13 @@ CleanupHeader(
    XFlush(display);
 }
 
-/*---------------------------------------------*/
-static void
-ClipboardError(
-        char *key,
-        char *message )
+static void ClipboardError(Display *d, const char *key, const char *message)
 {
-    XMERROR(key, message );
-
-    exit(1);
+	CleanupHeader(d);
+	XtAppErrorMsg(XtDisplayToApplicationContext(d), key,
+	              "xmClipboardError", "XmToolkitError", message, NULL, NULL);
 }
 
-/*---------------------------------------------*/
 static void
 ClipboardEventHandler(
         Widget widget,
@@ -1024,8 +1014,7 @@ ClipboardFindItem(
     if ( rec_type != 0 && ptr && ptr->header.recordType != rec_type )
     {
     	XtFree( (char *) *outpointer );
-	CleanupHeader (display);
-    	ClipboardError( CLIPBOARD_BAD_DATA_TYPE, BAD_DATA_TYPE );
+    	ClipboardError(display, CLIPBOARD_BAD_DATA_TYPE, BAD_DATA_TYPE);
     	return ClipboardFail;
     }
 
@@ -1579,8 +1568,7 @@ ClipboardFindFormat(
 
     if ( queryitem == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return 0;
     }
 
@@ -1616,8 +1604,7 @@ ClipboardFindFormat(
 
     	if ( currformat == 0 )
     	{
-	    CleanupHeader (display);
-	    ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	    ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	    return 0;
     	}
 
@@ -1686,8 +1673,7 @@ ClipboardDeleteFormat(
 
     if ( formatitem == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return;
     }
 
@@ -1712,8 +1698,7 @@ ClipboardDeleteFormat(
 
     if ( dataitem == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return;
     }
 
@@ -1774,8 +1759,7 @@ ClipboardDeleteFormats(
 
     if ( datalist == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return;
     }
 
@@ -1795,8 +1779,7 @@ ClipboardDeleteFormats(
 
     	if ( formatdata == 0 )
     	{
-	    CleanupHeader (display);
-	    ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	    ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
     	    return;
     	}
 
@@ -1846,8 +1829,7 @@ ClipboardDeleteItemLabel(
 
      if ( datalist == 0 )
      {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return;
      }
      /* delete item label */
@@ -1869,8 +1851,7 @@ ClipboardIsMarkedForDelete(
 
     if ( itemid == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	return 0;
     }
 
@@ -1885,8 +1866,7 @@ ClipboardIsMarkedForDelete(
 
     if ( curritem == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	return 0;
     }
 
@@ -2093,8 +2073,7 @@ ClipboardMarkItem(
 
     if ( itemheader == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	return;
     }
 
@@ -2242,8 +2221,7 @@ ClipboardDataIsReady(
 
      if ( formatitem == 0 )
      {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	return 0;
      }
 
@@ -3255,8 +3233,7 @@ XmClipboardEndCopy(
 
     if ( itemheader == 0 )
     {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	return ClipboardFail;
     }
 
@@ -3505,8 +3482,7 @@ XmClipboardCopyByName(
 			     XA_INTEGER);
     }
     else {
-	CleanupHeader (display);
-	ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
     	return ClipboardFail;
     }
 
@@ -3567,8 +3543,7 @@ XmClipboardUndoCopy(
 
 	if ( itemheader == 0 )
 	{
-	   CleanupHeader (display);
-	   ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+	   ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 	   return ClipboardFail;
 	}
 
@@ -3801,9 +3776,7 @@ ClipboardRetrieve(Display *display, Window window,
 
 		  if ( matchformat == 0 )
 		  {
- 		     CleanupHeader (display);
-		     ClipboardError( CLIPBOARD_CORRUPT,
-				     CORRUPT_DATA_STRUCTURE );
+		     ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 		     return ClipboardFail;
 		   }
 		}
@@ -3821,8 +3794,7 @@ ClipboardRetrieve(Display *display, Window window,
 
 		if ( formatdata == 0 )
 		{
- 		   CleanupHeader (display);
-		   ClipboardError( CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE );
+		   ClipboardError(display, CLIPBOARD_CORRUPT, CORRUPT_DATA_STRUCTURE);
 		   return ClipboardFail;
 		}
 
