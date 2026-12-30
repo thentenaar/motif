@@ -465,6 +465,9 @@ man_MANS = ApplicationShell.3 \
     XmStringDraw.3 \
     XmStringDrawImage.3 \
     XmStringDrawUnderline.3 \
+    XmStringDrawStyled.3 \
+    XmStringDrawImageStyled.3 \
+    XmStringDrawUnderlineStyled.3 \
     XmStringEmpty.3 \
     XmStringExtent.3 \
     XmStringFind.3 \

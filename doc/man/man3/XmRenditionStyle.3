@@ -67,7 +67,8 @@ thereof). The default value for these members is \fBXmAS_IS\fP.
 Graphics context to use for rendering. If \fIfg\fP or \fIbg\fP have a
 value of \fBXmUNSPECIFIED_PIXEL\fP, the foreground and background colors
 given in this \fBGC\fP will be used if specified. This member defaults
-to \fBNULL\fP.
+to \fBNULL\fP. Any supplied \fBGC\fP must be mutable and those obtained
+by \fBXtGetGC\fP are unsuitable for this purpose.
 .RE
 
 .IP "\fBfg\fP" 8

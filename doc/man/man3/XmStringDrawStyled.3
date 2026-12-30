@@ -1,0 +1,74 @@
+.TH XMSTRINGDRAWSTYLED 3 2026-09-04 "Motif 2.6.0"
+.SH NAME
+XmStringDrawStyled - Draw a compound string within an X window with styling
+
+.SH SYNOPSIS
+.nf
+#include <Xm/Xm.h>
+.P
+\fBvoid XmStringDrawStyled\fR(\fBDisplay *\fRd, \fBDrawable\fR w,
+\fB                       \fR \fBXmRenderTable \fRrt,
+\fB                       \fR \fBXmRenditionStyle \fRstyle,
+\fB                       \fR \fBXmString \fRstring,
+\fB                       \fR \fBPosition \fRx,
+\fB                       \fR \fBPosition \fRy,
+\fB                       \fR \fBDimension \fRwidth,
+\fB                       \fR \fBunsigned char \fRalign,
+\fB                       \fR \fBunsigned char \fRlay_dir,
+\fB                       \fR \fBXRectangle *\fRclip);
+.fi
+
+.SH DESCRIPTION
+Draw \fIstring\fP within the X window given by \fIw\fP at the given
+position. The \fBXmRendition\fP is selected for each segment depending
+on its render tags or character set.
+
+If the supplied \fIstyle\fP has a valid value for the foreground color, the
+string segments will be drawn with that color, respecting the \fBfunction\fP
+and \fPfill-style\fP of the \fIstyle\fP's \fBGC\fP, save for Xft renditions
+which do not support \fBGC\fP operations. The code underlying this routine
+may modify the \fIfont\fP value of the \fIstyle\fP's \fBGC\fP.
+
+Where this differs from \fBXmStringDraw\fP(3) is precisely that it uses
+the supplied \fIstyle\fP for rendering as opposed to that set on the
+\fBXmRendition\fP.
+
+.IP "\fId\fP" 12
+X display.
+.IP "\fIw\fP" 12
+Specifies the window to draw into.
+.IP "\fIrt\fP" 12
+RenderTable to use.
+.IP "\fIstyle\fP" 12
+Styling to use when drawing.
+.IP "\fIstring\fP" 12
+\fBXmString\fP to draw.
+.IP "\fIx\fP" 12
+X coordinate of the upper-left corner of the rectangle
+that will contain the compound string.
+.IP "\fIy\fP" 12
+Y coordinate of the upper-left corner of the rectangle
+that will contain the compound string.
+.IP "\fIwidth\fP" 12
+Specifies the width of the rectangle that will contain the
+displayed compound string.
+.IP "\fIalign\fP" 12
+Specifies how the string will be aligned within the specified rectangle.
+One of: \fBXmALIGNMENT_BEGINNING\fP, \fBXmALIGNMENT_CENTER\fP, or
+\fBXmALIGNMENT_END\fP.
+.IP "\fIlay_dir\fP" 12
+Controls the direction in which the segments of the compound string will
+be laid out. It also determines the meaning of the \fIalign\fP parameter.
+.IP "\fIclip\fP" 12
+Allows the application to restrict the area into which the compound string
+will be drawn. If the value is \fBNULL\fP, clipping will be determined
+by the GC.
+
+.SH SEE ALSO
+\fBXmStringDraw\fP(3), \fBXmStringDrawImageStyled\fP(3),
+\fBXmStringDrawUnderlineStyled\fP(3), \fBXmRenditionStyle\fP(3)
+
+.SH AUTHOR
+Tim Hentenaar <tim@hentenaar.com>
+
+\"vi:set ft=groff:
