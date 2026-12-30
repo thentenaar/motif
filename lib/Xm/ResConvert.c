@@ -876,7 +876,7 @@ CvtStringToXmFontList(
         XtPointer *converter_data) /* unused */
 {
   Arg arg[3];
-  Boolean got_it = FALSE;
+  Boolean got_it = False;
   char *s;
   char *newString;
   char *sPtr;
@@ -907,7 +907,8 @@ CvtStringToXmFontList(
 	    {
 	      XtFree(newString);
 	      XmeWarning(NULL, MSG2);
-	      exit(1);
+	      XtAppSetExitFlag(XtDisplayToApplicationContext(dpy));
+	      return False;
 	    }
 	}
 
@@ -939,7 +940,7 @@ CvtStringToXmFontList(
     }
 
   XtDisplayStringConversionWarning(dpy, (char *) from->addr, XmRFontList);
-  return FALSE;
+  return False;
 }
 
 static Boolean
