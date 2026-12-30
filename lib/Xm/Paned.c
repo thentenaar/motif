@@ -22,7 +22,6 @@
  *
  */
 
-#include <stdio.h>
 #include <stdlib.h>
 #include <ctype.h>
 
@@ -132,7 +131,8 @@ static void GetPaneStack(XmPanedWidget, Boolean, Pane *, int *);
  ************************************************************/
 
 static Boolean SetValues(Widget, Widget, Widget, ArgList, Cardinal *);
-static Boolean PaneSetValues(Widget, Widget, Widget, ArgList, Cardinal *);
+static Boolean PaneSetValues(Widget old, Widget request, Widget new,
+                             ArgList args, Cardinal *num_args);
 
 static XtGeometryResult GeometryManager(Widget,	XtWidgetGeometry *,
 					XtWidgetGeometry *);
@@ -143,7 +143,9 @@ static void Destroy(Widget);
 static void Initialize(Widget, Widget, ArgList, Cardinal*);
 static void InsertChild(Widget);
 static void Realize(Widget, Mask *, XSetWindowAttributes *);
-static void ConstraintDestroy(Widget), ReManageChildren(XmPanedWidget);
+static void ConstraintInitialize(Widget req, Widget new, ArgList args, Cardinal *num_args);
+static void ConstraintDestroy(Widget);
+static void ReManageChildren(XmPanedWidget);
 static void ChangeManaged(Widget), Resize(Widget);
 
 /*  Resource definitions for Subclasses of Primitive */
@@ -428,7 +430,7 @@ XmPanedClassRec xmPanedClassRec = {
     /* subresources       */   (XtResource*)subresources,
     /* subresource_count  */   XtNumber(subresources),
     /* constraint_size    */   sizeof(XmPanedConstraintsRec),
-    /* initialize         */   NULL,
+    /* initialize         */   ConstraintInitialize,
     /* destroy            */   ConstraintDestroy,
     /* set_values         */   PaneSetValues,
     /* extension          */   NULL
@@ -1528,6 +1530,7 @@ static void
 CommitSashAdjustment(XmPanedWidget pw, Widget sash)
 {
     int i;
+    Pane pane;
 
     /*
      * We only do it if we were in a sash adjustment, this prevents odd
@@ -1546,7 +1549,7 @@ CommitSashAdjustment(XmPanedWidget pw, Widget sash)
      */
 
     for (i = 0; i < 2; i++) {
-	Pane pane = PaneInfo(*NthPane(pw, PaneIndex(sash) + i));
+	pane = PaneInfo(*NthPane(pw, PaneIndex(sash) + i));
 	pane->wp_size = pane->size;
     }
 }
@@ -1568,6 +1571,7 @@ ProcessKeyEvent(XtPointer client_data, XtIntervalId *id)
 {
     Widget sash = (Widget)client_data;
     XmPanedWidget pw = (XmPanedWidget)XtParent(sash);
+    Pane pane;
     Widget *childP;
     int i;
 
@@ -1593,7 +1597,7 @@ ProcessKeyEvent(XtPointer client_data, XtIntervalId *id)
      */
 
     for (i = 0; i < 2; i++) {
-	Pane pane = PaneInfo(*NthPane(pw, PaneIndex(sash) + i));
+	pane = PaneInfo(*NthPane(pw, PaneIndex(sash) + i));
 	pane->wp_size = pane->size;
     }
 
@@ -1622,6 +1626,9 @@ HandleSash(Widget sash, XtPointer junk, XtPointer callData)
 
     action_type = *call_data->params[0];
 
+    if (isascii(action_type) && islower(action_type))
+	action_type = toupper(action_type);
+
     if (call_data->num_params == 0                             ||
 	(action_type == 'C' && call_data->num_params != 1)     ||
 	(action_type == 'K' && call_data->num_params != 3)     ||
@@ -1634,9 +1641,6 @@ HandleSash(Widget sash, XtPointer junk, XtPointer callData)
 
 	return;
     }
-
-    if (isascii(action_type) && islower(action_type))
-	action_type = toupper(action_type);
 
     loc = GetEventLocation(pw, event);
 
@@ -2398,12 +2402,10 @@ static void Destroy(Widget w)
  *	Arguments: w - the new child.
  *	Returns: none.
  */
-
-static void
-InsertChild(Widget w)
+static void InsertChild(Widget w)
 {
    XmPanedWidget pw = (XmPanedWidget) XtParent(w);
-   Pane pane = PaneInfo(w);
+   Pane pane;
    Arg	arglist[10];
    int	num_args;
 
@@ -2425,34 +2427,12 @@ InsertChild(Widget w)
         (*insert_child)(w);
     }
 
-   /* These should be in Constraint init... */
-
-   pane->sash = NULL;
-   pane->separator = NULL;
-   pane->prefs_inited = False;
-
    if (!IsPane(w))
        return;
 
+   pane = PaneInfo(w);
    if(pane->min == pane->max)   /* Motif behavior */
        pane->show_sash = False;
-
-   /* A basic Sanity Check */
-   if (pane->min > pane->max)
-   {
-
-        /*
-         * This error will cause a crash later on
-         * lets make this error know to the programmer
-         * right off the bat, this will (should) never
-         * be "discovered" later after the thing has been used several
-         * times.
-         */
-        fprintf(stderr, "XiError: XmPaned Widget resource conflict\n");
-        fprintf(stderr, "XmNpaneMax is less than XmNpaneMin.\n");
-        fprintf(stderr, "XmNpaneMax = %d XmNpaneMin = %d\n\n", pane->max, pane->min);
-        exit(EXIT_FAILURE);
-   }
 
    /* Panes will be added in the order they are created, for now... */
 
@@ -2471,6 +2451,25 @@ InsertChild(Widget w)
    XtSetValues(w, arglist, num_args);
 
 } /* InsertChild */
+
+static void ConstraintInitialize(Widget req, Widget new, ArgList args, Cardinal *num_args)
+{
+	Pane pane;
+
+	(void)req;
+	(void)args;
+	(void)num_args;
+
+	pane = PaneInfo(new);
+	pane->sash         = NULL;
+	pane->separator    = NULL;
+	pane->prefs_inited = False;
+
+	if (pane->is_a_pane && pane->min > pane->max) {
+		XmeWarning(new, "XmNpaneMinimum exceeds XmNpaneMaximum");
+		pane->max = pane->min;
+	}
+}
 
 /*	Function Name: ConstraintDestroy
  *	Description: Called to clean up after child with constraints is
@@ -2666,6 +2665,7 @@ static Boolean
 SetValues(Widget old, Widget request, Widget set,
 	  ArgList args, Cardinal * num_args)
 {
+    Pane pane;
     XmPanedWidget old_pw = (XmPanedWidget) old;
     XmPanedWidget set_pw = (XmPanedWidget) set;
     int num_panes = XmPaned_num_panes(set_pw);
@@ -2726,7 +2726,7 @@ SetValues(Widget old, Widget request, Widget set,
 		  childP < XmPaned_managed_children(set_pw)
 		      + XmPaned_num_panes(set_pw);
 		  childP++ ) {
-		Pane pane = PaneInfo(*childP);
+		pane = PaneInfo(*childP);
 		if (pane->separator != NULL) {
 		    XtDestroyWidget(pane->separator);
 		    pane->separator = NULL;
@@ -2752,16 +2752,15 @@ SetValues(Widget old, Widget request, Widget set,
 	XtSetArg(sargs[0], XmNcursor, XmPaned_sash_cursor(set_pw));
 	XtSetArg(sargs[1], XmNorientation, IsVert(set_pw) ? XmVERTICAL : XmHORIZONTAL);
 	ForAllChildren(set_pw, childP) {
-	    Pane pane = PaneInfo(*childP);
+	    pane = PaneInfo(*childP);
 	    if (pane->separator)  XtSetValues(pane->separator, sargs + 1, 1);
 	    if (HasSash(*childP)) XtSetValues(pane->sash, sargs, 1);
 	}
 
 	XmPaned_resize_children_to_pref(set_pw) = TRUE;
-	ResetSize(set_pw, TRUE);
+	ResetSize(set_pw, True);
 	XmPaned_resize_children_to_pref(set_pw) = FALSE;
-
-	return(TRUE);
+	return True;
     }
 
     /* Build an arg list for global changes to the sashs */
@@ -2841,9 +2840,7 @@ SetValues(Widget old, Widget request, Widget set,
 
     if (commit)
 	CommitNewLocations(set_pw, NULL);
-
-
-    return (False);
+    return False;
 } /* SetValues */
 
 /*      Function Name: QueryGeometry
@@ -2885,29 +2882,34 @@ QueryGeometry(Widget w, XtWidgetGeometry *request,
  *                                      the child's setvalues call.
  *	Returns:       none
  */
-
-static Boolean
-PaneSetValues(Widget old, Widget request, Widget new,
-	      ArgList args, Cardinal * num_args)
+static Boolean PaneSetValues(Widget old, Widget request, Widget new,
+                             ArgList args, Cardinal *num_args)
 {
-    Pane old_pane = PaneInfo(old);
-    Pane new_pane = PaneInfo(new);
-    Boolean sash_reset = False;
+	Pane old_pane = PaneInfo(old);
+	Pane new_pane = PaneInfo(new);
+	Boolean sash_reset = False;
 
-    /* Check for new min and max. */
+	(void)args;
+	(void)num_args;
 
-    if ((old_pane->min != new_pane->min) || (old_pane->max != new_pane->max)) {
-	if (ForceSashOff(old_pane) != ForceSashOff(new_pane))
-	    sash_reset = True;
-    }
+	/* Prevent violating max > min  */
+	if (new_pane->min > new_pane->max) {
+		new_pane->min = old_pane->min;
+		new_pane->max = old_pane->max;
+	}
 
-    if (old_pane->show_sash != new_pane->show_sash)
-	sash_reset = True;
+	/* Check for new min and max. */
+	if ((old_pane->min != new_pane->min) || (old_pane->max != new_pane->max)) {
+		if (ForceSashOff(old_pane) != ForceSashOff(new_pane))
+			sash_reset = True;
+	}
 
-    if (sash_reset)
-	ResetSash(new);
+	if (old_pane->show_sash != new_pane->show_sash)
+		sash_reset = True;
 
-    return(False);
+	if (sash_reset)
+		ResetSash(new);
+	return False;
 }
 
 /************************************************************
