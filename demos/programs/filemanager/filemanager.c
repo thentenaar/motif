@@ -169,8 +169,8 @@ main(int argc, char* argv[])
 		  UpdateDir, (XtPointer) 0);
 
   XtAppMainLoop(app_context);
-
-  return 0;    /* make compiler happy */
+  XtDestroyApplicationContext(app_context);
+  return 0;
 }
 
 /* Adjust the size of the underlying container widget to be

@@ -299,8 +299,8 @@ int main(int argc, char *argv[])
 
    XtRealizeWidget(theWidgetRoot);
    XtAppMainLoop(this->context);
-
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(this->context);
+   return 0;
 }
 
 /* ===============================================================
@@ -309,10 +309,9 @@ int main(int argc, char *argv[])
 
 static void ExitCallback(Widget	button, XtPointer client_data, XtPointer cbs)
 {
-   DropDemo this = (DropDemo) client_data;
-
-   XtCloseDisplay(this->display);
-   exit(0);
+	(void)client_data;
+	(void)cbs;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(button));
 }
 
 /* ======================================================================

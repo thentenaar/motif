@@ -58,10 +58,9 @@ main(int    argc,
 
    XtRealizeWidget(top_level);
    XtAppMainLoop(app_context);
-
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(app_context);
+   return 0;
 }
-
 
 void
 CreateNotebook(Widget parent_of_notebook)

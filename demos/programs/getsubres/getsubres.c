@@ -452,8 +452,8 @@ int main(int argc, char *argv[])
 
     XtRealizeWidget(toplevel);
     XtAppMainLoop(app_context);
-
-    return 0;    /* make compiler happy */
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 /*-------------------------------------------------------------
@@ -461,7 +461,9 @@ int main(int argc, char *argv[])
 */
 static void QuitCB(Widget w, XtPointer client, XtPointer callback)
 {
-    exit(EXIT_SUCCESS);
+	(void)client;
+	(void)callback;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*-------------------------------------------------------------

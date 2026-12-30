@@ -304,6 +304,7 @@ int main(int argc, char *argv[])
 					NextBitmap, NULL);
 
     XtAppMainLoop(app_con);
+    XtDestroyApplicationContext(app_con);
     return 0;    /* make compiler happy */
 }
 

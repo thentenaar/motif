@@ -105,8 +105,8 @@ int main(int argc, char *argv[])
     XtManageChild(app_main);
     XtRealizeWidget(shell);
     XtAppMainLoop(app_context);
-
-    return 0;    /* make compiler happy */
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 static void create_cb(Widget w, int *id, unsigned long *reason)
@@ -175,6 +175,6 @@ static void exit_cb (Widget w, XmString name, XtPointer cb)
 	(void)w;
 	(void)name;
 	(void)cb;
-    exit(EXIT_SUCCESS);
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 

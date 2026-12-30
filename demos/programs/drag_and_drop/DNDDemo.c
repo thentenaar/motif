@@ -1346,7 +1346,7 @@ main (int argc, String *argv)
 
     /* Begin event loop processing */
     XtAppMainLoop(appContext);
-
-    /* Make compiler happy */
+    XtDestroyApplicationContext(appContext);
     return 0;
 }
+

@@ -1696,6 +1696,7 @@ main(int argc, char **argv)
    /* save the old bell values so that they can be restored. */
    GetBell(XtDisplay(shell));
    XtAppMainLoop(context);
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(context);
+   return 0;
 }
 

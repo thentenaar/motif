@@ -114,10 +114,9 @@ main(int argc, char **argv)
 
    XtRealizeWidget(toplevel);
    XtAppMainLoop(app_context);
-
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(app_context);
+   return 0;
 }
-
 
 /**************************************************************************
 StartDrag: When the user presses <Btn2Down>, this routine will be called.

@@ -210,8 +210,9 @@ static void QuitCB(Widget w, XtPointer client, XtPointer callback)
 	(void)w;
 	(void)client;
 	(void)callback;
-	exit(EXIT_SUCCESS);
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
+
 static void UnMapCB(Widget w, XtPointer client, XtPointer callback)
 {
 	(void)client;
@@ -358,10 +359,8 @@ int main(int argc, char *argv[])
     XmdSWAdjustView (sw) ;
 
     XtRealizeWidget(toplevel);
-
     PopulateContainer(cont, AppData.icon_dir);
-
     XtAppMainLoop(app_context);
-
-   return 0;    /* make compiler happy */
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }

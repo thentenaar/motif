@@ -126,6 +126,7 @@ int main(int argc, char *argv[])
        with scale one */
     SetSensitiveScaleScrollBar (rc_data.scale_width, !rc_data.resize_width);
     XtAppMainLoop(app_context);
+    XtDestroyApplicationContext(app_context);
     return 0;
 }
 

@@ -82,10 +82,11 @@ viewCB(Widget widget, char   *type, XtPointer callback_data)
   XmContainerRelayout(fileviewer);
 }
 
-void
-quitCB(Widget widget, char *tag, XmAnyCallbackStruct *callback_data)
+void quitCB(Widget widget, char *tag, XmAnyCallbackStruct *callback_data)
 {
-  exit(0);
+	(void)tag;
+	(void)callback_data;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(widget));
 }
 
 char*

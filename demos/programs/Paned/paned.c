@@ -82,8 +82,7 @@ static String fallbacks[] = {
  * Arguments:     This is an XtCallback
  * Returns:       Nothing
  */
-void
-InitControls()
+void InitControls(void)
 {
     Arg args[5];
     Cardinal argcnt;
@@ -342,10 +341,11 @@ to see this behavior.");
  * Arguments:     This is an XtCallback
  * Returns:       Nothing
  */
-void
-QuitCB(Widget w, XtPointer client, XtPointer call)
+void QuitCB(Widget w, XtPointer client, XtPointer call)
 {
-    exit(0);
+	(void)client;
+	(void)call;
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*
@@ -360,7 +360,7 @@ main(int argc, char **argv)
 {
     Arg args[5];
     Cardinal argcnt;
-    Widget top, paned_top, w;
+    Widget top, paned_top;
     XtAppContext app;
 
     XtSetLanguageProc(NULL, (XtLanguageProc) NULL, NULL);
@@ -387,12 +387,10 @@ main(int argc, char **argv)
     XtManageChild(G_paned);
 
     InitControls();
-
     XtRealizeWidget(top);
-
     XtRealizeWidget(paned_top);
-
     XtAppMainLoop(app);
-    return(0);
+    XtDestroyApplicationContext(app);
+    return 0;
 }
 

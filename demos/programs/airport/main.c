@@ -1,5 +1,4 @@
-/* $TOG: main.c /main/6 1997/03/31 13:47:48 dbl $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -21,9 +20,9 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $TOG: main.c /main/6 1997/03/31 13:47:48 dbl $ */
 
 /*
  * The Airport Drag And Drop Demo
@@ -336,7 +335,7 @@ main(int argc, char *argv[])
 			      |GCFillStyle|GCForeground|GCBackground,
 			      &gcv);
    XtAppMainLoop(this->context);
-
+   XtDestroyApplicationContext(this->context);
    return 0;    /* make compiler happy */
 }
 
@@ -385,11 +384,11 @@ static Widget MenuBarEntry(Widget menubar, String entry, String labels[],
 /* ===============================================================
  *   The Exit Callback.  Exit properly.
  */
-
 static void ExitCallback(Widget	button, Airport this, XtPointer cbs)
 {
-   XtCloseDisplay(this->display);
-   exit(0);
+	(void)button;
+	(void)cbs;
+	XtAppSetExitFlag(this->context);
 }
 
 /* ======================================================================

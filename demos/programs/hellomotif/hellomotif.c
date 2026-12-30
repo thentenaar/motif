@@ -124,9 +124,8 @@ int main(int argc, char *argv[])
      */
 
     XtAppMainLoop(app_context);
-
-    /* UNREACHABLE */
-    return (0);
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 
@@ -151,7 +150,7 @@ Activate(
 	XmStringFree(new_button_label);
 	first_time = False ;
     } else {
-	exit(EXIT_SUCCESS);
+	XtAppSetExitFlag(XtWidgetToApplicationContext(widget));
     }
 }
 

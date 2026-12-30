@@ -143,11 +143,9 @@ int main(int argc, char *argv[])
    */
 
   XtAppMainLoop(app_context);
-
-  /* UNREACHABLE */
-  return (0);
+  XtDestroyApplicationContext(app_context);
+  return 0;
 }
-
 
 static void Activate(Widget    widget,
 		     XtPointer client_data,
@@ -168,6 +166,6 @@ static void Activate(Widget    widget,
     /*
      * We're done...
      */
-    exit(EXIT_SUCCESS);
+    XtAppSetExitFlag(XtWidgetToApplicationContext(widget));
   }
 }

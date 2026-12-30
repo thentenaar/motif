@@ -449,6 +449,7 @@ int main(int argc, char *argv[])
 	add_plane();
 
 	XtAppMainLoop(app);
+	XtDestroyApplicationContext(app);
 	glXDestroyContext(dpy, cx);
 	return 0;
 }

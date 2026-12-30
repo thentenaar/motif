@@ -140,10 +140,9 @@ main(int argc, char **argv)
 
    XtRealizeWidget(top_level);
    XtAppMainLoop(app_context);
-
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(app_context);
+   return 0;
 }
-
 
 /*******************************************************************************
  *
@@ -521,14 +520,12 @@ as a button inside a menu.",
  *     Callback associated with CommandButton1.
  *
  ******************************************************************************/
-void
-YesCB(Widget w,
-	   XtPointer cd,
-	   XtPointer cb)
+void YesCB(Widget w, XtPointer cd, XtPointer cb)
 {
-  exit(0);
+	(void)cd;
+	(void)cb;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
-
 
 /*******************************************************************************
  *

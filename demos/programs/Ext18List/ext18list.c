@@ -180,6 +180,7 @@ int main(int argc, char *argv[])
     InitializeData(top);
     XtRealizeWidget(top);
     XtAppMainLoop(app);
+    XtDestroyApplicationContext(app);
     return 0;
 }
 

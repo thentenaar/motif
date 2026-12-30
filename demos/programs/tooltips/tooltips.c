@@ -299,7 +299,6 @@ main(int argc, char *argv[])
      */
 
     XtAppMainLoop(app_context);
-
-    /* UNREACHABLE */
-    return (0);
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }

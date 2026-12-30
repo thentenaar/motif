@@ -281,6 +281,7 @@ main(int argc, char **argv)
 
     XtRealizeWidget(top);
     XtAppMainLoop(app_con);
+    XtDestroyApplicationContext(app_con);
     return 0;
 }
 
@@ -750,9 +751,10 @@ ScaleCB(Widget w, XtPointer client, XtPointer call)
 static void
 QuitCB(Widget w, XtPointer client, XtPointer call)
 {
-    exit(0);
+	(void)client;
+	(void)call;
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
-
 
 /*
  * Function Name: MakeControlPanel

@@ -114,13 +114,11 @@ static void GetFont(Widget widget, DaTextData text_data)
  * DaExit:
  *   Exit application.
  ****************************************************************/
-/*CCB*/
-void
-DaExit(Widget widget,
-       XtPointer client_data,
-       XtPointer calldata)
+void DaExit(Widget widget, XtPointer client_data, XtPointer calldata)
 {
-  exit(0);
+	(void)client_data;
+	(void)calldata;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(widget));
 }
 
 /****************************************************************

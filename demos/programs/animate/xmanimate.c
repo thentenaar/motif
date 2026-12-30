@@ -171,13 +171,13 @@ int main(int argc, char *argv[])
 			&s_MrmHierarchy) /* ptr to returned id   */
 			!= MrmSUCCESS) {
 	printf ("can't open hierarchy defined by %s and %s\n",vec[0],vec[1]);
-	exit(0);
+	goto err;
      }
 
     if (MrmRegisterNames (regvec, regnum)
 			!= MrmSUCCESS) {
 	printf("can't register names\n");
-	exit(0) ;
+	goto err;
     }
 
     if (MrmFetchWidget (s_MrmHierarchy,
@@ -187,7 +187,7 @@ int main(int argc, char *argv[])
 			&class)
 			!= MrmSUCCESS) {
 	printf("can't fetch interface\n");
-	exit(0);
+	goto err;
     }
 
     XtManageChild(motifanimmain);
@@ -196,14 +196,12 @@ int main(int argc, char *argv[])
     /*
      *  Call the routine that will fetch the animation variables.
      */
-
-    InitAnim() ;
-
-
+    InitAnim();
     XtAppMainLoop(app_context);
 
-    /* UNREACHABLE */
-    return (0);
+err:
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 static void InitAnim(void)
@@ -220,8 +218,9 @@ static void InitAnim(void)
 			XtDisplay(drawingArea),
 			(XtPointer *)&pint,
 			&return_type) != MrmSUCCESS) {
-	printf("Can't fetch literal anim_number in %s.uid\n",anim_name);
-	exit(0) ;
+	fprintf(stderr, "Can't fetch literal anim_number in %s.uid\n",anim_name);
+	XtAppSetExitFlag(app_context);
+	return;
     }
 
     nimage = (*pint > MAXIMAGES)?(MAXIMAGES-1):(*pint-1);
@@ -232,8 +231,9 @@ static void InitAnim(void)
 			XtDisplay(drawingArea),
 			(XtPointer *)&pint,
 			&return_type) != MrmSUCCESS) {
-	printf("Can't fetch literal anim_step in %s.uid\n",anim_name);
-	exit(0) ;
+	fprintf(stderr, "Can't fetch literal anim_step in %s.uid\n",anim_name);
+	XtAppSetExitFlag(app_context);
+	return;
     }
 
     step_size = *pint ;
@@ -251,7 +251,8 @@ static void InitAnim(void)
 				   DefaultScreen(XtDisplay(drawingArea))),
 			&panim[i]) != MrmSUCCESS) {
 	    fprintf(stderr, "Can't fetch uiliconname %s\n", uiliconname);
-	    exit (-1);
+	    XtAppSetExitFlag(app_context);
+	    return;
 	}
 	/* get the icons geometry with X standard requests */
 	XGetGeometry(XtDisplay(drawingArea),panim[i],&wdum,
@@ -265,8 +266,6 @@ static void InitAnim(void)
 		   GCGraphicsExposures, &gcv);
     speedcount = 0 ;
 }
-
-
 
 /**
   Background Work Procedure: it return the current value of stop
@@ -369,6 +368,6 @@ static void p_motifanim_exit(Widget w, XtPointer client, XtPointer callback)
 	(void)w;
 	(void)client;
 	(void)callback;
-	exit(EXIT_SUCCESS);
+	XtAppSetExitFlag(app_context);
 }
 

@@ -107,7 +107,9 @@ static String fallbacks[] = {
 
 void Exit(Widget w, XtPointer client, XtPointer call)
 {
-    exit(0);
+	(void)client;
+	(void)call;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*
@@ -512,15 +514,13 @@ specify which cell in the Icon Box each child should go.\n\
                                      ShowThisButton, NULL);
 
     XtAddCallback(quitPB, XmNactivateCallback, Exit, (XtPointer)0);
-
     XtAddCallback(pushButton, XmNactivateCallback, Explain, (XtPointer) 1);
-
     XtAddCallback(pushButton1, XmNactivateCallback, Explain, (XtPointer) 2);
-
     XtAddCallback(pushButton2, XmNactivateCallback, Explain, (XtPointer) 3);
-
     XtRealizeWidget(top);
 
     XtAppMainLoop(app);
-    return(0);
+    XtDestroyApplicationContext(app);
+    return 0;
 }
+

@@ -77,7 +77,9 @@ static String fallbacks[] = {
 
 void Exit(Widget w, XtPointer client, XtPointer call)
 {
-    exit(0);
+	(void)client;
+	(void)call;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*
@@ -666,9 +668,8 @@ Press the \"Explain...\" button to find out more about a particular resource.");
     XtAddCallback(togl_btn3, XmNvalueChangedCallback, Orient, (XtPointer)0);
 
     XtRealizeWidget(top);
-
     XtAppMainLoop(app);
-
-    /* appease compiler warning god */
-    return (0);
+    XtDestroyApplicationContext(app);
+    return 0;
 }
+

@@ -233,16 +233,15 @@ main(int argc, char *argv[])
     XtManageChild(appMain);
     XtRealizeWidget(shell);
     XtAppMainLoop(appContext);
+    XtDestroyApplicationContext(appContext);
     return 0;    /* make compiler happy */
 }
 
-static void
-ExitCb(
-    Widget w,
-    XtPointer cd,
-    XtPointer cb )
+static void ExitCb(Widget w, XtPointer cd, XtPointer cb)
 {
-    exit(0);
+	(void)cd;
+	(void)cb;
+    XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*****************************************************************

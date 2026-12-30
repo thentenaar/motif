@@ -245,12 +245,15 @@ int main(int argc, char* argv[])
 
   XtRealizeWidget(shell);
   XtAppMainLoop(context);
+  XtDestroyApplicationContext(context);
   return 0;    /* make compiler happy */
 }
 
 static void QuitAppl(Widget w, char *i, XmPushButtonCallbackStruct *e)
 {
-	exit(EXIT_SUCCESS);
+	(void)i;
+	(void)e;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 static void TextChanged(Widget w, XtPointer i, XtPointer i2)

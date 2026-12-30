@@ -77,6 +77,7 @@ XtAppContext appContext;
     XtManageChild(appMain);
     XtRealizeWidget(shell);
     XtAppMainLoop(appContext);
+    XtDestroyApplicationContext(appContext);
     return 0;
 }
 
@@ -97,10 +98,10 @@ ManageCb(Widget w,
 /*
  * ExitCb - Exit application.
  */
-static void
-ExitCb(Widget w,
-       XtPointer cd,
-       XtPointer cb)
+static void ExitCb(Widget w, XtPointer cd, XtPointer cb)
 {
-    exit(EXIT_SUCCESS);
+	(void)cd;
+	(void)cb;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
+

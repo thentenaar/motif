@@ -207,8 +207,8 @@ int main(int argc, char *argv[])
 
     XtRealizeWidget(toplevel);
     XtAppMainLoop(app_context);
-
-    return (0);
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 /* I wish C could initialized that statically, but it can't */

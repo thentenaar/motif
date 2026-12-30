@@ -246,17 +246,10 @@ main(int argc, char **argv)
     }
 
     XtRealizeWidget(top);
-
-	/*	Process events, unwrapping correctly.  */
-	while (!done)
-	{
-		XEvent event;
-		XtAppNextEvent(app_con, &event);
-        	XtDispatchEvent(&event);
-	}
+	XtAppMainLoop(app_con);
 	XtDestroyWidget(top);
 	XtDestroyApplicationContext(app_con);
-	exit(0);
+	return 0;
 }
 
 /**************************************************************
@@ -570,10 +563,11 @@ static void ConnectTogCB(Widget w, XtPointer client, XtPointer call)
  * Arguments:     This is an XtCallback
  * Returns:       Nothing
  */
-static void
-QuitCB(Widget w, XtPointer client, XtPointer call)
+static void QuitCB(Widget w, XtPointer client, XtPointer call)
 {
-	done = 1;
+	(void)client;
+	(void)call;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*

@@ -113,10 +113,9 @@ main (int argc, char **argv)
 
    XtRealizeWidget(top_level);
    XtAppMainLoop(app_context);
-   exit(0);
+   XtDestroyApplicationContext(app_context);
+   return 0;
 }
-
-
 
 void
 CreateSpinBoxes(Widget parent_of_spin_box)

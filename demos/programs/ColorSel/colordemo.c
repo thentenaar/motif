@@ -83,7 +83,9 @@ static String fallbacks[] = {
 
 void Exit(Widget w, XtPointer client, XtPointer call)
 {
-    exit(0);
+	(void)client;
+	(void)call;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(w));
 }
 
 /*
@@ -396,13 +398,11 @@ main(int argc, char **argv)
     holder.the_map = default_map;
 
     XtAddCallback(colorPB, XmNactivateCallback, GetColor, &holder);
-
     XtAddCallback(quitPB, XmNactivateCallback, Exit, (XtPointer)0);
-
     XtRealizeWidget(top);
 
     XtAppMainLoop(app);
-    return(0);
+    XtDestroyApplicationContext(app);
+    return 0;
 }
-
 

@@ -207,6 +207,7 @@ int main (int argc, char *argv[])
   XtAddEventHandler(pInfoList[LOCAL].shell, PropertyNotify, False, HandlePropertyChange, NULL);
   XtMapWidget(pInfoList[LOCAL].shell);
   XtAppMainLoop(app);
+  XtDestroyApplicationContext(app);
   return 0;
 }
 

@@ -151,8 +151,7 @@ static void DeleteUnit (Graphic *graph, Position x, Position y);
 /*-------------------------------------------------------------
 **	    Main body
 */
-int
-main(int argc, char	*argv[])
+int main(int argc, char	*argv[])
 {
     XtAppContext app_context;
     Widget      toplevel;
@@ -172,11 +171,9 @@ main(int argc, char	*argv[])
 
     XtRealizeWidget(toplevel);
     XtAppMainLoop(app_context);
-
-    /*NOTREACHED*/
-    exit(0);
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
-
 
 /*-------------------------------------------------------------
 **	Create a Main Window with a menubar, a command panel containing

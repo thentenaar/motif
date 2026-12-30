@@ -307,8 +307,8 @@ int main(int argc, char *argv[])
    XtPopup(this->shell, XtGrabNone);
    /* XtRealizeWidget(this->text_source); */
    XtAppMainLoop(theContext);
-
-   return 0;    /* make compiler happy */
+   XtDestroyApplicationContext(theContext);
+   return 0;
 }
 
 /* ===============================================================
@@ -495,15 +495,12 @@ void SetSensitive(Widget cascade, String item, Boolean sensitive)
  *   The Exit Callback. The root widget is passed as client data.
  *	Close properly. Exit.
  */
-
 static void ExitCallback(Widget button, Widget root,
-			 XmPushButtonCallbackStruct *call_data)
+                         XmPushButtonCallbackStruct *call_data)
 {
-   Display * dpy = XtDisplay(root);
-
-   XtDestroyWidget(root);
-   XtCloseDisplay(dpy);
-   exit(0);
+	(void)button;
+	(void)call_data;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(root));
 }
 
 /* ===============================================================

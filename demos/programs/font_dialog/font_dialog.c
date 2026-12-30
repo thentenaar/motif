@@ -160,6 +160,7 @@ int main(int argc, char *argv[])
 	/* Show our window and enter Xt's main loop */
 	XtRealizeWidget(top);
 	XtAppMainLoop(app);
+	XtDestroyApplicationContext(app);
 	return 0;
 }
 

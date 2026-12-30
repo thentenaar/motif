@@ -88,7 +88,8 @@ int main(int argc, char *argv[])
 
     XtRealizeWidget(toplevel);
     XtAppMainLoop(app_context);
-    return 0;    /* make compiler happy */
+    XtDestroyApplicationContext(app_context);
+    return 0;
 }
 
 /*-------------------------------------------------------------

@@ -20,7 +20,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
+ *
  */
 /*
  * HISTORY
@@ -30,9 +30,11 @@
 #include <Xm/Xm.h>
 #include "Help.h"
 
-void quitCB( Widget widget, char *tag, XmAnyCallbackStruct *callback_data )
+void quitCB(Widget widget, char *tag, XmAnyCallbackStruct *callback_data )
 {
-  exit(0);
+	(void)tag;
+	(void)callback_data;
+	XtAppSetExitFlag(XtWidgetToApplicationContext(widget));
 }
 
 /*
@@ -52,7 +54,7 @@ int main(int argc, String argv[])
   XmTabList tablist;
   Widget dismiss;
 
-  toplevel = XtVaAppInitialize(&app_context, "HelpOnHelp", NULL, 0, 
+  toplevel = XtVaAppInitialize(&app_context, "HelpOnHelp", NULL, 0,
 			       &argc, argv, NULL, NULL);
   n = 0;
   XtSetArg(args[n], XmdNhelpFile, "helpOn"); n++;
@@ -78,10 +80,10 @@ int main(int argc, String argv[])
   n = 0;
   XtSetArg(args[n], XmNfontName, "*courier-medium-r-*-12-*"); n++;
   XtSetArg(args[n], XmNfontType, XmFONT_IS_FONT); n++;
-  rend[i] = XmRenditionCreate(help, "program", args, n); i++; 
+  rend[i] = XmRenditionCreate(help, "program", args, n); i++;
   n = 0;
   XtSetArg(args[n], XmNunderlineType, XmSINGLE_LINE); n++;
-  rend[i] = XmRenditionCreate(help, "underline", args, n); i++; 
+  rend[i] = XmRenditionCreate(help, "underline", args, n); i++;
   /* Make a copy so that setvalues will work correctly */
   rt = XmRenderTableCopy(rt, NULL, 0);
   rt = XmRenderTableAddRenditions(rt, rend, i, XmMERGE_NEW);
@@ -89,12 +91,11 @@ int main(int argc, String argv[])
 
   XtVaSetValues(help, XmNrenderTable, rt, NULL, NULL);
   XmRenderTableFree(rt);
-
   XtManageChild(help);
-
   XtRealizeWidget(toplevel);
 
   XtAppMainLoop(app_context);
-
-  return 0;    /* make compiler happy */
+  XtDestroyApplicationContext(app_context);
+  return 0;
 }
+
