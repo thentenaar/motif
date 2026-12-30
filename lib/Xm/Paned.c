@@ -2750,7 +2750,7 @@ SetValues(Widget old, Widget request, Widget set,
 	}
 
 	XtSetArg(sargs[0], XmNcursor, XmPaned_sash_cursor(set_pw));
-	XtSetArg(sargs[1], XmNorientation, IsVert(set_pw) ? XmVERTICAL : XmHORIZONTAL);
+	XtSetArg(sargs[1], XmNorientation, IsVert(set_pw) ? XmHORIZONTAL : XmVERTICAL);
 	ForAllChildren(set_pw, childP) {
 	    pane = PaneInfo(*childP);
 	    if (pane->separator)  XtSetValues(pane->separator, sargs + 1, 1);
