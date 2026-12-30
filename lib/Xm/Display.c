@@ -32,9 +32,7 @@ static char rcsid[] = "$TOG: Display.c /main/23 1997/06/18 17:36:59 samborn $"
 #include <config.h>
 #endif
 
-
 #include <stdio.h>
-
 #include <fontconfig/fontconfig.h>
 #include <X11/Intrinsic.h>
 #include <X11/extensions/shape.h>
@@ -458,6 +456,17 @@ TreeUpdateHandler(
     }
 }
 
+/**
+ * Schedule destruction of our XmDisplay widget during Xt's Phase1Destroy.
+ */
+static void DisplayDestroyHook(Widget hook, XtPointer client, XtPointer call)
+{
+	XtDestroyHookData data = (XtDestroyHookData)call;
+
+	if (data->widget == hook)
+		XtDestroyWidget((Widget)client);
+}
+
 /************************************************************************
  *
  *  DisplayInitialize
@@ -588,9 +597,11 @@ DisplayInitialize(
 	}
     }
 
+    XtAddCallback(XtHooksOfDisplay(XtDisplayOfObject(new_widget)),
+                  XtNdestroyHook, DisplayDestroyHook,
+                  (XtPointer)new_widget);
     FcInit();
 }
-
 
 /************************************************************************
  *
@@ -638,17 +649,16 @@ DisplayDeleteChild(
  *  DisplayDestroy
  *
  ************************************************************************/
-static void
-DisplayDestroy(
-        Widget w )
+static void DisplayDestroy(Widget w)
 {
     XmDisplay dd = (XmDisplay) w ;
     XContext context;
 
+    XtRemoveCallback(XtHooksOfDisplay(XtDisplay(w)),
+                     XtNdestroyHook, DisplayDestroyHook, (XtPointer)w);
     _XmProcessLock();
     context = displayContext;
     _XmProcessUnlock();
-
 
     XtFree((char *) dd->display.modals);
 
@@ -667,8 +677,6 @@ DisplayDestroy(
     _XmVirtKeysDestroy (w);
 
     XDeleteContext( XtDisplay( w), None, context) ;
-
-    FcFini();
 }
 
 XmDropSiteManagerObject
@@ -1101,7 +1109,7 @@ GetDisplay(
 	    XDeleteProperty(display, XtWindow(xmDisplay), XA_WM_CLASS);
 	  }
 
-	return ((Widget)xmDisplay);
+	return (Widget)xmDisplay;
 }
 
 Widget
