@@ -1,5 +1,4 @@
-/* $XConsortium: ColorObjP.h /main/10 1996/12/16 18:30:49 drk $ */
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -20,14 +19,15 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
- * 
  */
-/*
- * HISTORY
- */
+
+/* HISTORY */
+/* $XConsortium: ColorObjP.h /main/10 1996/12/16 18:30:49 drk $ */
+
 #ifndef _XmColorObjP_h
 #define _XmColorObjP_h
 
+#include <Xm/deprecated.h>
 #include <Xm/VendorSP.h>
 
 #ifdef __cplusplus
@@ -72,7 +72,7 @@ typedef struct _XmColorObjPart {
     Boolean         	useColorObj;  /* read only resource variable */
     Boolean             useText;        /* use text color set id for text? */
     Boolean             useTextForList; /* use text color set id for lists? */
-    
+
     Boolean		useMask;
     Boolean		useMultiColorIcons;
     Boolean		useIconFileCache;
@@ -92,7 +92,7 @@ typedef struct _XmColorObjClassPart {
     XtPointer        extension;
 } XmColorObjClassPart;
 
-/* 
+/*
  * we make it a appShell subclass so it can have it's own instance
  * hierarchy
  */
@@ -129,7 +129,7 @@ typedef struct _XmColorObjRec      *XmColorObj;
 
 /********    Private Function Declarations    ********/
 
-extern Boolean XmeGetIconControlInfo( 
+extern Boolean XmeGetIconControlInfo(
                         Screen *screen,
                         Boolean *useMaskRtn,
                         Boolean *useMultiColorIconsRtn,
@@ -149,21 +149,17 @@ extern Boolean XmeGetColorObjData(
 		   short *secondary_id,
 		   short *text_id) ;
 
-extern Boolean XmeGetDesktopColorCells (
-                         Screen * screen, 
-			 Colormap colormap, 
-			 XColor * colors,  
-			 int n_colors,     
+extern Boolean XmeGetDesktopColorCells(
+			 Screen * screen,
+			 Colormap colormap,
+			 XColor * colors,
+			 int n_colors,
 			 int * ncolors_returns) ;
 
-extern Boolean XmeGetPixelData (
-			int screen_number,
-			int *colorUse,
-			XmPixelSet *pixelSet,
-			short *a,
-			short *i,
-			short *p,
-			short *s) ;
+XM_ALTERNATIVE(Use XmeGetColorObjData instead)
+extern Boolean XmeGetPixelData(int screen_number, int *colorUse,
+                               XmPixelSet *pixelSet, short *a,
+                               short *i, short *p, short *s);
 
 /********    End Private Function Declarations    ********/
 
