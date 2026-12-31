@@ -1,7 +1,7 @@
-/* $XConsortium: RCHook.c /main/10 1996/12/16 18:32:29 drk $ */
 /**
  * Motif
  *
+ * Copyright (c) 2026 Tim Hentenaar.
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
  *
  * These libraries and programs are free software; you can
@@ -22,11 +22,14 @@
  * Floor, Boston, MA 02110-1301 USA
  */
 
+/* $XConsortium: RCHook.c /main/10 1996/12/16 18:32:29 drk $ */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
 
 #include "XmI.h"
+#include "DisplayP.h"
 #include "ColorObjI.h"
 #include "RCHookI.h"
 
@@ -40,138 +43,88 @@
 
 void _XmRCColorHook(Widget w, ArgList alIn, Cardinal *acPtrIn)
 {
-    Arg al[10];
-    int ac;
-    unsigned char rcType;
-    static int mono, color, colorPrim, init=0;
-    static Screen *screen;
-    Pixmap  ditherPix, solidPix;
-    XmColorObj tmpColorObj=NULL;
-    Pixel  defaultBackground;
-    int depth = w->core.depth ;
-    Display *ColorObjCacheDisplay;
-    XContext ColorObjCache;
-    XmColorObj DefaultColorObj;
+	Arg al[10];
+	Boolean mono;
+	int ac, color, colorPrim;
+	unsigned char rcType;
+	Screen *screen;
+	Pixel white, black, default_background;
+	Pixmap  ditherPix, solidPix;
+	XmDisplay d;
+	XmColorObj co;
 
-    (void)alIn;
-    (void)acPtrIn;
-    _XmProcessLock();
-    ColorObjCacheDisplay = _XmColorObjCacheDisplay;
-    ColorObjCache = _XmColorObjCache;
-    DefaultColorObj = _XmDefaultColorObj;
-    _XmProcessUnlock();
+	(void)alIn;
+	(void)acPtrIn;
 
-    /** get the colorObj for this display connection **/
-    if (XFindContext(ColorObjCacheDisplay, (XID)XtDisplay(w),
-		     ColorObjCache, (XPointer *)&tmpColorObj) != 0)
-    {   /* none found, use default */
-	if (DefaultColorObj)
-	    tmpColorObj = DefaultColorObj;
-	else  /* this should NEVER happen... RowColInitHook won't get called */
-	    return;
-    }
+	/* XXX: Is this only used for menu bars? Is it still relevant? */
+    XtSetArg(al[0], XmNrowColumnType, &rcType);
+    XtSetArg(al[1], XmNbackground, &default_background);
+    XtGetValues(w, al, 2);
+	if (rcType != XmMENU_BAR)
+		return;
 
-    /** don't set colors if this display isn't using the color server **/
-    if (!tmpColorObj->color_obj.colorIsRunning)	return;
+	/* don't set colors if this display isn't using the color server */
+	d  = (XmDisplay)XmGetXmDisplay(XtDisplay(w));
+    co = (XmColorObj)((XmDisplayInfo *)(d->display.displayInfo))->color_obj;
+	if (!co || !co->color_obj.colorIsRunning || !co->color_obj.useColorObj)
+		return;
 
-    ac = 0;
-    XtSetArg (al[ac], XmNrowColumnType, &rcType);                ac++;
-    XtSetArg (al[ac], XmNbackground, &defaultBackground);        ac++;
-    XtGetValues (w, al, ac);
+	/* set to secondary, rather than primary */
+	mono      = co->color_obj.colorUse[co->color_obj.myScreen] == XmCO_BLACK_WHITE;
+	colorPrim = co->color_obj.primary;
+	color     = co->color_obj.secondary;
+	screen    = XtScreenOfObject((Widget)co);
+	white     = WhitePixelOfScreen(screen);
+	black     = BlackPixelOfScreen(screen);
 
-    if (rcType == XmMENU_BAR)  /* set to secondary, rather than primary */
-    {
-	_XmProcessLock();
-        if (!init)
-        {
-            if (tmpColorObj->color_obj.
-		colorUse[tmpColorObj->color_obj.myScreen] == XmCO_BLACK_WHITE)
-                mono = 1;
-            else
-                mono = 0;
+	/* if background didn't default to ColorObj, don't overwrite colors */
+	if (default_background != co->color_obj.myColors[colorPrim].bg)
+		return;
 
-            color = tmpColorObj->color_obj.secondary;
-            colorPrim = tmpColorObj->color_obj.primary;
-            screen = XtScreen(tmpColorObj);
-            init = 1;
-        }
-	_XmProcessUnlock();
+	ac = 0;
+	XtSetArg(al[ac], XmNbackground,        co->color_obj.myColors[color].bg); ac++;
+	XtSetArg(al[ac], XmNforeground,        co->color_obj.myColors[color].fg); ac++;
+	XtSetArg(al[ac], XmNtopShadowColor,    co->color_obj.myColors[color].ts); ac++;
+	XtSetArg(al[ac], XmNbottomShadowColor, co->color_obj.myColors[color].bs); ac++;
 
-	/** if background didn't default to ColorObj,
-	  don't overwrite colors **/
-	if (defaultBackground != tmpColorObj->color_obj.myColors[colorPrim].bg)
-	    return;
+	/** put dithers for top shadows if needed **/
+	if (XmCO_DitherTopShadow(co->color_obj.display, co->color_obj.myScreen,
+	                         &co->color_obj.myColors[color])) {
+		if (mono)
+			ditherPix = XmGetPixmapByDepth(screen, XmS50_foreground,
+			                               black, white, w->core.depth);
+		else
+			ditherPix = XmGetPixmapByDepth(screen, XmS50_foreground,
+			                               co->color_obj.myColors[color].bg,
+			                               white, w->core.depth);
+		XtSetArg(al[ac], XmNtopShadowPixmap, ditherPix); ac++;
+	} else if (XmCO_DitherTopShadow(co->color_obj.display, co->color_obj.myScreen,
+	                                &co->color_obj.myColors[colorPrim])) {
+		/* see if we need to "undo" primary dither */
+		/* simulate solid white (will happen for B_W case only) */
+		solidPix = XmGetPixmapByDepth(screen, "background", white, white, w->core.depth);
+		XtSetArg(al[ac], XmNtopShadowPixmap, solidPix); ac++;
+	}
 
-        ac = 0;
-        XtSetArg (al[ac], XmNbackground,
-                  tmpColorObj->color_obj.myColors[color].bg);        ac++;
-        XtSetArg (al[ac], XmNforeground,
-                  tmpColorObj->color_obj.myColors[color].fg);        ac++;
-        XtSetArg (al[ac], XmNtopShadowColor,
-                  tmpColorObj->color_obj.myColors[color].ts);        ac++;
-        XtSetArg (al[ac], XmNbottomShadowColor,
-                  tmpColorObj->color_obj.myColors[color].bs);        ac++;
+	/** put dithers for bottom shadows if needed **/
+	if (XmCO_DitherBottomShadow(co->color_obj.display, co->color_obj.myScreen,
+	                            &co->color_obj.myColors[color])) {
+		if (mono)
+			ditherPix = XmGetPixmapByDepth(screen, XmS50_foreground,
+			                               black, white, w->core.depth);
+		else
+			ditherPix = XmGetPixmapByDepth(screen, XmS50_foreground,
+			                               co->color_obj.myColors[color].bg,
+			                               black, w->core.depth);
+		XtSetArg(al[ac], XmNbottomShadowPixmap, ditherPix); ac++;
+	} else if (XmCO_DitherBottomShadow(co->color_obj.display, co->color_obj.myScreen,
+	                                &co->color_obj.myColors[colorPrim])) {
+		/* see if we need to "undo" primary dither */
+		/* simulate solid black (will happen for B_W case only) */
+		solidPix = XmGetPixmapByDepth(screen, "background", black, black, w->core.depth);
+		XtSetArg(al[ac], XmNbottomShadowPixmap, solidPix); ac++;
+	}
 
-        /** put dithers for top shadows if needed **/
-        if (XmCO_DitherTopShadow(tmpColorObj->color_obj.display,
-				 tmpColorObj->color_obj.myScreen,
-				 &tmpColorObj->color_obj.myColors[color]))
-        {
-            if (mono)
-                ditherPix = XmGetPixmapByDepth (screen, XmS50_foreground,
-                                         BlackPixelOfScreen(screen),
-                                         WhitePixelOfScreen(screen),
-					 depth);
-            else
-                ditherPix = XmGetPixmapByDepth (screen, XmS50_foreground,
-                                    tmpColorObj->color_obj.myColors[color].bg,
-                                         WhitePixelOfScreen(screen),
-					 depth);
-
-            XtSetArg (al[ac], XmNtopShadowPixmap, ditherPix);         ac++;
-        }
-        else      /** see if we need to "undo" primary dither **/
-        if (XmCO_DitherTopShadow(tmpColorObj->color_obj.display,
-				 tmpColorObj->color_obj.myScreen,
-				 &tmpColorObj->color_obj.myColors[colorPrim]))
-        {   /* simulate solid white (will happen for B_W case only)*/
-            solidPix = XmGetPixmapByDepth (screen, "background",
-					   WhitePixelOfScreen(screen),
-					   WhitePixelOfScreen(screen),
-					   depth);
-            XtSetArg (al[ac], XmNtopShadowPixmap, solidPix);          ac++;
-        }
-
-        /** put dithers for bottom shadows if needed **/
-        if (XmCO_DitherBottomShadow(tmpColorObj->color_obj.display,
-				    tmpColorObj->color_obj.myScreen,
-				    &tmpColorObj->color_obj.myColors[color]))
-        {
-            if (mono)
-                ditherPix = XmGetPixmapByDepth (screen, XmS50_foreground,
-						BlackPixelOfScreen(screen),
-						WhitePixelOfScreen(screen),
-						depth);
-            else
-                ditherPix = XmGetPixmapByDepth (screen, XmS50_foreground,
-                                   tmpColorObj->color_obj.myColors[color].bg,
-						BlackPixelOfScreen(screen),
-						depth);
-            XtSetArg (al[ac], XmNbottomShadowPixmap, ditherPix);      ac++;
-        }
-        else      /** see if we need to "undo" primary dither **/
-        if (XmCO_DitherBottomShadow(tmpColorObj->color_obj.display,
-				    tmpColorObj->color_obj.myScreen,
-				    &tmpColorObj->color_obj.myColors[colorPrim]))
-        {   /* simulate solid black (will happen for B_W case only)*/
-            solidPix = XmGetPixmapByDepth (screen, "background",
-					   BlackPixelOfScreen(screen),
-					   BlackPixelOfScreen(screen),
-					   depth);
-            XtSetArg (al[ac], XmNbottomShadowPixmap, solidPix);       ac++;
-        }
-
-        XtSetValues (w, al, ac);
-    }
+	XtSetValues(w, al, ac);
 }
 

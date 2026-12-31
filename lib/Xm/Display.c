@@ -529,18 +529,8 @@ DisplayInitialize(
     _XmInitByteOrderChar();
     xmDisplay->display.xmim_info = NULL;
 
-    xmDisplay->display.displayInfo = (XtPointer) XtNew(XmDisplayInfo);
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->TearOffCursor = 0L;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->UniqueStamp = 0L;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->destinationWidget=
-	(Widget)NULL;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->excParentPane.pane =
-	(Widget *)NULL;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->excParentPane.pane_list_size = 0;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->excParentPane.num_panes= 0;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->resetFocusFlag = 0;
-    ((XmDisplayInfo *)(xmDisplay->display.displayInfo))->traversal_in_progress=
-	FALSE;
+    xmDisplay->display.displayInfo = (XtPointer)XtNew(XmDisplayInfo);
+    memset(xmDisplay->display.displayInfo, 0, sizeof(XmDisplayInfo));
 
     xmDisplay->display.displayHasShapeExtension =
       XShapeQueryExtension(XtDisplay(xmDisplay), &dummy1, &dummy2);
@@ -651,32 +641,30 @@ DisplayDeleteChild(
  ************************************************************************/
 static void DisplayDestroy(Widget w)
 {
-    XmDisplay dd = (XmDisplay) w ;
-    XContext context;
+	XContext context;
+	XmDisplay dd = (XmDisplay)w;
 
-    XtRemoveCallback(XtHooksOfDisplay(XtDisplay(w)),
-                     XtNdestroyHook, DisplayDestroyHook, (XtPointer)w);
-    _XmProcessLock();
-    context = displayContext;
-    _XmProcessUnlock();
+	XtRemoveCallback(XtHooksOfDisplay(XtDisplay(w)),
+	                 XtNdestroyHook, DisplayDestroyHook, (XtPointer)w);
+	_XmProcessLock();
+	context = displayContext;
+	_XmProcessUnlock();
 
-    XtFree((char *) dd->display.modals);
+	if (((XmDisplayInfo *)(dd->display.displayInfo))->excParentPane.pane)
+		XtFree((XtPointer)((XmDisplayInfo *)(dd->display.displayInfo))->excParentPane.pane);
+	if (((XmDisplayInfo *)(dd->display.displayInfo))->color_obj)
+		XtDestroyWidget(((XmDisplayInfo *)(dd->display.displayInfo))->color_obj);
+	memset(dd->display.displayInfo, 0, sizeof(XmDisplayInfo));
+	XtFree((XtPointer)dd->display.displayInfo);
+	XtFree((XtPointer)dd->display.modals);
 
-    if (((XmDisplayInfo *)(dd->display.displayInfo))
-		->excParentPane.pane != (Widget *)NULL)
-	XtFree((char *) ((XmDisplayInfo *)(dd->display.displayInfo))
-		->excParentPane.pane);
-    XtFree((char *) dd->display.displayInfo);
+	/* Destroy the DropSiteManager object. */
+	if (dd->display.dsm)
+		XtDestroyWidget((Widget)dd->display.dsm);
 
-    /* Destroy the DropSiteManager object. */
-    if (dd->display.dsm != NULL)
-	XtDestroyWidget((Widget) dd->display.dsm);
-
-    _XmClearDisplayTables(XtDisplay(w));
-
-    _XmVirtKeysDestroy (w);
-
-    XDeleteContext( XtDisplay( w), None, context) ;
+	_XmClearDisplayTables(XtDisplay(w));
+	_XmVirtKeysDestroy(w);
+	XDeleteContext(XtDisplay(w), None, context);
 }
 
 XmDropSiteManagerObject

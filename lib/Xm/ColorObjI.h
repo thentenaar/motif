@@ -32,10 +32,6 @@
 /* defines for palette.c */
 #define VALUE_THRESHOLD 225
 
-externalref XmColorObj _XmDefaultColorObj;
-externalref XContext _XmColorObjCache;
-externalref Display  *_XmColorObjCacheDisplay;
-
 /********    Private Function Declarations    ********/
 
 extern void _XmColorObjCreate(

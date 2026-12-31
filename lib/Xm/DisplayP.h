@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 #ifndef _XmDisplayP_h
 #define _XmDisplayP_h
 
@@ -32,7 +32,6 @@
 /* A little incest */
 #include <Xm/DragCP.h>
 #include <Xm/VirtKeysP.h>
-
 #include <Xm/TearOffP.h>
 
 #ifdef __cplusplus
@@ -125,6 +124,7 @@ typedef struct _XmDisplayInfo {
   XmExcludedParentPaneRec excParentPane;/* TearOff.c */
   unsigned short resetFocusFlag;	/* TravAct.c */
   Boolean	traversal_in_progress;  /* Traversal.c */
+  Widget color_obj;                 /* ColorObj.c / RCHook.c */
 } XmDisplayInfo;
 
 typedef struct _XmDisplayRec{

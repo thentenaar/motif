@@ -29,10 +29,9 @@
 #include "XmI.h"
 #include "ColorObjI.h"
 #include <Xm/VendorSEP.h>
-#include "CallbackI.h"
+#include <Xm/DisplayP.h>
 #include "ColorI.h"
 #include "MessagesI.h"
-#include <X11/Xlibint.h>
 
 #if defined(__cplusplus) || defined(c_plusplus)
 #define  OBJ_CLASS(w)   (((ApplicationShellWidget)(w))->application.c_class)
@@ -43,27 +42,10 @@
 #define WARNING1	_XmMMsgColObj_0001
 #define WARNING2	_XmMMsgColObj_0002
 
-static int trap_XCloseDisplay(Display *disp, XExtCodes *codes);
-
-/** default should not be killed unless application is dying **/
-externaldef (colorobj) XmColorObj _XmDefaultColorObj = NULL;
-externaldef (colorobj) XContext _XmColorObjCache = 0;
-externaldef (colorobj) Display  *_XmColorObjCacheDisplay = NULL;
-
-
 /********    Static Function Declarations    ********/
 
-static void Destroy(
-                        Widget wid) ;
-static void DisplayDestroy(
-                        Widget wid,
-			XtPointer clientData,
-			XtPointer callData) ;
-static void Initialize(
-                        Widget rq,
-                        Widget nw,
-                        ArgList Args,
-                        Cardinal *numArgs) ;
+static void Destroy(Widget wid);
+static void Initialize(Widget rq, Widget nw, ArgList Args, Cardinal *numArgs);
 static void GetSelection(
                         Widget w,
                         XtPointer client_data,
@@ -258,8 +240,6 @@ XmColorObjClassRec xmColorObjClassRec =
 externaldef(xmcolorobjclass) WidgetClass
     xmColorObjClass = (WidgetClass)&xmColorObjClassRec;
 
-
-
 /**********************************************************************/
 /** _XmColorObjCreate() - initialize_hook() from Display object...   **/
 /**         Used to create a ColorObj.  Updated to support one per   **/
@@ -271,60 +251,32 @@ externaldef(xmcolorobjclass) WidgetClass
 /**         utilize seperate resource databases for "pseudo-apps".   **/
 /**                                                                  **/
 /**********************************************************************/
-void
-_XmColorObjCreate(
-        Widget w,
-        ArgList al,
-        Cardinal *acPtr )
+void _XmColorObjCreate(Widget w, ArgList args, Cardinal *num_args)
 {
-    String	name, obj_class;
+	XmDisplay d = (XmDisplay)w;
+	String name, obj_class;
 
-    /** don't create if in initialization of the color server **/
-    /** that's for dtsession itself being a motif app */
-    if (XtIsApplicationShell(w))
-            if ( strcmp(OBJ_CLASS(w), XmSCOLOR_SRV_NAME) == 0 ) {
+    (void)args;
+    (void)num_args;
+
+	/**
+	 * don't create if in initialization of the color server.
+	 * that's for dtsession itself being a motif app
+	 */
+	if (XtIsApplicationShell(w) && !strcmp(OBJ_CLASS(w), XmSCOLOR_SRV_NAME))
 		return;
-	    }
 
-    /** this is really gross but it makes the resources work right **/
-    XtGetApplicationNameAndClass(XtDisplay(w), &name, &obj_class);
-    _XmProcessLock();
-    xmColorObjClass->core_class.class_name = obj_class;
-    _XmProcessUnlock();
-    XtAppCreateShell(name, obj_class, xmColorObjClass, XtDisplay(w), NULL, 0);
+	/** this is really gross but it makes the resources work right **/
+	XtGetApplicationNameAndClass(XtDisplay(w), &name, &obj_class);
+	_XmProcessLock();
+	xmColorObjClass->core_class.class_name = obj_class;
+	_XmProcessUnlock();
 
-    /** set up destroy callback on display object for this ColorObj **/
-    XtAddCallback(w, XmNdestroyCallback, DisplayDestroy, NULL);
+	if (!XtIsSubclass(w, xmDisplayClass))
+		d = (XmDisplay)XmGetXmDisplay(XtDisplay(w));
+	((XmDisplayInfo *)(d->display.displayInfo))->color_obj =
+		XtAppCreateShell(name, obj_class, xmColorObjClass, XtDisplay(w), NULL, 0);
 }
-
-
-/**********************************************************************/
-/** DisplayDestroy()                                                 **/
-/**        Display object is being destroyed... destroy associated   **/
-/**        colorObj if there is one.                                 **/
-/**                                                                  **/
-/**********************************************************************/
-static void
-DisplayDestroy( Widget wid, XtPointer clientData, XtPointer callData )
-{
-    XmColorObj tmpColorObj=NULL;
-    XContext context;
-
-    _XmProcessLock();
-    context = _XmColorObjCache;
-    _XmProcessUnlock();
-
-    if (_XmColorObjCacheDisplay)
-    if ( XFindContext(_XmColorObjCacheDisplay, (XID)XtDisplay(wid), context,
-	 (XPointer *)&tmpColorObj) == 0)
-    {
-	if (tmpColorObj)
-	{
- 	    XtDestroyWidget((Widget)tmpColorObj);
-	}
-    }
-}
-
 
 /**********************************************************************/
 /** Destroy()                                                        **/
@@ -335,11 +287,6 @@ static void
 Destroy( Widget wid )
 {
     XmColorObj tmpColorObj = (XmColorObj)wid;
-    XContext context;
-
-    _XmProcessLock();
-    context = _XmColorObjCache;
-    _XmProcessUnlock();
 
     if (tmpColorObj->color_obj.colors)
        XtFree ((char *) tmpColorObj->color_obj.colors);
@@ -347,25 +294,6 @@ Destroy( Widget wid )
        XtFree ((char *) tmpColorObj->color_obj.atoms);
     if (tmpColorObj->color_obj.colorUse)
        XtFree ((char *) tmpColorObj->color_obj.colorUse);
-
-    if (_XmColorObjCacheDisplay)
-	XDeleteContext(_XmColorObjCacheDisplay,
-	               (XID)tmpColorObj->color_obj.display,
-	               context);
-
-     _XmProcessLock();
-
-    /* we're destory the "default" color obj, which shouldn't
-       be use anyway, set it to null. A better solution would be
-       to look for a new default, but XmeGetPixelData is obsolete
-       API anyway */
-    if (tmpColorObj == _XmDefaultColorObj) {
-	_XmDefaultColorObj = NULL;
-
-	_XmColorObjCacheDisplay = NULL;
-    }
-
-    _XmProcessUnlock();
 }
 
 
@@ -373,12 +301,7 @@ Destroy( Widget wid )
 /** Initialize()                                                     **/
 /**                                                                  **/
 /**********************************************************************/
-static void
-Initialize(
-        Widget rq,
-        Widget nw,
-        ArgList Args,
-        Cardinal *numArgs)
+static void Initialize(Widget rq, Widget nw, ArgList Args, Cardinal *numArgs)
 {
     XmColorObj new_obj = (XmColorObj) nw ;
     int      i, nscreens;
@@ -388,7 +311,6 @@ Initialize(
     /* window id of the selection owner */
     Window SelectionOwner ;
     int result, isNotNews ;
-    XExtCodes *xExt;
 
     (void)rq;
     (void)Args;
@@ -407,28 +329,8 @@ Initialize(
     new_obj->color_obj.colors = NULL;
     new_obj->color_obj.atoms = NULL;
     new_obj->color_obj.colorUse = NULL;
-
     new_obj->color_obj.display = XtDisplay(new_obj);
-    new_obj->color_obj.numScreens = nscreens =
-      ScreenCount(new_obj->color_obj.display);
-
-    /** initialize default colorObj and context if needed **/
-    _XmProcessLock();
-    if (!_XmColorObjCache) _XmColorObjCache = XUniqueContext();
-
-    if (_XmColorObjCacheDisplay == NULL) {
-        _XmColorObjCacheDisplay = new_obj->color_obj.display;
-        xExt = XAddExtension(_XmColorObjCacheDisplay);
-        XESetCloseDisplay(_XmColorObjCacheDisplay, xExt->extension, trap_XCloseDisplay);
-    }
-
-    if (_XmDefaultColorObj == NULL)
-        _XmDefaultColorObj = new_obj;
-
-    /** add new colorObj to the cache **/
-    XSaveContext(_XmColorObjCacheDisplay, (XID)new_obj->color_obj.display,
-		 _XmColorObjCache, (XPointer)new_obj);
-    _XmProcessUnlock();
+    new_obj->color_obj.numScreens = nscreens = ScreenCount(new_obj->color_obj.display);
 
     /** if useColorObj = False, don't initialize or allocate color data **/
     if (new_obj->color_obj.useColorObj)
@@ -1204,38 +1106,34 @@ UpdateXrm(
     }
 }
 
-
 /**********************************************************************/
 /** XmeGetIconControlInfo                                            **/
 /**              Get information needed for XmpGetIconFileName       **/
 /**********************************************************************/
-Boolean
-XmeGetIconControlInfo(
-        Screen  *screen,
-	Boolean *useMaskRtn,
-        Boolean *useMultiColorIconsRtn,
-        Boolean *useIconFileCacheRtn)
+Boolean XmeGetIconControlInfo(Screen *screen, Boolean *useMaskRtn,
+                              Boolean *useMultiColorIconsRtn,
+                              Boolean *useIconFileCacheRtn)
 {
-    XmColorObj tmpColorObj = _XmDefaultColorObj;
+	XmDisplay d;
+	XmColorObj co;
 
-    (void)screen;
-    _XmProcessLock();
-    /* return False if color srv is not running, or color obj not used */
-    if (!tmpColorObj || !tmpColorObj->color_obj.colorIsRunning ||
-	!tmpColorObj->color_obj.useColorObj)
-    {
-	*useMaskRtn = *useMultiColorIconsRtn = *useIconFileCacheRtn = True ;
+	d  = (XmDisplay)XmGetXmDisplay(DisplayOfScreen(screen));
+	co = (XmColorObj)((XmDisplayInfo *)(d->display.displayInfo))->color_obj;
+	_XmProcessLock();
+
+	/* return False if color srv is not running, or color obj not used */
+	if (!co || !co->color_obj.colorIsRunning || !co->color_obj.useColorObj) {
+		*useMaskRtn = *useMultiColorIconsRtn = *useIconFileCacheRtn = True;
+		_XmProcessUnlock();
+		return False;
+	}
+
+	*useMaskRtn            = co->color_obj.useMask;
+	*useMultiColorIconsRtn = co->color_obj.useMultiColorIcons;
+	*useIconFileCacheRtn   = co->color_obj.useIconFileCache;
 	_XmProcessUnlock();
-        return False;
-    }
-    *useMaskRtn = tmpColorObj->color_obj.useMask;
-    *useMultiColorIconsRtn = tmpColorObj->color_obj.useMultiColorIcons;
-    *useIconFileCacheRtn = tmpColorObj->color_obj.useIconFileCache;
-    _XmProcessUnlock();
-    return True;
+	return True;
 }
-
-
 
 /**********************************************************************/
 /** XmeGetColorObjData()                                             **/
@@ -1245,67 +1143,52 @@ XmeGetIconControlInfo(
 /**  for instance, to access the primary background, use
              primary_background = pixelSet[primary_id].bg ;          */
 /**********************************************************************/
-Boolean
-XmeGetColorObjData(Screen * screen,
-		   int *colorUse,
-		   XmPixelSet *pixelSet,
-		   unsigned short num_pixelSet,
-		   short *active_id,
-		   short *inactive_id,
-		   short *primary_id,
-		   short *secondary_id,
-		   short *text_id)
+Boolean XmeGetColorObjData(Screen *screen, int *colorUse, XmPixelSet *pixelSet,
+                           unsigned short num_pixelSet, short *active_id,
+                           short *inactive_id, short *primary_id,
+                           short *secondary_id, short *text_id)
 {
-    XmColorObj tmpColorObj ;
-    int screen_num, k ;
+	XmDisplay d;
+	XmColorObj co;
+	int screen_num, k;
 
-    /* find the color obj for this screen's display */
-    if ((!_XmColorObjCacheDisplay) || (XFindContext(_XmColorObjCacheDisplay,
-	             (XID)XDisplayOfScreen(screen),
-	             _XmColorObjCache,
-	             (XPointer *)&tmpColorObj) != 0)) {
-        /* no color obj for this display */
-	return False ;
-    }
+	/* Lookup the color object by the Screen */
+	d = (XmDisplay)XmGetXmDisplay(DisplayOfScreen(screen));
+	if (!(co = (XmColorObj)((XmDisplayInfo *)(d->display.displayInfo))->color_obj))
+		return False;
 
-    /* return False if color srv is not running, or color obj not used */
-    _XmProcessLock();
-    if (!tmpColorObj ||
-	!tmpColorObj->color_obj.useColorObj ||
-	!tmpColorObj->color_obj.colorIsRunning) {
-      _XmProcessUnlock();
-      return False;
-    }
+	/* return False if color srv is not running, or color obj not used */
+	_XmProcessLock();
+	if (!co || !co->color_obj.useColorObj || !co->color_obj.colorIsRunning) {
+		_XmProcessUnlock();
+		return False;
+	}
 
-    screen_num = XScreenNumberOfScreen(screen) ;
+	/* return False if screen invalid */
+	screen_num = XScreenNumberOfScreen(screen);
+	if (screen_num >= co->color_obj.numScreens) {
+		_XmProcessUnlock();
+		return False;
+	}
 
-    /* return False if screen invalid */
-    if (screen_num >= tmpColorObj->color_obj.numScreens) {
+    if (colorUse) *colorUse = co->color_obj.colorUse[screen_num];
+	for (k = 0; k < num_pixelSet; k++) {
+		pixelSet[k].fg = co->color_obj.colors[screen_num][k].fg;
+		pixelSet[k].bg = co->color_obj.colors[screen_num][k].bg;
+		pixelSet[k].ts = co->color_obj.colors[screen_num][k].ts;
+		pixelSet[k].bs = co->color_obj.colors[screen_num][k].bs;
+		pixelSet[k].sc = co->color_obj.colors[screen_num][k].sc;
+	}
+
+	if (active_id)    *active_id    = (short)co->color_obj.active;
+	if (inactive_id)  *inactive_id  = (short)co->color_obj.inactive;
+	if (primary_id)   *primary_id   = (short)co->color_obj.primary;
+	if (secondary_id) *secondary_id = (short)co->color_obj.secondary;
+	if (text_id)      *text_id      = (short)co->color_obj.text;
+
 	_XmProcessUnlock();
-        return False;
-    }
-
-    if (colorUse) *colorUse = tmpColorObj->color_obj.colorUse[screen_num];
-
-    for (k = 0; k < num_pixelSet; k++)
-    {
-        pixelSet[k].fg = tmpColorObj->color_obj.colors[screen_num][k].fg;
-        pixelSet[k].bg = tmpColorObj->color_obj.colors[screen_num][k].bg;
-        pixelSet[k].ts = tmpColorObj->color_obj.colors[screen_num][k].ts;
-        pixelSet[k].bs = tmpColorObj->color_obj.colors[screen_num][k].bs;
-        pixelSet[k].sc = tmpColorObj->color_obj.colors[screen_num][k].sc;
-    }
-
-    if (active_id) *active_id = (short)tmpColorObj->color_obj.active;
-    if (inactive_id) *inactive_id = (short)tmpColorObj->color_obj.inactive;
-    if (primary_id) *primary_id = (short)tmpColorObj->color_obj.primary;
-    if (secondary_id) *secondary_id = (short)tmpColorObj->color_obj.secondary;
-    if (text_id) *text_id = (short)tmpColorObj->color_obj.text;
-
-    _XmProcessUnlock();
-    return True;
+	return True;
 }
-
 
 /**********************************************************************/
 /** XmeGetPixelData()                                                **/
@@ -1315,33 +1198,18 @@ XmeGetColorObjData(Screen * screen,
 /**      Obsolete: doesn't always use the correct display in a
                    multi display app...  */
 /**********************************************************************/
-Boolean
-XmeGetPixelData(
-        int screen_number,
-        int *colorUse,
-        XmPixelSet *pixelSet,
-        short *a,
-        short *i,
-        short *p,
-        short *s )
+Boolean XmeGetPixelData(int screen_number, int *colorUse, XmPixelSet *pixelSet,
+                        short *a, short *i, short *p, short *s)
 {
-    Display * display ;
+	Display *display;
 
-    _XmProcessLock();
-    if (_XmDefaultColorObj)
-	display = XtDisplay(_XmDefaultColorObj) ;
-    else
-	return False ;
-    _XmProcessUnlock();
+	if (!(display = _XmGetDefaultDisplay()))
+		return False;
 
-    return XmeGetColorObjData(XScreenOfDisplay(display, screen_number),
-			  colorUse,
-			  pixelSet, XmCO_NUM_COLORS,
-			  a, i, p, s, NULL);
-
+	return XmeGetColorObjData(XScreenOfDisplay(display, screen_number),
+	                          colorUse, pixelSet, XmCO_NUM_COLORS,
+	                          a, i, p, s, NULL);
 }
-
-
 
 static
 Boolean NotBW(Screen* screen, Pixel pixel)
@@ -1507,13 +1375,6 @@ XmeGetDesktopColorCells (Screen * screen,
 	return True;
 }
 
-static int trap_XCloseDisplay(Display *disp, XExtCodes *codes)
-{
-    if (disp == _XmColorObjCacheDisplay)
-    	_XmColorObjCacheDisplay = NULL;
-    return 0;
-}
-
 /**********************************************************************/
 /** XmeUseColorObj()                                                 **/
 /**           Return False if color is not working for some reason.  **/
@@ -1522,21 +1383,13 @@ static int trap_XCloseDisplay(Display *disp, XExtCodes *codes)
 /**           problem with the color server or color object.         **/
 /**                                                                  **/
 /**********************************************************************/
-Boolean
-XmeUseColorObj( void )
+Boolean XmeUseColorObj(void)
 {
-    XmColorObj tmpColorObj = _XmDefaultColorObj;
+	XmDisplay d;
+	XmColorObj co;
 
-    _XmProcessLock();
-    if (!tmpColorObj ||
-      !tmpColorObj->color_obj.colorIsRunning ||
-      !tmpColorObj->color_obj.useColorObj) {
-      _XmProcessUnlock();
-      return False;
-    }
-    else {
-      _XmProcessUnlock();
-      return True;
-    }
+	d  = (XmDisplay)XmGetXmDisplay(_XmGetDefaultDisplay());
+	co = (XmColorObj)((XmDisplayInfo *)(d->display.displayInfo))->color_obj;
+	return co && co->color_obj.colorIsRunning && co->color_obj.useColorObj;
 }
 
