@@ -21,9 +21,8 @@
  * Floor, Boston, MA 02110-1301 USA
  */
 
-/*
- * Motif Release 1.2.3
-*/
+/* Motif Release 1.2.3 */
+
 #ifdef HAVE_CONFIG_H
 #include <config.h>
 #endif
@@ -3382,11 +3381,9 @@ ProcessScreenListResource (void)
  *  --------
  *
  ******************************<->***********************************/
-
-void
-ProcessWmColors (WmScreenData *pSD)
+void ProcessWmColors(WmScreenData *pSD)
 {
-    short active, inactive, primary, secondary;
+    short active, inactive, primary, secondary, text;
 
     if ((pSD->pPixelData = (XmPixelSet *)
 	    XtMalloc (XmCO_NUM_COLORS * sizeof(XmPixelSet))))
@@ -3394,38 +3391,31 @@ ProcessWmColors (WmScreenData *pSD)
         /*
 	 *
 	 *
-	 *  ASSUMPTION:  If XmeGetPixelData() returns true,
+	 *  ASSUMPTION:  If XmeGetColorObjData() returns True,
 	 *  we have a good color server at our disposal.
 	 *
 	 *
 	 */
-	if (XmeGetPixelData (pSD->screen, &pSD->colorUse,
-				pSD->pPixelData, &active, &inactive,
-				&primary, &secondary))
+	if (XmeGetColorObjData(XScreenOfDisplay(DISPLAY, pSD->screen),
+				&pSD->colorUse, pSD->pPixelData, XmCO_NUM_COLORS,
+				&active, &inactive, &primary, &secondary, &text))
 	{
-	    pSD->pActivePixelSet = &(pSD->pPixelData[active]);
-	    pSD->pInactivePixelSet = &(pSD->pPixelData[inactive]);
-	    pSD->pPrimaryPixelSet = &(pSD->pPixelData[primary]);
-	    pSD->pSecondaryPixelSet = &(pSD->pPixelData[secondary]);
-
-            /*  Hack here.  The index "4" is the proper array reference.   */
-	    /*  This is used because XmGetPixelData has not been properly  */
-	    /*  updated.                                                   */
-
-	    pSD->pTextPixelSet = &(pSD->pPixelData[3]);
-
-	    wmGD.statusColorServer = CSERVE_NORMAL;
-
+	    pSD->pActivePixelSet    = &pSD->pPixelData[active];
+	    pSD->pInactivePixelSet  = &pSD->pPixelData[inactive];
+	    pSD->pPrimaryPixelSet   = &pSD->pPixelData[primary];
+	    pSD->pSecondaryPixelSet = &pSD->pPixelData[secondary];
+	    pSD->pTextPixelSet      = &pSD->pPixelData[text];
+	    wmGD.statusColorServer  = CSERVE_NORMAL;
 	}
 	else
 	{
-	    XtFree((char *)pSD->pPixelData);
-	    pSD->pPixelData = NULL;
-	    pSD->pActivePixelSet = NULL;
-	    pSD->pInactivePixelSet = NULL;
-	    pSD->pPrimaryPixelSet = NULL;
+	    XtFree((XtPointer)pSD->pPixelData);
+	    pSD->pPixelData         = NULL;
+	    pSD->pActivePixelSet    = NULL;
+	    pSD->pInactivePixelSet  = NULL;
+	    pSD->pPrimaryPixelSet   = NULL;
 	    pSD->pSecondaryPixelSet = NULL;
-	    pSD->pTextPixelSet = NULL;
+	    pSD->pTextPixelSet      = NULL;
 	}
     }
     else
@@ -3433,7 +3423,6 @@ ProcessWmColors (WmScreenData *pSD)
 	Warning (((char *)GETMESSAGE(62, 22, "Insufficient memory for color data")));
 	ExitWM (WM_ERROR_EXIT_VALUE);
     }
-
 } /* END OF FUNCTION ProcessWmColors */
 
 
