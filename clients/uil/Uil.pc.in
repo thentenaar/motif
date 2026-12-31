@@ -6,7 +6,6 @@ includedir=@includedir@
 Name: uil
 Description: Motif UIL Library
 Version: @XM_VERSION@
-Requires: motif
-Requires.private: xpm xt xft xmu xext x11
+Requires: motif = @XM_VERSION@, Mrm = @XM_VERSION@
 Cflags: -I${includedir}
 Libs: -L${libdir} -lUil

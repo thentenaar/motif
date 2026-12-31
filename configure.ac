@@ -315,6 +315,15 @@ solaris2.*)
 esac
 AC_SUBST([NO_UNDEF], [_NO_UNDEF])
 
+dnl Dependencies for pkgconfig
+MOTIF_PC_DEPS="x11 xt xmu xext xft >= 2 xpm xrender fontconfig"
+AS_IF([test "x$with_xcursor"  = "xyes"],[MOTIF_PC_DEPS="${MOTIF_PC_DEPS} xcursor"])
+AS_IF([test "x$with_xrandr"   = "xyes"],[MOTIF_PC_DEPS="${MOTIF_PC_DEPS} xrandr"])
+AS_IF([test "x$with_xinerama" = "xyes"],[MOTIF_PC_DEPS="${MOTIF_PC_DEPS} xinerama"])
+AS_IF([test "x$with_jpeg"     = "xyes"],[MOTIF_PC_DEPS="${MOTIF_PC_DEPS} libjpeg"])
+AS_IF([test "x$with_png"      = "xyes"],[MOTIF_PC_DEPS="${MOTIF_PC_DEPS} libpng"])
+AC_SUBST([MOTIF_PC_DEPS])
+
 AC_CONFIG_HEADERS(include/config.h lib/Xm/Xm.h)
 AC_CONFIG_FILES([
 Makefile \

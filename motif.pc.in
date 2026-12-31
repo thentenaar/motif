@@ -6,7 +6,6 @@ includedir=@includedir@
 Name: motif
 Description: Motif User Interface Toolkit
 Version: @XM_VERSION@
-Requires: xt xft >= 2
-Requires.private: xpm xt xft xmu xext x11 xrender
+Requires: @MOTIF_PC_DEPS@
 Cflags: -I${includedir}
-Libs: -L${libdir} -lXm
+Libs: -L${libdir} -lXm -lm

@@ -6,7 +6,6 @@ includedir=@includedir@
 Name: mrm
 Description: Motif Resource Manager
 Version: @XM_VERSION@
-Requires: motif
-Requires.private: xpm xt xft xmu xext x11
+Requires: motif = @XM_VERSION@
 Cflags: -I${includedir}
 Libs: -L${libdir} -lMrm
