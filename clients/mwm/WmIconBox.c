@@ -522,10 +522,8 @@ void MakeScrolledWindow (WmWorkspaceData *pWS, IconBoxData *pIBD)
 					pIBD->frameWidget,
 					(ArgList)setArgs, i);
 
-#ifndef MOTIF_ONE_DOT_ONE
     XtAddCallback(pIBD->scrolledWidget, XmNtraverseObscuredCallback,
 		  (XtCallbackProc) IconScrollVisibleCallback, NULL);
-#endif
 
     XtAddEventHandler(pIBD->scrolledWidget,
 			StructureNotifyMask,
@@ -3265,8 +3263,6 @@ void ShowClientIconState (ClientData *pCD, int newState)
 
 } /* END FUNCTION ShowClientIconState */
 
-
-#ifndef MOTIF_ONE_DOT_ONE
 /*************************************<->*************************************
  *
  *  IconScrollVisibleCallback
@@ -3290,8 +3286,6 @@ void IconScrollVisibleCallback(Widget w, XPointer client_data, XmAnyCallbackStru
 		    IB_MARGIN_WIDTH, IB_MARGIN_HEIGHT);
 */
 } /* END OF FUNCTION IconScrollVisibleCallback */
-
-#endif
 
 /*************************************<->*************************************
  *
