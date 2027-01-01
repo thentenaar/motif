@@ -1,4 +1,3 @@
-/* $TOG: ComboBox.c /main/16 1999/07/28 10:59:19 vipin $ */
 /**
  * Motif
  *
@@ -21,6 +20,8 @@
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
  */
+
+/* $TOG: ComboBox.c /main/16 1999/07/28 10:59:19 vipin $ */
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -3089,28 +3090,26 @@ CreateEditBox(Widget    parent,
  *	Creates the pulldown shell for the list if the ComboBox is
  * a XmDROP_DOWN_COMBO_BOX or a XmDROP_DOWN_LIST.
  */
-static Widget
-CreatePulldown(Widget    parent,
-	       String    name,
-	       Widget    w,	/* unused */
-	       ArgList   arglist,
-	       Cardinal *num_args)
+static Widget CreatePulldown(Widget parent, String name, Widget w,
+                             ArgList arglist, Cardinal *num_args)
 {
   Widget   shell;
   Arg      args[4];
   ArgList  merged_args;
-  Cardinal n;
+  Cardinal n = 0;
+  Atom type;
 
-  n = 0;
-  XtSetArg(args[n], XmNlayoutDirection, LayoutM(parent)), n++;
-  XtSetArg(args[n], XmNownerEvents, True), n++;
-  XtSetArg(args[n], XmNgrabStyle, GrabModeSync), n++;
+  type = XInternAtom(XtDisplay(parent), XmI_NET_WM_WINDOW_TYPE_COMBO, False);
+  XtSetArg(args[n], XmNlayoutDirection, LayoutM(parent)); n++;
+  XtSetArg(args[n], XmNownerEvents, True); n++;
+  XtSetArg(args[n], XmNgrabStyle, GrabModeSync); n++;
+  XtSetArg(args[n], XmNewmhWindowType, type); n++;
+
   assert(n <= XtNumber(args));
   merged_args = XtMergeArgLists(arglist, *num_args, args, n);
   shell = XtCreatePopupShell(name, xmGrabShellWidgetClass, parent,
 			     merged_args, n + *num_args);
-  XtFree((char*)merged_args);
-
+  XtFree((XtPointer)merged_args);
   return shell;
 }
 
