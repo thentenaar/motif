@@ -1979,27 +1979,30 @@ SBBtnUpEH(Widget w,
  *	Returns:       none.
  */
 
-static void
-CreatePopup(Widget w, ArgList args, Cardinal num_args)
+static void CreatePopup(Widget w, ArgList args, Cardinal num_args)
 {
     XmDropDownWidget cbw = (XmDropDownWidget) w;
     Arg *new_list, largs[10];
     Cardinal num_largs;
     Widget sb;
+    Atom type;
+
+    type = XInternAtom(XtDisplay(w), XmI_NET_WM_WINDOW_TYPE_COMBO, False);
 
     num_largs = 0;
     XtSetArg(largs[num_largs], XmNoverrideRedirect, True); num_largs++;
     XtSetArg(largs[num_largs], XmNsaveUnder, True); num_largs++;
     XtSetArg(largs[num_largs], XmNallowShellResize, True); num_largs++;
     XtSetArg(largs[num_largs], XmNancestorSensitive, True); num_largs++;
-    XtSetArg(largs[num_largs], XmNownerEvents, True), num_largs++;
-    XtSetArg(largs[num_largs], XmNgrabStyle, GrabModeSync), num_largs++;
+    XtSetArg(largs[num_largs], XmNownerEvents, True); num_largs++;
+    XtSetArg(largs[num_largs], XmNgrabStyle, GrabModeSync); num_largs++;
+    XtSetArg(largs[num_largs], XmNewmhWindowType, type); num_largs++;
     new_list = XtMergeArgLists(args, num_args, largs, num_largs);
     XmDropDown_popup_shell(cbw) = XtCreatePopupShell("popupShell",
 						xmGrabShellWidgetClass, w,
 						new_list,
 						num_largs + num_args);
-    XtFree((char *) new_list);
+    XtFree((XtPointer)new_list);
    	XtAddCallback(XmDropDown_popup_shell(cbw), XmNpopdownCallback, PopdownDone , (XtPointer) w);
 
     /*
