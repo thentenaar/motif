@@ -49,9 +49,6 @@ static char rcsid[] = "$TOG: WmInitWs.c /main/18 1999/09/20 15:18:22 mgreess $"
 #define DTWM_NEED_FNTPL
 #include "WmIBitmap.h"
 #endif /* PANELIST */
-#ifndef NO_OL_COMPAT
-#include "WmOL.h"
-#endif /* NO_OL_COMPAT */
 #include <X11/Xos.h>
 #include <X11/cursorfont.h>
 #include <Xm/Xm.h>
@@ -756,9 +753,6 @@ void InitWmGlobal (int argc, char *argv [], char *environ [])
                     wmGD.xa_DT_WM_LOCK_DISPLAY = atoms[XA_DT_WM_LOCK_DISPLAY];
                     wmGD.xa_DT_WM_READY = atoms[XA_DT_WM_READY];
 #endif /* WSM */
-#ifndef NO_OL_COMPAT
-		    InitOLCompat();
-#endif /* NO_OL_COMPAT */
 		    wmGD.hasShape = XShapeQueryExtension (DISPLAY,
 							  &wmGD.shapeEventBase,
 							  &wmGD.shapeErrorBase);

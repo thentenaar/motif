@@ -54,7 +54,6 @@ WmInitWs.h \
 WmKeyFocus.h \
 WmManage.h \
 WmMenu.h \
-WmOL.h \
 WmProperty.h \
 WmProtocol.h \
 WmResCvt.h \

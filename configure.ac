@@ -269,7 +269,6 @@ AC_DEFINE_UNQUOTED(
 )
 
 dnl Defines/substitutions for mwm
-AC_DEFINE([NO_OL_COMPAT], 1, "No OL Compatability")
 AC_SUBST([CDE_INSTALLATION_TOP], "\${prefix}/dt")
 AC_SUBST([CDE_CONFIGURATION_TOP], "\${prefix}/etc/dt")
 

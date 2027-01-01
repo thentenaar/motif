@@ -223,9 +223,6 @@ GetClientInfo (WmScreenData *pSD, Window clientWindow, long manageFlags)
     pCD->piconBottomShadows = NULL;
     pCD->internalBevel = (wmGD.frameStyle == WmSLAB) ? 0 :
 						FRAME_INTERNAL_SHADOW_WIDTH;
-#ifndef NO_OL_COMPAT
-    pCD->bPseudoTransient = False;
-#endif /* NO_OL_COMPAT */
 
     pCD->maxWidth = pCD->maxWidthLimit = BIGSIZE;
     pCD->maxHeight = pCD->maxHeightLimit = BIGSIZE;
@@ -616,10 +613,6 @@ int i;
     pCD->iconY = 0;
 #endif /* WSM */
     pCD->windowGroup = 0L;
-#ifndef NO_OL_COMPAT
-    pCD->bPseudoTransient = False;
-#endif /* NO_OL_COMPAT */
-
 
     /*
      * Set up _MWM_HINTS data.
@@ -1096,55 +1089,6 @@ ProcessWmHints (ClientData *pCD, Boolean firstTime)
 
     if (firstTime)
     {
-#ifndef NO_OL_COMPAT
-        ClientData *leader;
-	Atom *pIDs;
-	unsigned int numIDs = 0;
-
-        /*
-         * Save the window group.
-         */
-
-        if (flags & WindowGroupHint)
-	{
-	    pCD->windowGroup = pXWMHints->window_group;
-	    /*
-	     * Pretend this is a transient window
-	     */
-	    if ((pCD->bPseudoTransient) &&
-		(pCD->transientFor == (Window)0L))
-	    {
-		pCD->clientFlags |= CLIENT_TRANSIENT;
-
-		/*
-		 * Treat this like a transient window. This is transient
-		 * for the window group window.
-		 */
-
-		if ((pCD->client != pCD->windowGroup) &&
-		    !XFindContext (DISPLAY, pCD->windowGroup,
-			wmGD.windowContextType, (XPointer *)&leader))
-		{
-		    pCD->transientFor = pCD->windowGroup;
-		    pCD->transientLeader = leader;
-
-		    /*
-		     * Insure it is in the same set of workspaces
-		     * as the leader.
-		     */
-		    if (pCD->transientLeader &&
-			GetLeaderPresence(pCD, &pIDs, &numIDs))
-		    {
-			ProcessWorkspaceHintList (pCD, pIDs, numIDs);
-		    }
-		}
-	    }
-	}
-	else
-	{
-	    pCD->windowGroup = 0L;
-	}
-#endif /* NO_OL_COMPAT */
         /*
          * The window manger does not do anything with the input hint.  Input
          * always goes to the selected window.
@@ -1389,7 +1333,6 @@ ProcessWmHints (ClientData *pCD, Boolean firstTime)
 	    }
 	}
 
-#ifdef NO_OL_COMPAT
         /*
          * Save the window group.
          */
@@ -1402,7 +1345,6 @@ ProcessWmHints (ClientData *pCD, Boolean firstTime)
 	{
 	    pCD->windowGroup = 0L;
 	}
-#endif /* NO_OL_COMPAT */
     }
     else /* not the first time the hints are processed */
     {
@@ -4130,12 +4072,6 @@ ProcessMwmHints (ClientData *pCD)
 
 	XFree ((char*)pHints);
     }
-#ifndef NO_OL_COMPAT
-    else
-    {
-	ProcessOLDecoration (pCD);
-    }
-#endif /* NO_OL_COMPAT */
 
 #ifdef WSM
     /*
