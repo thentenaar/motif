@@ -260,8 +260,12 @@ static XtResource resources[] =
 	  XtOffsetOf( struct _XmMenuShellRec, menu_shell.animate),
 	  XmRImmediate, (XtPointer) False
    },
+   {
+	  XmNewmhWindowType, XmCEwmhWindowType, XtRAtom, sizeof(Atom),
+	  XtOffsetOf(struct _XmMenuShellRec, menu_shell.ewmh_type),
+	  XtRImmediate, NULL
+   }
 };
-
 
 static XmBaseClassExtRec baseClassExtRec = {
     NULL,
@@ -435,14 +439,12 @@ slideFinish(Widget slide, Widget w)
 }
 
 
-static void
-_XmPopupI(
-    Widget      widget,
-    XtGrabKind  grab_kind,
-    Boolean     spring_loaded
-    )
+static void _XmPopupI(Widget widget, XtGrabKind grab_kind, Boolean spring_loaded)
 {
-    ShellWidget shell_widget = (ShellWidget) widget;
+    Atom type;
+    Widget c, parent;
+    ShellWidget shell_widget = (ShellWidget)widget;
+    XmMenuShellWidget ms = (XmMenuShellWidget)widget;
 
     if (! XtIsShell(widget)) {
 	XtAppErrorMsg(XtWidgetToApplicationContext(widget),
@@ -453,7 +455,7 @@ _XmPopupI(
     if (! shell_widget->shell.popped_up) {
 	XtGrabKind call_data = grab_kind;
 	XtCallCallbacks(widget, XtNpopupCallback, (XtPointer)&call_data);
-	shell_widget->shell.popped_up = TRUE;
+	shell_widget->shell.popped_up = True;
 	shell_widget->shell.grab_kind = grab_kind;
 	shell_widget->shell.spring_loaded = spring_loaded;
 	if (shell_widget->shell.create_popup_child_proc != NULL) {
@@ -465,6 +467,36 @@ _XmPopupI(
 	    _XmAddGrab(widget, FALSE, spring_loaded);
 	}
 	XtRealizeWidget(widget);
+
+	if (XmIsMenuShell(shell_widget) && XmIsRowColumn(shell_widget->composite.children[0]) && !ms->menu_shell.ewmh_type) {
+		switch (RC_Type(shell_widget->composite.children[0])) {
+		case XmMENU_POPUP:
+		    type = XInternAtom(XtDisplay(widget), XmI_NET_WM_WINDOW_TYPE_POPUP_MENU, False);
+		    XtVaSetValues(widget, XmNewmhWindowType, type, NULL);
+		    break;
+		case XmMENU_PULLDOWN:
+			/**
+			 * Option menus present as pulldown menus with the first RC
+			 * being a cascade button, with a RC parent of type XmMENU_OPTION.
+			 */
+			type = XInternAtom(XtDisplay(widget), XmI_NET_WM_WINDOW_TYPE_DROPDOWN_MENU, False);
+			if ((c = RC_CascadeBtn(shell_widget->composite.children[0]))) {
+				parent = XtParent(c);
+				if (XmIsRowColumn(parent) && RC_Type((XmRowColumnWidget)parent) == XmMENU_OPTION)
+					type = XInternAtom(XtDisplay(widget), XmI_NET_WM_WINDOW_TYPE_COMBO, False);
+			}
+
+		    XtVaSetValues(widget, XmNewmhWindowType, type, NULL);
+		    break;
+		case XmMENU_OPTION: /* Just in case */
+		    type = XInternAtom(XtDisplay(widget), XmI_NET_WM_WINDOW_TYPE_COMBO, False);
+		    XtVaSetValues(widget, XmNewmhWindowType, type, NULL);
+		    break;
+		default:
+		    break;
+		}
+	}
+
         if (XmIsMenuShell(shell_widget) && ((XmMenuShellWidget)shell_widget)->menu_shell.animate)
 	{
 	    if (XmIsRowColumn(shell_widget->composite.children[0]))
@@ -600,9 +632,7 @@ ClassPartInitialize(
 /*
  * Initialize routine
  */
-static void
-Initialize(
-        Widget req,
+static void Initialize(Widget req,
         Widget new_w,
         ArgList args,
         Cardinal *num_args )
@@ -670,6 +700,12 @@ Initialize(
 			 StructureNotifyHandler, (XtPointer) NULL,
 			 XtListHead);
 
+	if (ms->menu_shell.ewmh_type) {
+		XChangeProperty(XtDisplay(new_w), XtWindow(new_w),
+		                XInternAtom(XtDisplay(new_w), XmI_NET_WM_WINDOW_TYPE, False),
+		                XA_ATOM, 32, PropModeReplace,
+		                (unsigned char *)&ms->menu_shell.ewmh_type, 1);
+	}
 }
 
 static void
@@ -708,6 +744,7 @@ SetValues(
    XmMenuShellWidget new_w = (XmMenuShellWidget) nw ;
    XmMenuShellWidget old_w = (XmMenuShellWidget) cw ;
    XmRenderTable defaultFont;
+   Atom wm_window_type;
 
    /* CR 7124: XmNlayoutDirection is a CG resource. */
    if (old_w->menu_shell.layout_direction !=
@@ -747,8 +784,19 @@ SetValues(
 	new_w->menu_shell.label_font_list = XmRenderTableCopy(defaultFont, NULL, 0);
 	}
 
-   new_w->shell.allow_shell_resize = TRUE;
-   return (TRUE);
+	if (new_w->menu_shell.ewmh_type != old_w->menu_shell.ewmh_type) {
+		wm_window_type = XInternAtom(XtDisplay(new_w), XmI_NET_WM_WINDOW_TYPE, False);
+		if (!new_w->menu_shell.ewmh_type)
+			XDeleteProperty(XtDisplay(new_w), XtWindow(new_w), wm_window_type);
+		else {
+			XChangeProperty(XtDisplay(new_w), XtWindow(new_w), wm_window_type,
+			                XA_ATOM, 32, PropModeReplace,
+			                (unsigned char *)&new_w->menu_shell.ewmh_type, 1);
+		}
+	}
+
+	new_w->shell.allow_shell_resize = True;
+	return True;
 }
 
 

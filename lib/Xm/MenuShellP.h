@@ -44,6 +44,7 @@ typedef struct
     XmRenderTable           label_font_list;
     XmDirection             layout_direction;
     Boolean                 animate;
+    Atom ewmh_type;
 } XmMenuShellPart;
 
 
