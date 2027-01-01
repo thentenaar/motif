@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 
 #ifdef HAVE_CONFIG_H
 #include <config.h>
@@ -55,28 +55,26 @@ static void ToolTipLabelDestroyCallback(Widget w, XtPointer client_data, XtPoint
 static XmToolTipConfigTrait
 ToolTipGetData (Widget w)
 {
-   Widget top = w;
+   Widget top = w, shell;
    XmToolTipConfigTrait ttp;
+   Atom tooltip;
 
-   while (XtParent (top))
-   {
-      top = XtParent (top);
-   }
+   while (XtParent(top))
+      top = XtParent(top);
 
-   ttp = (XmToolTipConfigTrait) XmeTraitGet (top, XmQTtoolTipConfig);
+   tooltip = XInternAtom(XtDisplay(top), XmI_NET_WM_WINDOW_TYPE_TOOLTIP, False);
+   ttp = (XmToolTipConfigTrait)XmeTraitGet(top, XmQTtoolTipConfig);
 
-   if (ttp != NULL && ttp->label == NULL && !top->core.being_destroyed)
-   {
-      Widget shell;
-
-      shell = XtVaCreateWidget ("TipShell",
-                                transientShellWidgetClass, top,
-                                XmNoverrideRedirect, True, NULL);
+   if (ttp && !ttp->label && !top->core.being_destroyed) {
+      shell = XtVaCreateWidget("TipShell", transientShellWidgetClass, top,
+                                XmNoverrideRedirect, True,
+                                XmNewmhWindowType, tooltip, NULL);
 
       ttp->label = XmCreateLabel (shell, "TipLabel", NULL, 0);
       XtManageChild (ttp->label);
       XtAddCallback(top, XmNdestroyCallback, (XtCallbackProc) ToolTipLabelDestroyCallback, NULL);
    }
+
    return ttp;
 }
 
