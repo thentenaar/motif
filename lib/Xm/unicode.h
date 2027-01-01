@@ -3,7 +3,7 @@
 /**
  * Motif
  *
- * Copyright (c) 2026 Tim Hentenaar
+ * Copyright (c) 2026-2027 Tim Hentenaar
  *
  * These libraries and programs are free software; you can
  * redistribute them and/or modify them under the terms of the GNU

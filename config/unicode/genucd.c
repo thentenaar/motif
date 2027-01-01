@@ -1,7 +1,7 @@
 /**
  * Motif
  *
- * Copyright (c) 2026 Tim Hentenaar
+ * Copyright (c) 2026-2027 Tim Hentenaar
  *
  * These libraries and programs are free software; you can
  * redistribute them and/or modify them under the terms of the GNU
@@ -97,7 +97,7 @@ static const char *header[] = {
 "\n/**\n",
 " * Motif\n",
 " *\n",
-" * Copyright (c) 2026 Tim Hentenaar\n",
+" * Copyright (c) 2026-2027 Tim Hentenaar\n",
 " *\n",
 " * These libraries and programs are free software; you can\n",
 " * redistribute them and/or modify them under the terms of the GNU\n",

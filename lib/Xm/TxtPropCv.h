@@ -2,7 +2,7 @@
 /*
  * Motif
  *
- * Copyright (c) 2026 Tim Hentenaar
+ * Copyright (c) 2026-2027 Tim Hentenaar
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
  *
  * These libraries and programs are free software; you can
