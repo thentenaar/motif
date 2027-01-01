@@ -914,10 +914,6 @@ extern "C" {
 #define XmNtransientFor			XtNtransientFor
 #endif
 
-#ifndef XmNtransientFor
-#define XmNtransientFor			XtNtransientFor
-#endif
-
 #ifndef XmNtranslations
 #define XmNtranslations			XtNtranslations
 #endif

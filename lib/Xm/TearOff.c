@@ -759,8 +759,18 @@ DismissOnPostedFromDestroy(
 
 void _XmTearOffInitiate(Widget wid, XEvent *event)
 {
-   enum { XmAWM_DELETE_WINDOW, XmA_MOTIF_WM_HINTS, NUM_ATOMS };
-   static char *atom_names[] = { XmIWM_DELETE_WINDOW, _XA_MOTIF_WM_HINTS };
+   enum {
+       XmAWM_DELETE_WINDOW,
+       XmA_MOTIF_WM_HINTS,
+       XmA_NET_WM_WINDOW_TYPE_MENU,
+       NUM_ATOMS
+   };
+
+   static char *atom_names[] = {
+       XmIWM_DELETE_WINDOW,
+       _XA_MOTIF_WM_HINTS,
+       XmI_NET_WM_WINDOW_TYPE_MENU
+   };
 
    XmRowColumnWidget submenu = (XmRowColumnWidget)wid;
    Widget cb;
@@ -897,10 +907,13 @@ void _XmTearOffInitiate(Widget wid, XEvent *event)
    /* Use the toplevel application shell for the parent of the new transient
     * shell.  This way, the submenu won't inadvertently be destroyed on
     * associated-widget's shell destruction.  We'll make the connection to
-    * associate-widget with XmNtransientFor.
+    * associate-widget with XtNtransientFor.
     */
    for (toplevel = wid; XtParent(toplevel); )
       toplevel = XtParent(toplevel);
+
+   assert(XtNumber(atom_names) == NUM_ATOMS);
+   XInternAtoms(XtDisplay(toplevel), atom_names, XtNumber(atom_names), False, atoms);
 
    XtSetArg(args[0], XmNdeleteResponse, XmDO_NOTHING);
    /* system & title */
@@ -914,12 +927,12 @@ void _XmTearOffInitiate(Widget wid, XEvent *event)
    if (XmIsRowColumn(submenu->row_column.tear_off_lastSelectToplevel) &&
        IsPopup(submenu->row_column.tear_off_lastSelectToplevel))
    {
-      XtSetArg(args[4], XmNtransientFor,
+      XtSetArg(args[4], XtNtransientFor,
 	 _XmFindTopMostShell(RC_CascadeBtn(
 	    submenu->row_column.tear_off_lastSelectToplevel)));
    }
    else
-      XtSetArg(args[4], XmNtransientFor,
+      XtSetArg(args[4], XtNtransientFor,
 	 _XmFindTopMostShell(submenu->row_column.tear_off_lastSelectToplevel));
    /* Sorry, still a menu - explicit mode only so focus doesn't screw up */
    XtSetArg(args[5], XmNkeyboardFocusPolicy, XmEXPLICIT);
@@ -936,9 +949,11 @@ void _XmTearOffInitiate(Widget wid, XEvent *event)
    XtSetArg(args[8], XmNdepth,
 	    ((XmMenuShellWidget)(XtParent(wid)))->core.depth);
    /* End Fix CR 5459 */
+
+   XtSetArg(args[9], XmNewmhWindowType, atoms[XmA_NET_WM_WINDOW_TYPE_MENU]);
    to_shell = (ShellWidget)XtCreatePopupShell(DEFAULT_TEAR_OFF_TITLE,
       transientShellWidgetClass,
-      toplevel, args, 9);
+      toplevel, args, 10);
 
    if (RC_TearOffTitle(submenu) != NULL)
      XtVaSetValues((Widget)to_shell, XmNtitleString, RC_TearOffTitle(submenu), NULL);
@@ -972,10 +987,6 @@ void _XmTearOffInitiate(Widget wid, XEvent *event)
  	 XmStringFree(title_xms);
        }
    }
-
-   assert(XtNumber(atom_names) == NUM_ATOMS);
-   XInternAtoms(XtDisplay(to_shell), atom_names, XtNumber(atom_names), FALSE,
-		atoms);
 
    XmAddWMProtocolCallback((Widget)to_shell, atoms[XmAWM_DELETE_WINDOW],
       _XmDismissTearOff, NULL);
