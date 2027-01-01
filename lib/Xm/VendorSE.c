@@ -283,6 +283,10 @@ static XtResource extResources[] =
 		XmNiconNameString, XmCIconName, XmRXmString, sizeof(XmString),
 		Offset(icon_name), XmRImmediate, NULL
     },
+    {
+		XmNewmhWindowType, XmCEwmhWindowType, XtRAtom, sizeof(Atom),
+		Offset(ewmh_type), XtRImmediate, NULL
+    }
 };
 #undef Offset
 

@@ -253,6 +253,7 @@ static void VendorExtRealize(
                         XtPointer call_data) ;
 
 static void SetWMTitle(XmVendorShellExtObject ve, Widget shell);
+static void SetEWMHType(XmVendorShellExtObject ve, Widget shell);
 
 static void AddDLEntry(
                         XmVendorShellExtObject ve,
@@ -2076,6 +2077,9 @@ VendorExtSetValues(
       XtIsRealized(nv->ext.logicalParent))
     SetWMTitle(nv, nv->ext.logicalParent);
 
+  if (nve->ewmh_type != ove->ewmh_type)
+    SetEWMHType(nv, nv->ext.logicalParent);
+
   switch (nve->delete_response)
     {
     case XmUNMAP:
@@ -2882,6 +2886,7 @@ VendorExtRealize(
       }
 
      SetWMTitle(ve, (Widget)vw);
+     SetEWMHType(ve, (Widget)vw);
 }
 
 static void SetWMTitle(XmVendorShellExtObject ve, Widget shell)
@@ -2917,6 +2922,49 @@ static void SetWMTitle(XmVendorShellExtObject ve, Widget shell)
 
 	XtFree(title);
 	XtFree(icon_name);
+}
+
+/**
+ * Set the Extended WM window type hint
+ */
+static void SetEWMHType(XmVendorShellExtObject ve, Widget shell)
+{
+	Display *d;
+	Window win;
+	Atom atoms[3], type;
+
+	enum {
+		NET_WM_WINDOW_TYPE,
+		NET_WM_WINDOW_TYPE_DIALOG,
+		NET_WM_WINDOW_TYPE_DND
+	};
+
+	static const char *names[] = {
+		XmI_NET_WM_WINDOW_TYPE,
+		XmI_NET_WM_WINDOW_TYPE_DIALOG,
+		XmI_NET_WM_WINDOW_TYPE_DND
+	};
+
+	d   = XtDisplayOfObject((Widget)shell);
+	win = XtWindowOfObject((Widget)shell);
+	XInternAtoms(d, (char **)names, XtNumber(names), False, atoms);
+
+	/**
+	 * Default dialog shells to _NET_WM_WINDOW_TYPE_DIALOG, and drag-over
+	 * shells to _DND.
+	 */
+	if (!ve->vendor.ewmh_type) {
+		if (XtIsSubclass(shell, xmDragOverShellWidgetClass))
+			ve->vendor.ewmh_type = atoms[NET_WM_WINDOW_TYPE_DND];
+		else if (XmIsDialogShell(shell))
+			ve->vendor.ewmh_type = atoms[NET_WM_WINDOW_TYPE_DIALOG];
+		else XDeleteProperty(d, win, atoms[NET_WM_WINDOW_TYPE]);
+	}
+
+	if (ve->vendor.ewmh_type) {
+		XChangeProperty(d, win, atoms[NET_WM_WINDOW_TYPE], XA_ATOM, 32,
+		                PropModeReplace, (unsigned char *)&ve->vendor.ewmh_type, 1);
+	}
 }
 
 static void

@@ -1,4 +1,4 @@
-/*
+/**
  * Motif
  *
  * Copyright (c) 1987-2012, The Open Group. All rights reserved.
@@ -19,7 +19,7 @@
  * License along with these librararies and programs; if not, write
  * to the Free Software Foundation, Inc., 51 Franklin Street, Fifth
  * Floor, Boston, MA 02110-1301 USA
-*/
+ */
 #ifndef _XmVendorSEP_h
 #define _XmVendorSEP_h
 
@@ -115,6 +115,7 @@ typedef struct {
  /* Window title / icon name */
  XmString title;
  XmString icon_name;
+ Atom ewmh_type;
 } XmVendorShellExtPart, *XmVendorShellExtPartPtr;
 
 externalref XmVendorShellExtClassRec 	xmVendorShellExtClassRec;
