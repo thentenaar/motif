@@ -86,38 +86,6 @@ void _XmInitModifiers (void);
 #define XmStackFree(pointer, stack_cache_array) \
     if ((pointer) != ((char*)(stack_cache_array))) XtFree(pointer);
 
-
-/******** _XmCreateImage ********/
-
-#ifdef NO_XM_1_2_BC
-
-/* The _XmCreateImage macro is used to create XImage with client
-   specific data for the bit and byte order.
-   We still have to do the following because XCreateImage
-   will stuff here display specific data and we want
-   client specific values (i.e the bit orders we used for
-   creating the bitmap data in Motif) -- BUG 4262 */
-/* Used in Motif 1.2 in DragIcon.c, MessageB.c, ReadImage.c and
-   ImageCache.c */
-
-#define _XmCreateImage(IMAGE, DISPLAY, DATA, WIDTH, HEIGHT, BYTE_ORDER) {\
-    IMAGE = XCreateImage(DISPLAY,\
-			 DefaultVisual(DISPLAY, DefaultScreen(DISPLAY)),\
-			 1,\
-			 XYBitmap,\
-			 0,\
-			 DATA,\
-			 WIDTH, HEIGHT,\
-			 8,\
-			 (WIDTH+7) >> 3);\
-    IMAGE->byte_order = BYTE_ORDER;\
-    IMAGE->bitmap_unit = 8;\
-    IMAGE->bitmap_bit_order = LSBFirst;\
-}
-
-#endif /* NO_XM_1_2_BC */
-
-
 /****************************************************************
  *
  *  Macros for Right-to-left Layout
@@ -192,12 +160,6 @@ extern void _XmClearShadowType(
                         Dimension old_height,
                         Dimension old_shadow_thickness,
                         Dimension old_highlight_thickness) ;
-#ifdef NO_XM_1_2_BC
-extern void _XmDestroyParentCallback(
-                        Widget w,
-                        XtPointer client_data,
-                        XtPointer call_data) ;
-#endif
 extern Time _XmValidTimestamp(
 			Widget w);
 extern void _XmWarningMsg(Widget w,

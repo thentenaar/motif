@@ -33,7 +33,6 @@
 #include <config.h>
 #endif
 
-#define NO_XM_1_2_BC
 #include <Xm/DrawP.h>
 #include <Xm/XmP.h>
 #include <Xm/XmosP.h>

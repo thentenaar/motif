@@ -1058,7 +1058,7 @@ Initialize(
     {
       lw->label.pixmap_placement = XmPIXMAP_LEFT;
     }
-#ifndef NO_XM_1_2_BC
+
   /*
    * Some pre-Motif 2.0 XmManager subclasses may be bypassing the
    * synthetic resouce GetValues hook and passing us the manager's raw
@@ -1077,7 +1077,6 @@ Initialize(
       /* Other unknown layout directions will still get a warning. */
       break;
     }
-#endif
 
   /* If layout_direction is set, it overrides string_direction.
    * If string_direction is set, but not layout_direction, use

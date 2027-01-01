@@ -1274,8 +1274,6 @@ extern int XmeMicroSleep(
  *
  ***********************************************************************/
 
-#ifndef NO_XM_1_2_BC
-
 /*
  * These routines have all been made obsolete by public Xme functions.
  * The declarations here are intended solely as an aid to porting,
@@ -1347,8 +1345,6 @@ do {\
     (IMAGE)->bitmap_unit = 8;\
     (IMAGE)->bitmap_bit_order = LSBFirst;\
 } while (0)
-
-#endif /* NO_XM_1_2_BC */
 
 /**
  * Weak aliases are only supported on Darwin via #pragma weak
